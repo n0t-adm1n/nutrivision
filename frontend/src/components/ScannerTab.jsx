@@ -15,8 +15,8 @@ const DEMO_BARCODES = [
   { code: "7622210449283", name: "Oreo Cookies" },
 ];
 
-export default function ScannerTab({ initialText = "" }) {
-  const [inputMode, setInputMode] = useState("samples"); // "samples" | "upload" | "barcode"
+export default function ScannerTab({ initialText = "", initialMode = "samples" }) {
+  const [inputMode, setInputMode] = useState(initialMode); // "samples" | "upload" | "barcode"
   const [imageFile, setImageFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [barcodeInput, setBarcodeInput] = useState("");

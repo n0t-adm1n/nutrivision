@@ -1,10 +1,15 @@
 import { ScanIcon, ScaleIcon } from "./Icons";
 
-export default function Header({ activeTab, setActiveTab }) {
+export default function Header({ activeView, onNavigate }) {
   return (
     <header className="app-header">
       <div className="navbar-container">
-        <div className="brand-lockup">
+        <button
+          type="button"
+          className="brand-lockup brand-home-btn"
+          onClick={() => onNavigate("home")}
+          title="Return to NutriVision Overview"
+        >
           <div className="brand-logo">
             <span className="logo-letter">N</span>
             <span className="logo-dot"></span>
@@ -16,40 +21,50 @@ export default function Header({ activeTab, setActiveTab }) {
             </div>
             <p className="brand-sub">Food Label Regulatory &amp; Dual-Quality Analyzer</p>
           </div>
-        </div>
+        </button>
+
+        <nav className="editorial-nav" role="tablist" aria-label="Primary Views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "home"}
+            className={`nav-link-btn ${activeView === "home" ? "active" : ""}`}
+            onClick={() => onNavigate("home")}
+          >
+            <span>Overview</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "scanner"}
+            className={`nav-link-btn ${activeView === "scanner" ? "active" : ""}`}
+            onClick={() => onNavigate("scanner")}
+          >
+            <ScanIcon className="nav-link-icon" />
+            <span>Label Scanner</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "dualQuality"}
+            className={`nav-link-btn ${activeView === "dualQuality" ? "active" : ""}`}
+            onClick={() => onNavigate("dualQuality")}
+          >
+            <ScaleIcon className="nav-link-icon" />
+            <span>Dual Quality</span>
+            <span className="badge-count">10</span>
+          </button>
+        </nav>
 
         <div className="nav-badges">
           <div className="jurisdiction-chip">
             <span className="chip-indicator"></span>
-            <span>FSSAI (IN) · EFSA (EU) · FDA (US)</span>
+            <span>FSSAI · EFSA · FDA</span>
           </div>
         </div>
       </div>
-
-      <nav className="segmented-control" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "scanner"}
-          className={`segment-btn ${activeTab === "scanner" ? "active" : ""}`}
-          onClick={() => setActiveTab("scanner")}
-        >
-          <ScanIcon className="segment-icon" />
-          <span className="segment-text">Label &amp; Barcode Scanner</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "dualQuality"}
-          className={`segment-btn ${activeTab === "dualQuality" ? "active" : ""}`}
-          onClick={() => setActiveTab("dualQuality")}
-        >
-          <ScaleIcon className="segment-icon" />
-          <span className="segment-text">India vs. EU Dual Quality</span>
-          <span className="badge-count">10 Brands</span>
-        </button>
-      </nav>
     </header>
   );
 }

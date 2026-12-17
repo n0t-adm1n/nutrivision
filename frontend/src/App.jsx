@@ -1,31 +1,57 @@
 import { useState } from "react";
 import Header from "./components/Header";
+import LandingPage from "./components/LandingPage";
 import ScannerTab from "./components/ScannerTab";
 import DualQualityTab from "./components/DualQualityTab";
 import "./App.css";
 
 function App() {
-  const [activeTab, setActiveTab] = useState("scanner");
-  const [initialScannerText, setInitialScannerText] = useState("");
+  const [activeView, setActiveView] = useState("home");
+  const [scannerConfig, setScannerConfig] = useState({
+    text: "",
+    mode: "samples",
+    launchId: 0,
+  });
+
+  const navigateTo = (view) => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLaunchScanner = ({ text = "", mode = "samples" } = {}) => {
+    setScannerConfig((prev) => ({
+      text,
+      mode,
+      launchId: prev.launchId + 1,
+    }));
+    navigateTo("scanner");
+  };
 
   const handleInspectInScanner = (ingredientsText) => {
-    setInitialScannerText(ingredientsText);
-    setActiveTab("scanner");
+    handleLaunchScanner({ text: ingredientsText, mode: "samples" });
   };
 
   return (
     <div className="app-container">
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Header activeView={activeView} onNavigate={navigateTo} />
 
       <main className="main-content">
-        {activeTab === "scanner" && (
-          <ScannerTab
-            key={initialScannerText || "default"}
-            initialText={initialScannerText}
+        {activeView === "home" && (
+          <LandingPage
+            onLaunchScanner={handleLaunchScanner}
+            onLaunchDualQuality={() => navigateTo("dualQuality")}
           />
         )}
 
-        {activeTab === "dualQuality" && (
+        {activeView === "scanner" && (
+          <ScannerTab
+            key={`scanner-${scannerConfig.launchId}`}
+            initialText={scannerConfig.text}
+            initialMode={scannerConfig.mode}
+          />
+        )}
+
+        {activeView === "dualQuality" && (
           <DualQualityTab onInspectInScanner={handleInspectInScanner} />
         )}
       </main>
