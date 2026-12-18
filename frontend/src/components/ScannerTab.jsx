@@ -164,7 +164,7 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
             onClick={() => setInputMode("samples")}
           >
             <SparklesIcon className="mode-icon" />
-            <span>Preset Examples</span>
+            <span>Text &amp; Samples</span>
           </button>
           <button
             type="button"
@@ -172,7 +172,7 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
             onClick={() => setInputMode("upload")}
           >
             <CameraIcon className="mode-icon" />
-            <span>Upload Photo (OCR)</span>
+            <span>Photo OCR</span>
           </button>
           <button
             type="button"
@@ -187,7 +187,7 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
         {/* Mode 1: Presets */}
         {inputMode === "samples" && (
           <div className="mode-pane">
-            <SampleChips onSelectSample={handleSelectSample} />
+            <SampleChips currentText={ingredientsText} onSelectSample={handleSelectSample} />
           </div>
         )}
 
@@ -298,20 +298,17 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
         {/* Ingredients Textarea (Human-in-the-Loop) */}
         <div className="verification-zone">
           <div className="verification-header">
-            <div className="verification-title-group">
-              <span className="field-label">Ingredients Declaration</span>
-              <span className="field-hint">Edit to correct OCR typos or paste raw label text</span>
-            </div>
-            <span className="char-badge">{ingredientsText.length} chars</span>
+            <span className="field-label">Ingredients Declaration</span>
+            <span className="char-badge">Editable · {ingredientsText.length} chars</span>
           </div>
 
           <textarea
             id="ingredients-editor"
-            rows={4}
+            rows={3}
             className="editor-textarea"
             value={ingredientsText}
             onChange={(e) => setIngredientsText(e.target.value)}
-            placeholder="Ingredient declaration will appear here..."
+            placeholder="Paste ingredients, scan a photo, or lookup a barcode..."
             spellCheck={false}
             autoCorrect="off"
             autoCapitalize="off"

@@ -8,6 +8,21 @@ import {
   SugarIcon,
 } from "./Icons";
 
+function TriggerChips({ items }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="card-trigger-line">
+      <div className="trigger-chips-flex">
+        {items.map((item, idx) => (
+          <span key={idx} className="trigger-pill">
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ConsumerSummary({ analysis }) {
   if (!analysis) return null;
 
@@ -31,16 +46,9 @@ export default function ConsumerSummary({ analysis }) {
 
   return (
     <div className="summary-section">
-      <div className="section-header-row">
-        <div>
-          <h3 className="section-title">Consumer Health &amp; Regulatory Audit</h3>
-          <p className="section-caption">Plain-language assessment with exact trigger attribution</p>
-        </div>
-      </div>
-
       <div className="bento-grid">
         {/* 1. EU Safety Status */}
-        <div className={`bento-card ${bannedItems.length > 0 ? "card-alert-red" : restrictedAdditives.length > 0 ? "card-alert-amber" : "card-alert-emerald"}`}>
+        <div className="bento-card">
           <div className="bento-card-header">
             <div className="bento-icon-wrapper">
               {bannedItems.length > 0 ? (
@@ -59,34 +67,25 @@ export default function ConsumerSummary({ analysis }) {
           <div className="bento-body">
             {bannedItems.length > 0 ? (
               <p>
-                Contains <strong>{bannedItems.map((b) => b.name).join(", ")}</strong>. Prohibited in European food products under Regulation (EU) 2022/63 due to genotoxicity or health risks.
+                Contains <strong>{bannedItems.map((b) => b.name).join(", ")}</strong>, prohibited in EU foods under Regulation (EU) 2022/63.
               </p>
             ) : restrictedAdditives.length > 0 ? (
               <p>
-                Contains <strong>{restrictedAdditives.map((b) => b.name).join(", ")}</strong>. Permitted only in designated categories with strictly capped maximum mg/kg limits under Regulation (EC) 1333/2008.
+                Contains <strong>{restrictedAdditives.map((b) => b.name).join(", ")}</strong>, dosage-capped by category under Reg. (EC) 1333/2008.
               </p>
             ) : (
-              <p>No EU-banned food additives or prohibited whitening pigments were detected in this formula.</p>
+              <p>No EU-banned food additives or whitening pigments detected.</p>
             )}
-
-            {/* Triggers pill row */}
-            {(bannedItems.length > 0 || restrictedAdditives.length > 0) && (
-              <div className="card-trigger-line">
-                <span className="trigger-label">Triggered by:</span>
-                <div className="trigger-chips-flex">
-                  {[...bannedItems, ...restrictedAdditives].map((item, idx) => (
-                    <span key={idx} className="trigger-pill">
-                      {item.matchedSnippet || item.code}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TriggerChips
+              items={[...bannedItems, ...restrictedAdditives].map(
+                (item) => item.matchedSnippet || item.code
+              )}
+            />
           </div>
         </div>
 
         {/* 2. Child Hyperactivity Warnings */}
-        <div className={`bento-card ${warningDyes.length > 0 ? "card-alert-amber" : "card-alert-emerald"}`}>
+        <div className="bento-card">
           <div className="bento-card-header">
             <div className="bento-icon-wrapper">
               {warningDyes.length > 0 ? (
@@ -103,29 +102,17 @@ export default function ConsumerSummary({ analysis }) {
           <div className="bento-body">
             {warningDyes.length > 0 ? (
               <p>
-                Contains Southampton azo dye <strong>{warningDyes.map((d) => d.name).join(", ")}</strong>. In Europe, labels must state: <em>"May have an adverse effect on activity and attention in children."</em>
+                Contains <strong>{warningDyes.map((d) => d.name).join(", ")}</strong> — EU labels require an Annex V child attention warning.
               </p>
             ) : (
-              <p>Free of artificial azo colorants that trigger European child behavioral warning mandates.</p>
+              <p>Free of Southampton azo dyes requiring EU child attention warnings.</p>
             )}
-
-            {warningDyes.length > 0 && (
-              <div className="card-trigger-line">
-                <span className="trigger-label">Triggered by:</span>
-                <div className="trigger-chips-flex">
-                  {warningDyes.map((d, idx) => (
-                    <span key={idx} className="trigger-pill warn">
-                      {d.matchedSnippet || d.code}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TriggerChips items={warningDyes.map((d) => d.matchedSnippet || d.code)} />
           </div>
         </div>
 
         {/* 3. Sugar Splitting & Sweeteners */}
-        <div className={`bento-card ${hiddenSugars.sugarSplittingDetected ? "card-alert-amber" : "card-neutral"}`}>
+        <div className="bento-card">
           <div className="bento-card-header">
             <div className="bento-icon-wrapper">
               <SugarIcon className={`bento-icon ${hiddenSugars.sugarSplittingDetected ? "amber" : "neutral"}`} />
@@ -138,33 +125,21 @@ export default function ConsumerSummary({ analysis }) {
           <div className="bento-body">
             {hiddenSugars.sugarSplittingDetected ? (
               <p>
-                <strong>Sugar Splitting Detected ({hiddenSugars.detectedCount} types):</strong> Uses multiple sugars so sugar does not appear as the #1 ingredient.
+                Splits sweeteners across <strong>{hiddenSugars.detectedCount} sugar streams</strong>, pushing sugar lower in ingredient rank.
               </p>
             ) : hiddenSugars.detectedCount === 1 ? (
               <p>
-                Contains <strong>{hiddenSugars.detectedSugars[0].canonicalName}</strong> as a primary sweetening ingredient.
+                Contains <strong>{hiddenSugars.detectedSugars[0].canonicalName}</strong> as a declared sweetening ingredient.
               </p>
             ) : (
-              <p>No added refined sugars or chemical caloric sweeteners detected in the ingredient statement.</p>
+              <p>No added refined sugars or caloric syrup streams detected.</p>
             )}
-
-            {sugarTriggers.length > 0 && (
-              <div className="card-trigger-line">
-                <span className="trigger-label">Triggered by:</span>
-                <div className="trigger-chips-flex">
-                  {sugarTriggers.map((t, idx) => (
-                    <span key={idx} className="trigger-pill">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TriggerChips items={sugarTriggers} />
           </div>
         </div>
 
         {/* 4. Vegetarian Dot Alert */}
-        <div className={`bento-card ${vegBlindspots.hasBlindspots ? "card-alert-amber" : "card-alert-emerald"}`}>
+        <div className="bento-card">
           <div className="bento-card-header">
             <div className="bento-icon-wrapper">
               <LeafIcon className={`bento-icon ${vegBlindspots.hasBlindspots ? "amber" : "emerald"}`} />
@@ -177,29 +152,17 @@ export default function ConsumerSummary({ analysis }) {
           <div className="bento-body">
             {vegBlindspots.hasBlindspots ? (
               <p>
-                <strong>Animal/Insect Origin:</strong> Contains <strong>{vegBlindspots.blindspots.map((b) => b.name).join(", ")}</strong>. Under FSSAI labelling rules, insect/animal glazes are legally exempt from triggering the brown non-veg dot.
+                Contains <strong>{vegBlindspots.blindspots.map((b) => b.name).join(", ")}</strong>, legally exempt from India&apos;s brown non-veg dot.
               </p>
             ) : (
-              <p>No animal-derived glazing agents, insect red pigments, or hidden keratin conditioners found.</p>
+              <p>No animal- or insect-derived glazes exempt from FSSAI non-veg labelling.</p>
             )}
-
-            {vegBlindspotTriggers.length > 0 && (
-              <div className="card-trigger-line">
-                <span className="trigger-label">Triggered by:</span>
-                <div className="trigger-chips-flex">
-                  {vegBlindspotTriggers.map((t, idx) => (
-                    <span key={idx} className="trigger-pill warn">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TriggerChips items={vegBlindspotTriggers} />
           </div>
         </div>
 
-        {/* 5. Food Processing Tier (Full Width with exact triggers) */}
-        <div className={`bento-card full-width ${novaGroup.group === 4 ? "card-alert-red" : "card-alert-emerald"}`}>
+        {/* 5. Food Processing Tier */}
+        <div className="bento-card full-width">
           <div className="bento-card-header">
             <div className="bento-icon-wrapper">
               <FactoryIcon className={`bento-icon ${novaGroup.group === 4 ? "red" : "emerald"}`} />
@@ -212,29 +175,12 @@ export default function ConsumerSummary({ analysis }) {
           <div className="bento-body">
             <p>
               {novaGroup.group === 4 ? (
-                <>
-                  <strong>Ultra-Processed Food (UPF):</strong> Industrial formulation engineered with cosmetic additives, intense emulsifiers, synthetic preservatives, or fractionated oils not typically found in a home kitchen.
-                </>
+                <>Industrial ultra-processed formulation flagged by the following cosmetic/processing markers:</>
               ) : (
-                <>
-                  <strong>Minimally Processed Food:</strong> Made primarily with whole agricultural ingredients and simple culinary additions.
-                </>
+                <>Made primarily with whole or simple culinary ingredients without UPF markers.</>
               )}
             </p>
-
-            {/* Exact NOVA Triggers Display */}
-            {novaTriggers.length > 0 && (
-              <div className="card-trigger-line">
-                <span className="trigger-label">Triggered by:</span>
-                <div className="trigger-chips-flex">
-                  {novaTriggers.map((trig, idx) => (
-                    <span key={idx} className="trigger-pill danger">
-                      {trig}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TriggerChips items={novaTriggers} />
           </div>
         </div>
       </div>
