@@ -1861,25 +1861,27 @@ body {
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
-.btn-editorial-link {
+.btn-editorial-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.15rem;
-  border: none;
-  border-bottom: 1px solid var(--border-subtle);
-  background: transparent;
+  gap: 0.5rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: var(--shadow-sm);
 }
 
-.btn-editorial-link:hover {
-  color: var(--emerald-primary);
-  border-bottom-color: var(--emerald-primary);
+.btn-editorial-secondary:hover {
+  border-color: var(--text-main);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
 }
 
 .hero-arrow {
@@ -1889,7 +1891,7 @@ body {
 }
 
 .btn-editorial-primary:hover .hero-arrow,
-.btn-editorial-link:hover .hero-arrow,
+.btn-editorial-secondary:hover .hero-arrow,
 .pillar-action:hover .hero-arrow {
   transform: translateX(3px);
 }

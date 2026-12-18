@@ -29,10 +29,10 @@ export default function LandingPage({ onLaunchScanner, onLaunchCompare, onLaunch
 
             <button
               type="button"
-              className="btn-editorial-link"
+              className="btn-editorial-secondary"
               onClick={onLaunchDualQuality}
             >
-              <span>Compare 10 Brands (India vs. EU)</span>
+              <span>India vs. EU Study</span>
               <ArrowRight className="hero-arrow" />
             </button>
           </div>
@@ -83,7 +83,7 @@ export default function LandingPage({ onLaunchScanner, onLaunchCompare, onLaunch
             className="pillar-action"
             onClick={onLaunchDualQuality}
           >
-            <span>Explore case studies</span>
+            <span>Open EU study</span>
             <ArrowRight className="hero-arrow" />
           </button>
         </div>

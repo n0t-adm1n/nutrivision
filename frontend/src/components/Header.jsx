@@ -45,16 +45,6 @@ export default function Header({ activeView, onNavigate }) {
           >
             Compare Two
           </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === "dualQuality"}
-            className={`clean-nav-link ${activeView === "dualQuality" ? "active" : ""}`}
-            onClick={() => onNavigate("dualQuality")}
-          >
-            India vs. EU Study
-          </button>
         </nav>
       </div>
     </header>
