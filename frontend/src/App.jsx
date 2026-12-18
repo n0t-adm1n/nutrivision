@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import LandingPage from "./components/LandingPage";
 import ScannerTab from "./components/ScannerTab";
+import CompareItemsTab from "./components/CompareItemsTab";
 import DualQualityTab from "./components/DualQualityTab";
 import "./App.css";
 
@@ -39,6 +40,7 @@ function App() {
         {activeView === "home" && (
           <LandingPage
             onLaunchScanner={handleLaunchScanner}
+            onLaunchCompare={() => navigateTo("compare")}
             onLaunchDualQuality={() => navigateTo("dualQuality")}
           />
         )}
@@ -49,6 +51,10 @@ function App() {
             initialText={scannerConfig.text}
             initialMode={scannerConfig.mode}
           />
+        )}
+
+        {activeView === "compare" && (
+          <CompareItemsTab onInspectInScanner={handleInspectInScanner} />
         )}
 
         {activeView === "dualQuality" && (

@@ -1,6 +1,6 @@
 import { ArrowRight } from "./Icons";
 
-export default function LandingPage({ onLaunchScanner, onLaunchDualQuality }) {
+export default function LandingPage({ onLaunchScanner, onLaunchCompare, onLaunchDualQuality }) {
   return (
     <div className="minimal-landing">
       {/* Centered Minimal Hero */}
@@ -54,16 +54,16 @@ export default function LandingPage({ onLaunchScanner, onLaunchDualQuality }) {
         </div>
 
         <div className="minimal-pillar">
-          <h2 className="pillar-title">FSSAI &amp; Global Rule Audit</h2>
+          <h2 className="pillar-title">Compare Two Products</h2>
           <p className="pillar-copy">
-            Screen labels for sugar splitting, Shellac veg-dot exemptions, EU child warnings, and NOVA 4 markers.
+            Place any two snacks, drinks, or barcodes side by side to diff additives, sugar splitting, and NOVA tier.
           </p>
           <button
             type="button"
             className="pillar-action"
-            onClick={() => onLaunchScanner({ mode: "samples" })}
+            onClick={onLaunchCompare}
           >
-            <span>Run sample check</span>
+            <span>Compare A vs. B</span>
             <ArrowRight className="hero-arrow" />
           </button>
         </div>

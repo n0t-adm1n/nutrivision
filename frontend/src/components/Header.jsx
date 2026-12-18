@@ -39,6 +39,16 @@ export default function Header({ activeView, onNavigate }) {
           <button
             type="button"
             role="tab"
+            aria-selected={activeView === "compare"}
+            className={`clean-nav-link ${activeView === "compare" ? "active" : ""}`}
+            onClick={() => onNavigate("compare")}
+          >
+            Compare Two
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeView === "dualQuality"}
             className={`clean-nav-link ${activeView === "dualQuality" ? "active" : ""}`}
             onClick={() => onNavigate("dualQuality")}

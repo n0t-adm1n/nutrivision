@@ -1,5 +1,5 @@
 const assert = require("assert");
-const { analyzeIngredients } = require("../services/analyzerService");
+const { analyzeIngredients, compareTwoProducts } = require("../services/analyzerService");
 
 console.log("=================================================");
 console.log("Running NutriVision Regulatory Analyzer Tests...");
@@ -183,6 +183,82 @@ let passedTests = 0;
 
   passedTests++;
   console.log("--> Test 7 Passed!\n");
+}
+
+// Test 8: Custom Two-Item Comparison (EU-Banned Ultra-Processed vs. Clean Whole Food)
+{
+  console.log("Test 8: Side-by-Side Custom Comparison (Banned Drink Mix vs. Clean Whole Food)");
+  const comp = compareTwoProducts(
+    {
+      name: "Instant Drink Mix",
+      ingredientsText: "Sugar, Colours (INS 171, INS 102), Maltodextrin, Artificial Sweetener (INS 955)",
+    },
+    {
+      name: "Organic Whole Oats",
+      ingredientsText: "Wholegrain rolled oats, Almonds, Raisins",
+    }
+  );
+
+  assert.strictEqual(comp.comparison.cleanerOption, "B", "Expected clean Item B to rank cleaner");
+  assert.strictEqual(comp.itemA.analysis.euCompliance.verdict, "NON_COMPLIANT");
+  assert.strictEqual(comp.itemB.analysis.euCompliance.verdict, "COMPLIANT");
+  assert.strictEqual(comp.comparison.sharedAdditives.length, 0, "Expected 0 shared additives");
+  assert(comp.comparison.uniqueToA.some((a) => a.id === "e171"), "Expected E171 in uniqueToA");
+  assert.strictEqual(comp.comparison.uniqueToB.length, 0, "Expected 0 additives uniqueToB");
+  console.log("  ✓ Verdict:", comp.comparison.summaryHeadline);
+
+  passedTests++;
+  console.log("--> Test 8 Passed!\n");
+}
+
+// Test 9: Custom Two-Item Comparison (Shared & Unique Additives Set Diff)
+{
+  console.log("Test 9: Side-by-Side Shared vs. Unique Additive Diff");
+  const comp = compareTwoProducts(
+    {
+      name: "Snack A (Palmolein + TBHQ)",
+      ingredientsText: "Potatoes, Edible Vegetable Oil (Palmolein), Iodized Salt, Antioxidant (INS 319)",
+    },
+    {
+      name: "Snack B (Palmolein + Tartrazine)",
+      ingredientsText: "Corn, Refined Palmolein Oil, Salt, Colour (INS 102)",
+    }
+  );
+
+  assert(comp.comparison.sharedAdditives.some((a) => a.id === "palmoil"), "Expected shared palmolein oil");
+  assert(comp.comparison.uniqueToA.some((a) => a.id === "ins319"), "Expected TBHQ unique to Snack A");
+  assert(comp.comparison.uniqueToB.some((a) => a.id === "e102"), "Expected Tartrazine unique to Snack B");
+  assert.strictEqual(comp.comparison.cleanerOption, "A", "Expected Snack A (passes Annex V check) vs Snack B (Annex V warning required)");
+  console.log("  ✓ Shared:", comp.comparison.sharedAdditives.map((a) => a.name));
+  console.log("  ✓ Unique A:", comp.comparison.uniqueToA.map((a) => a.name));
+  console.log("  ✓ Unique B:", comp.comparison.uniqueToB.map((a) => a.name));
+
+  passedTests++;
+  console.log("--> Test 9 Passed!\n");
+}
+
+// Test 10: Mixed trade-offs comparison (Cookies with Shellac + Sugar Splitting vs Popcorn with TBHQ)
+{
+  console.log("Test 10: Trade-Off Comparison Summary Accuracy (Cookies vs. Popcorn)");
+  const comp = compareTwoProducts(
+    {
+      name: "Chocolate Cream Cookies",
+      ingredientsText:
+        "Refined Wheat Flour, Sugar, Refined Palmolein Oil, Invert Sugar Syrup, Liquid Glucose, Emulsifiers (INS 322, INS 471), Glazing Agent (INS 904)",
+    },
+    {
+      name: "Packaged Butter Popcorn",
+      ingredientsText:
+        "Popped corn 88.7%, refined edible palmolein oil (tbhq), iodized salt, nature identical flavour",
+    }
+  );
+
+  assert.strictEqual(comp.comparison.cleanerOption, "TRADE_OFF", "Expected TRADE_OFF for mixed pros/cons");
+  assert(comp.comparison.summaryHeadline.includes("Mixed trade-offs"), "Expected explicit trade-offs summary");
+  console.log("  ✓ Summary:", comp.comparison.summaryHeadline);
+
+  passedTests++;
+  console.log("--> Test 10 Passed!\n");
 }
 
 console.log("=================================================");

@@ -470,8 +470,147 @@ function analyzeIngredients(rawText) {
   };
 }
 
+function getStatutoryVerdictSeverity(euCompliance) {
+  if (!euCompliance) return 0;
+  if (euCompliance.verdict === "NON_COMPLIANT") return 2;
+  if (euCompliance.verdict === "RESTRICTED_WARNING_REQUIRED") return 1;
+  return 0;
+}
+
+/**
+ * Compares two product ingredient lists side-by-side and computes deterministic diffs
+ */
+function compareTwoProducts(itemA = {}, itemB = {}) {
+  const nameA = (itemA.name && String(itemA.name).trim()) || "Item A";
+  const nameB = (itemB.name && String(itemB.name).trim()) || "Item B";
+  const textA = normalizeText(itemA.ingredientsText);
+  const textB = normalizeText(itemB.ingredientsText);
+
+  const analysisA = analyzeIngredients(textA);
+  const analysisB = analyzeIngredients(textB);
+
+  const mapA = new Map(analysisA.flaggedAdditives.map((a) => [a.id, a]));
+  const mapB = new Map(analysisB.flaggedAdditives.map((b) => [b.id, b]));
+
+  const sharedAdditives = [];
+  const uniqueToA = [];
+  const uniqueToB = [];
+
+  for (const [id, additive] of mapA.entries()) {
+    if (mapB.has(id)) {
+      sharedAdditives.push(additive);
+    } else {
+      uniqueToA.push(additive);
+    }
+  }
+
+  for (const [id, additive] of mapB.entries()) {
+    if (!mapA.has(id)) {
+      uniqueToB.push(additive);
+    }
+  }
+
+  const severityA = getStatutoryVerdictSeverity(analysisA.euCompliance);
+  const severityB = getStatutoryVerdictSeverity(analysisB.euCompliance);
+  const restrictedA = analysisA.summaryMetrics.euRestrictedCount;
+  const restrictedB = analysisB.summaryMetrics.euRestrictedCount;
+  const addCountA = analysisA.summaryMetrics.totalFlaggedAdditives;
+  const addCountB = analysisB.summaryMetrics.totalFlaggedAdditives;
+  const vegA = analysisA.vegBlindspots.hasBlindspots;
+  const vegB = analysisB.vegBlindspots.hasBlindspots;
+  const novaA = analysisA.novaGroup.group;
+  const novaB = analysisB.novaGroup.group;
+  const sugarA = analysisA.hiddenSugars.detectedCount;
+  const sugarB = analysisB.hiddenSugars.detectedCount;
+
+  // Collect objective pros for each item across all dimensions
+  const prosA = [];
+  const prosB = [];
+
+  if (severityA !== severityB) {
+    (severityA < severityB ? prosA : prosB).push(
+      "avoids EU-banned additives / mandatory Annex V child warnings"
+    );
+  }
+  if (restrictedA !== restrictedB) {
+    (restrictedA < restrictedB ? prosA : prosB).push(
+      "no EU category-restricted additives"
+    );
+  }
+  if (addCountA !== addCountB) {
+    const diffAdd = Math.abs(addCountA - addCountB);
+    (addCountA < addCountB ? prosA : prosB).push(
+      `${diffAdd} fewer flagged additive${diffAdd > 1 ? "s" : ""}`
+    );
+  }
+  if (vegA !== vegB) {
+    (!vegA ? prosA : prosB).push("veg-dot safe");
+  }
+  if (novaA !== novaB) {
+    (novaA < novaB ? prosA : prosB).push(
+      `lower NOVA tier (Group ${Math.min(novaA, novaB)} vs ${Math.max(novaA, novaB)})`
+    );
+  }
+  if (sugarA !== sugarB) {
+    const diffSugar = Math.abs(sugarA - sugarB);
+    (sugarA < sugarB ? prosA : prosB).push(
+      `${diffSugar} fewer sugar stream${diffSugar > 1 ? "s" : ""}`
+    );
+  }
+
+  let cleanerOption = "TIE";
+  let summaryHeadline = "";
+
+  if (prosA.length > 0 && prosB.length === 0) {
+    cleanerOption = "A";
+    summaryHeadline = `${nameA} has fewer regulatory flags overall: ${prosA.join(", ")}.`;
+  } else if (prosB.length > 0 && prosA.length === 0) {
+    cleanerOption = "B";
+    summaryHeadline = `${nameB} has fewer regulatory flags overall: ${prosB.join(", ")}.`;
+  } else if (prosA.length > 0 && prosB.length > 0) {
+    // Statutory EU ban / Annex V warning takes precedence if only one fails hard EU shelf compliance
+    if (severityA !== severityB) {
+      cleanerOption = severityA < severityB ? "A" : "B";
+      const winnerName = cleanerOption === "A" ? nameA : nameB;
+      const winnerPros = cleanerOption === "A" ? prosA : prosB;
+      const loserName = cleanerOption === "A" ? nameB : nameA;
+      const loserPros = cleanerOption === "A" ? prosB : prosA;
+      summaryHeadline = `${winnerName} meets EU shelf rules (${winnerPros.join(", ")}), though ${loserName} has trade-off advantages (${loserPros.join(", ")}).`;
+    } else {
+      cleanerOption = "TRADE_OFF";
+      summaryHeadline = `Mixed trade-offs — ${nameA}: ${prosA.join(", ")} · ${nameB}: ${prosB.join(", ")}.`;
+    }
+  } else {
+    summaryHeadline = `${nameA} and ${nameB} show an equivalent overall regulatory & additive footprint (${addCountA} flagged additives each).`;
+  }
+
+  return {
+    comparedAt: new Date().toISOString(),
+    itemA: { name: nameA, analysis: analysisA },
+    itemB: { name: nameB, analysis: analysisB },
+    comparison: {
+      cleanerOption,
+      summaryHeadline,
+      prosA,
+      prosB,
+      sharedAdditives,
+      uniqueToA,
+      uniqueToB,
+      metricsDiff: {
+        additiveCountA: addCountA,
+        additiveCountB: addCountB,
+        sugarCountA: sugarA,
+        sugarCountB: sugarB,
+        novaGroupA: novaA,
+        novaGroupB: novaB,
+      },
+    },
+  };
+}
+
 module.exports = {
   analyzeIngredients,
+  compareTwoProducts,
   detectAdditives,
   detectHiddenSugars,
   detectVegDotBlindspots,

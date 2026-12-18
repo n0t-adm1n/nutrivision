@@ -6,7 +6,7 @@ const path = require("path");
 require("dotenv").config();
 
 const { extractTextFromImage } = require("./services/ocrService");
-const { analyzeIngredients } = require("./services/analyzerService");
+const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 
 const app = express();
@@ -152,6 +152,41 @@ app.get("/api/rules", (req, res) => {
     count: regulatoryRules.length,
     rules: regulatoryRules,
   });
+});
+
+// 7. Side-by-Side Custom Two-Item Regulatory Comparison
+app.post("/api/compare-custom", (req, res) => {
+  try {
+    const { itemA, itemB } = req.body || {};
+
+    if (
+      !itemA ||
+      typeof itemA.ingredientsText !== "string" ||
+      !itemA.ingredientsText.trim()
+    ) {
+      return res.status(400).json({
+        error: "Please provide non-empty ingredientsText for Item A.",
+      });
+    }
+
+    if (
+      !itemB ||
+      typeof itemB.ingredientsText !== "string" ||
+      !itemB.ingredientsText.trim()
+    ) {
+      return res.status(400).json({
+        error: "Please provide non-empty ingredientsText for Item B.",
+      });
+    }
+
+    const result = compareTwoProducts(itemA, itemB);
+    return res.json(result);
+  } catch (error) {
+    console.error("Custom Compare Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to compare the two ingredient lists.",
+    });
+  }
 });
 
 // --------------------------------------------------
