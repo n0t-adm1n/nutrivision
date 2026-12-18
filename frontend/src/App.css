@@ -1768,15 +1768,20 @@ body {
   animation: editorialFadeUp 0.35s ease-out;
 }
 
-.minimal-hero {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 4rem 0 4.25rem;
+.minimal-hero-split {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 0 3.25rem;
+}
+
+.minimal-hero-copy {
+  text-align: left;
 }
 
 .minimal-eyebrow {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.15rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1786,11 +1791,11 @@ body {
 }
 
 .minimal-headline {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.2rem;
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 4.8vw, 3.65rem);
+  font-size: clamp(2.25rem, 4.1vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.07;
+  line-height: 1.08;
   letter-spacing: -0.04em;
   color: var(--text-main);
 }
@@ -1805,19 +1810,32 @@ body {
 }
 
 .minimal-subtitle {
-  margin: 0 auto 2.25rem;
-  max-width: 615px;
-  font-size: 1.04rem;
+  margin: 0 0 2rem;
+  max-width: 530px;
+  font-size: 1.02rem;
   line-height: 1.65;
   color: var(--text-body);
 }
 
 .minimal-cta-row {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.35rem;
+}
+
+.hero-visual-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-svg-art {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
 }
 
 .btn-editorial-primary {
@@ -2263,9 +2281,28 @@ body {
    Responsive Breakpoints
    -------------------------------------------------- */
 
-@media (max-width: 820px) {
-  .minimal-hero {
-    padding: 2.75rem 0 3rem;
+@media (max-width: 860px) {
+  .minimal-hero-split {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .minimal-hero-copy {
+    text-align: center;
+  }
+
+  .minimal-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .minimal-cta-row {
+    justify-content: center;
+  }
+
+  .hero-visual-wrap {
+    justify-content: center;
   }
 
   .minimal-pillars,

@@ -1,39 +1,44 @@
 import { ArrowRight } from "./Icons";
+import HeroIllustration from "./HeroIllustration";
 
 export default function LandingPage({ onLaunchScanner, onLaunchCompare, onLaunchDualQuality }) {
   return (
     <div className="minimal-landing">
-      {/* Centered Minimal Hero */}
-      <section className="minimal-hero" aria-label="NutriVision Introduction">
-        <p className="minimal-eyebrow">INDIA PACKAGED FOOD AUDIT</p>
+      {/* Clean Split Editorial Hero */}
+      <section className="minimal-hero-split" aria-label="NutriVision Introduction">
+        <div className="minimal-hero-copy">
+          <p className="minimal-eyebrow">INDIA PACKAGED FOOD AUDIT</p>
 
-        <h1 className="minimal-headline">
-          Know what&apos;s <em className="hero-serif-italic">really</em> inside the food India eats.
-        </h1>
+          <h1 className="minimal-headline">
+            Know what&apos;s <em className="hero-serif-italic">really</em> inside the food India eats.
+          </h1>
 
-        <p className="minimal-subtitle">
-          Scan Indian food labels or barcodes to uncover hidden sugars, palmolein oils, non-veg glazing blindspots, and additives banned or restricted abroad.
-        </p>
+          <p className="minimal-subtitle">
+            Scan Indian food labels or barcodes to uncover hidden sugars, palmolein oils, non-veg glazing blindspots, and additives banned or restricted abroad.
+          </p>
 
-        <div className="minimal-cta-row">
-          <button
-            type="button"
-            className="btn-editorial-primary"
-            onClick={() => onLaunchScanner({ mode: "samples" })}
-          >
-            <span>Open Label Scanner</span>
-            <ArrowRight className="hero-arrow" />
-          </button>
+          <div className="minimal-cta-row">
+            <button
+              type="button"
+              className="btn-editorial-primary"
+              onClick={() => onLaunchScanner({ mode: "samples" })}
+            >
+              <span>Open Label Scanner</span>
+              <ArrowRight className="hero-arrow" />
+            </button>
 
-          <button
-            type="button"
-            className="btn-editorial-link"
-            onClick={onLaunchDualQuality}
-          >
-            <span>Compare 10 Brands (India vs. EU)</span>
-            <ArrowRight className="hero-arrow" />
-          </button>
+            <button
+              type="button"
+              className="btn-editorial-link"
+              onClick={onLaunchDualQuality}
+            >
+              <span>Compare 10 Brands (India vs. EU)</span>
+              <ArrowRight className="hero-arrow" />
+            </button>
+          </div>
         </div>
+
+        <HeroIllustration />
       </section>
 
       {/* Quiet 3-Column Feature Strip (Borderless Editorial) */}
