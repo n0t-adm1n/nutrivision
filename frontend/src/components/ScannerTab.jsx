@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react";
-import ComplianceVerdict from "./ComplianceVerdict";
-import ConsumerSummary from "./ConsumerSummary";
-import FoodIntelligencePanel from "./FoodIntelligencePanel";
-import AdditivesTable from "./AdditivesTable";
 import LabelVerificationPanel from "./LabelVerificationPanel";
+import ScanResultsView from "./ScanResultsView";
 import SampleChips from "./SampleChips";
 import { CameraIcon, BarcodeIcon, SparklesIcon, ScanIcon } from "./Icons";
 import {
@@ -638,82 +635,36 @@ export default function ScannerTab({
         </div>
       )}
 
-      {/* 2. Phase 2 Human-in-the-Loop Verification Screen */}
-      {structuredProduct && (
-        <>
-          {barcodeProduct?.imageUrl && (
-            <div className="surface-card product-match-card verified-match-strip">
-              <img
-                src={barcodeProduct.imageUrl}
-                alt={barcodeProduct.productName}
-                className="product-match-thumb"
-              />
-              <div className="product-match-details">
-                <span className="match-title">{barcodeProduct.productName}</span>
-                <span className="match-brand">
-                  Brand: {barcodeProduct.brand}
-                  {barcodeProduct.quantity ? ` · ${barcodeProduct.quantity}` : ""}
-                  {barcodeProduct.nutriScore ? ` · Nutri-Score ${barcodeProduct.nutriScore}` : ""}
-                </span>
-              </div>
-            </div>
-          )}
-
-          <LabelVerificationPanel
-            product={structuredProduct}
-            onChangeProduct={(next) => {
-              setStructuredProduct(next);
-              setAnalysisResult(null);
-            }}
-            onReparseIngredients={handleReparseIngredients}
-            reparsing={reparsing}
-            confirmed={isConfirmed}
-            onChangeConfirmed={setIsConfirmed}
-            onConfirmAndAnalyze={handleConfirmAndAnalyze}
-            analyzing={analysisLoading}
-            onBackToInput={handleResetToInput}
-            error={error}
-          />
-        </>
+      {/* 2. 4-Step Verification Screen (hidden once analysis results are shown) */}
+      {structuredProduct && !analysisResult && (
+        <LabelVerificationPanel
+          product={structuredProduct}
+          onChangeProduct={(next) => {
+            setStructuredProduct(next);
+          }}
+          onReparseIngredients={handleReparseIngredients}
+          reparsing={reparsing}
+          confirmed={isConfirmed}
+          onChangeConfirmed={setIsConfirmed}
+          onConfirmAndAnalyze={handleConfirmAndAnalyze}
+          analyzing={analysisLoading}
+          onBackToInput={handleResetToInput}
+          error={error}
+        />
       )}
 
-      {/* 3. Analysis Results Surface */}
-      {analysisResult && (
-        <section className="results-surface" aria-label="Regulatory Compliance Report">
-          {analysisResult.verification?.requiresReview && (
-            <div className="ocr-unverified-result-note">
-              Analysis is based on <strong>unverified OCR text</strong>
-              {typeof analysisResult.verification.confidence === "number"
-                ? ` (${analysisResult.verification.confidence}% confidence)`
-                : ""}
-              . Please verify ingredient names, INS/E-codes, and nutrition values above.
-            </div>
-          )}
-
-          {/* Main Verdict Banner */}
-          <ComplianceVerdict compliance={analysisResult.euCompliance} />
-
-          {/* Plain-Language Bento Cards (Single Source of Truth) */}
-          <ConsumerSummary analysis={analysisResult} />
-
-          {/* Phase 3: Food Intelligence & Nutrition Analysis (6 dedicated views) */}
-          <FoodIntelligencePanel
-            product={structuredProduct}
-            analysis={analysisResult}
-          />
-
-          {/* Progressive Disclosure: Full Legal Matrix */}
-          <AdditivesTable additives={analysisResult.flaggedAdditives} />
-
-          {onSendToCompare && structuredProduct && (
-            <div className="send-to-compare-bar">
-              <span className="send-to-compare-text">
-                Want to compare <strong>{structuredProduct.productName || "this product"}</strong> with another food label?
-              </span>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() =>
+      {/* 3. Calm Consumer Analysis Results View (Single Source of Truth) */}
+      {analysisResult && structuredProduct && (
+        <ScanResultsView
+          product={structuredProduct}
+          analysis={analysisResult}
+          imageUrl={barcodeProduct?.imageUrl || null}
+          verified={isConfirmed}
+          onEditLabel={() => setAnalysisResult(null)}
+          onNewScan={handleResetToInput}
+          onSendToCompare={
+            onSendToCompare
+              ? () =>
                   onSendToCompare({
                     ...structuredProduct,
                     verification: {
@@ -721,13 +672,9 @@ export default function ScannerTab({
                       verified: isConfirmed,
                     },
                   })
-                }
-              >
-                Send to Compare →
-              </button>
-            </div>
-          )}
-        </section>
+              : null
+          }
+        />
       )}
     </div>
   );
