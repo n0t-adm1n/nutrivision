@@ -92,3 +92,13 @@ export async function compareNutritionProfiles(nutritionA, nutritionB) {
   });
   return response.data;
 }
+
+/**
+ * Phase 4: Multi-Product Comparison (2 to 4 products across all 4 dimensions).
+ */
+export async function compareMultipleProductsApi(products) {
+  const response = await axios.post(`${API_BASE}/compare-products`, {
+    products,
+  });
+  return response.data;
+}

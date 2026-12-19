@@ -8,7 +8,7 @@ const { createNormalizedProduct, VERIFICATION_STATUS } = require("../models/prod
 const { analyzeIngredients } = require("../services/analyzerService");
 
 console.log("=================================================");
-console.log("Running NutriVision 2.0 Phase 1 Service Tests...");
+console.log("Running NutriVision Phase 1 Service Tests...");
 console.log("=================================================\n");
 
 let passed = 0;

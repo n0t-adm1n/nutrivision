@@ -22,7 +22,7 @@ async function fetchAndAnalyzeBarcode(barcode) {
     const url = `${OPEN_FOOD_FACTS_URL}/${cleanBarcode}.json`;
     const response = await axios.get(url, {
       headers: {
-        "User-Agent": "NutriVision-Food-Label-Analyzer/2.0 (academic-regulatory-research)",
+        "User-Agent": "NutriVision-Food-Label-Analyzer (academic-regulatory-research)",
       },
       timeout: 10000,
     });

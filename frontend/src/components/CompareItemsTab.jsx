@@ -13,60 +13,138 @@ import {
   validateImageFile,
   extractOcrFromImage,
   lookupBarcodeProduct,
-  compareCustomProducts,
-  compareNutritionProfiles,
+  compareMultipleProductsApi,
 } from "../services/api";
 import { DEMO_BARCODES } from "../constants/demoData";
+
+const MAX_SLOTS = 4;
 
 const DEMO_PAIRS = [
   {
     id: "lays-in-vs-eu",
     label: "Lay's India vs. EU Formula",
-    itemA: {
-      name: "Lay's Classic (India Pack)",
-      ingredientsText:
-        "Potatoes, Edible Vegetable Oil (Palmolein Oil), Iodized Salt, Antioxidant (INS 319 - TBHQ)",
-    },
-    itemB: {
-      name: "Lay's Salted (EU / UK Pack)",
-      ingredientsText:
-        "Potatoes, Vegetable Oils (High-Oleic Sunflower Oil, Rapeseed Oil), Salt",
-    },
+    items: [
+      {
+        name: "Lay's Classic (India Pack)",
+        brand: "Lay's",
+        servingSize: "30 g",
+        ingredientsText:
+          "Potatoes, Edible Vegetable Oil (Palmolein Oil), Iodized Salt, Antioxidant (INS 319 - TBHQ)",
+        nutrition: {
+          available: true,
+          basis: "100g",
+          servingSize: "30 g",
+          valuesPer100g: {
+            energyKcal: 554, energyKj: 2311, fat: 35.5, saturatedFat: 14, transFat: 0.1,
+            carbohydrates: 51.7, sugars: 2.6, addedSugars: 0.5, fiber: 0, proteins: 7, salt: null, sodium: 0.204,
+          },
+        },
+      },
+      {
+        name: "Lay's Salted (EU / UK Pack)",
+        brand: "Lay's",
+        servingSize: "30 g",
+        ingredientsText:
+          "Potatoes, Vegetable Oils (High-Oleic Sunflower Oil, Rapeseed Oil), Salt",
+        nutrition: {
+          available: true,
+          basis: "100g",
+          servingSize: "30 g",
+          valuesPer100g: {
+            energyKcal: 536, energyKj: 2235, fat: 32, saturatedFat: 3.1, transFat: null,
+            carbohydrates: 53, sugars: 0.5, addedSugars: null, fiber: 4.5, proteins: 6.4, salt: null, sodium: 0.52,
+          },
+        },
+      },
+    ],
   },
   {
     id: "drink-vs-whole",
     label: "Drink Mix vs. Oats & Honey",
-    itemA: {
-      name: "Instant Orange Drink Mix",
-      ingredientsText:
-        "Sugar, Acidity Regulators (INS 330), Fruit Powder (1%), Colours (INS 171, INS 110, INS 102), Maltodextrin, Stabilizer (INS 466), Artificial Sweetener (INS 955)",
-    },
-    itemB: {
-      name: "Roasted Oats & Honey Mix",
-      ingredientsText: "Wholegrain Rolled Oats, Almonds, Raisins, Honey",
-    },
+    items: [
+      {
+        name: "Instant Orange Drink Mix",
+        brand: "Demo Drink",
+        servingSize: "25 g",
+        ingredientsText:
+          "Sugar, Acidity Regulators (INS 330), Fruit Powder (1%), Colours (INS 171, INS 110, INS 102), Maltodextrin, Stabilizer (INS 466), Artificial Sweetener (INS 955)",
+        nutrition: {
+          available: true,
+          basis: "100g",
+          servingSize: "25 g",
+          valuesPer100g: {
+            energyKcal: 380, energyKj: null, fat: 0, saturatedFat: 0, transFat: 0,
+            carbohydrates: 95, sugars: 88, addedSugars: 85, fiber: null, proteins: 0, salt: null, sodium: 0.12,
+          },
+        },
+      },
+      {
+        name: "Roasted Oats & Honey Mix",
+        brand: "Demo Cereal",
+        servingSize: "40 g",
+        ingredientsText: "Wholegrain Rolled Oats, Almonds, Raisins, Honey",
+        nutrition: {
+          available: true,
+          basis: "100g",
+          servingSize: "40 g",
+          valuesPer100g: {
+            energyKcal: 410, energyKj: null, fat: 11.5, saturatedFat: 1.4, transFat: 0,
+            carbohydrates: 62, sugars: 14, addedSugars: null, fiber: 8, proteins: 12, salt: null, sodium: 0.02,
+          },
+        },
+      },
+    ],
   },
   {
     id: "cookies-vs-popcorn",
     label: "Cream Cookies vs. Butter Popcorn",
-    itemA: {
-      name: "Chocolate Cream Cookies",
-      ingredientsText:
-        "Refined Wheat Flour (Maida), Sugar (34%), Refined Palmolein Oil, Invert Sugar Syrup, Liquid Glucose, Cocoa Solids, Emulsifiers (INS 322, INS 471), Glazing Agent (INS 904)",
-    },
-    itemB: {
-      name: "Packaged Butter Popcorn",
-      ingredientsText:
-        "Popped corn 88.7%, refined edible palmolein oil (tbhq), iodized salt, nature identical flavour, table butter 0.07% and beta carotene",
-    },
+    items: [
+      {
+        name: "Chocolate Cream Cookies",
+        brand: "Demo Bakery",
+        servingSize: "25 g",
+        ingredientsText:
+          "Refined Wheat Flour (Maida), Sugar (34%), Refined Palmolein Oil, Invert Sugar Syrup, Liquid Glucose, Cocoa Solids, Emulsifiers (INS 322, INS 471), Glazing Agent (INS 904)",
+        nutrition: null,
+      },
+      {
+        name: "Packaged Butter Popcorn",
+        brand: "Demo Snacks",
+        servingSize: "30 g",
+        ingredientsText:
+          "Popped corn 88.7%, refined edible palmolein oil (tbhq), iodized salt, nature identical flavour, table butter 0.07% and beta carotene",
+        nutrition: null,
+      },
+    ],
   },
 ];
 
-const createEmptySlot = (defaultName) => ({
+const RESULT_TABS = [
+  { id: "nutrition", label: "Nutrition" },
+  { id: "ingredients", label: "Ingredients" },
+  { id: "additives", label: "Additives & Allergens" },
+  { id: "regulatory", label: "Regulatory" },
+];
+
+const CHART_COLORS = ["#0f172a", "#059669", "#d97706", "#2563eb"];
+const CHART_KEYS = [
+  { key: "energy", label: "Energy" },
+  { key: "totalFat", label: "Total Fat" },
+  { key: "saturatedFat", label: "Sat. Fat" },
+  { key: "carbohydrates", label: "Carbs" },
+  { key: "totalSugars", label: "Total Sugars" },
+  { key: "protein", label: "Protein" },
+];
+
+const createEmptySlot = (defaultName, overrides = {}) => ({
+  slotId: `${Date.now()}-${Math.random()}`,
   name: defaultName,
+  brand: "",
+  barcode: "",
+  servingSize: "",
   ingredientsText: "",
   inputMode: "text", // "text" | "barcode" | "ocr"
-  source: "manual", // "manual" | "barcode" | "ocr"
+  source: "manual", // "manual" | "open_food_facts" | "ocr"
   barcodeInput: "",
   barcodeLoading: false,
   ocrLoading: false,
@@ -74,14 +152,33 @@ const createEmptySlot = (defaultName) => ({
   ocrConfidenceLevel: null,
   isOcrVerified: false,
   productMeta: null,
+  nutrition: null,
+  declaredAllergens: [],
   slotError: "",
+  ...overrides,
 });
 
-function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
+function ItemSlotCard({
+  label,
+  slot,
+  canRemove,
+  onRemove,
+  onUpdate,
+  onBarcodeLookup,
+  onOcrUpload,
+}) {
   return (
     <div className="compare-slot-card">
       <div className="slot-header-row">
-        <span className="slot-badge-tag">{label}</span>
+        <div className="slot-title-left">
+          <span className="slot-badge-tag">{label}</span>
+          {slot.source === "open_food_facts" && (
+            <span className="fi-cat-pill">Open Food Facts</span>
+          )}
+          {slot.source === "ocr" && (
+            <span className="fi-cat-pill">OCR</span>
+          )}
+        </div>
         <div className="slot-mode-pills">
           <button
             type="button"
@@ -104,23 +201,49 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
             onClick={() => onUpdate({ inputMode: "ocr", slotError: "" })}
           >
             <CameraIcon className="slot-mode-icon" />
-            <span>Photo OCR</span>
+            <span>OCR</span>
           </button>
+          {canRemove && (
+            <button
+              type="button"
+              className="slot-remove-btn"
+              onClick={onRemove}
+              title={`Remove Product ${label}`}
+              aria-label={`Remove Product ${label}`}
+            >
+              ×
+            </button>
+          )}
         </div>
       </div>
 
-      <div className="slot-name-field">
-        <label className="slot-field-label" htmlFor={`item-name-${label}`}>
-          Product Name
-        </label>
-        <input
-          id={`item-name-${label}`}
-          type="text"
-          className="slot-text-input"
-          value={slot.name}
-          onChange={(e) => onUpdate({ name: e.target.value })}
-          placeholder={`e.g., Product ${label}`}
-        />
+      <div className="slot-name-row">
+        <div className="slot-name-field">
+          <label className="slot-field-label" htmlFor={`item-name-${slot.slotId}`}>
+            Product Name
+          </label>
+          <input
+            id={`item-name-${slot.slotId}`}
+            type="text"
+            className="slot-text-input"
+            value={slot.name}
+            onChange={(e) => onUpdate({ name: e.target.value })}
+            placeholder={`e.g., Product ${label}`}
+          />
+        </div>
+        <div className="slot-serve-field">
+          <label className="slot-field-label" htmlFor={`item-serve-${slot.slotId}`}>
+            Serving Size
+          </label>
+          <input
+            id={`item-serve-${slot.slotId}`}
+            type="text"
+            className="slot-text-input"
+            value={slot.servingSize || ""}
+            onChange={(e) => onUpdate({ servingSize: e.target.value })}
+            placeholder="e.g., 30 g"
+          />
+        </div>
       </div>
 
       {slot.inputMode === "barcode" && (
@@ -229,14 +352,17 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
 
       <div className="slot-textarea-group">
         <div className="slot-textarea-header">
-          <label className="slot-field-label" htmlFor={`item-ing-${label}`}>
+          <label className="slot-field-label" htmlFor={`item-ing-${slot.slotId}`}>
             Ingredients Declaration
           </label>
-          <span className="char-badge">{slot.ingredientsText.length} chars</span>
+          <span className="char-badge">
+            {slot.nutrition?.available ? "Nutrition loaded · " : ""}
+            {slot.ingredientsText.length} chars
+          </span>
         </div>
         <textarea
-          id={`item-ing-${label}`}
-          rows={4}
+          id={`item-ing-${slot.slotId}`}
+          rows={3}
           className="editor-textarea slot-textarea"
           value={slot.ingredientsText}
           onChange={(e) => onUpdate({ ingredientsText: e.target.value })}
@@ -252,225 +378,166 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
   );
 }
 
-function renderVerdictCell(analysis) {
-  const { euCompliance } = analysis;
-  const isNonCompliant = euCompliance.verdict === "NON_COMPLIANT";
-  const isWarning = euCompliance.verdict === "RESTRICTED_WARNING_REQUIRED";
-
-  return (
-    <div className="cmp-verdict-cell">
-      <div className="cmp-verdict-badges">
-        {isNonCompliant ? (
-          <span className="cmp-pill pill-rose">
-            <ShieldBan className="cmp-pill-icon" />
-            <span>{euCompliance.pill}</span>
-          </span>
-        ) : isWarning ? (
-          <span className="cmp-pill pill-amber">
-            <AlertTriangle className="cmp-pill-icon" />
-            <span>{euCompliance.pill}</span>
-          </span>
-        ) : (
-          <span className="cmp-pill pill-emerald">
-            <CheckCircle2 className="cmp-pill-icon" />
-            <span>{euCompliance.pill}</span>
-          </span>
-        )}
-        {euCompliance.hasRestrictedAdditives && euCompliance.verdict === "COMPLIANT" && (
-          <span className="caution-tag-pill">Category-Restricted</span>
-        )}
-      </div>
-      <p className="cmp-cell-sub">{euCompliance.title}</p>
-    </div>
-  );
-}
-
-function formatAdditiveChipLabel(item) {
-  const hasCode = item.code && item.code !== "N/A" && /^(?:INS|E\s*\d|BVO)/i.test(item.code);
-  return hasCode ? `${item.code} · ${item.name}` : item.name;
-}
-
-function renderAdditiveDiffCell(analysis, uniqueIds) {
-  const { flaggedAdditives } = analysis;
-  if (!flaggedAdditives || flaggedAdditives.length === 0) {
-    return <span className="clean-label-pill">0 Flagged Additives</span>;
-  }
-
-  return (
-    <div className="cmp-diff-cell">
-      <span className="cmp-count-label">
-        {flaggedAdditives.length} Flagged Additive{flaggedAdditives.length === 1 ? "" : "s"}
+function renderVerdictPill(euCompliance) {
+  if (!euCompliance) return null;
+  if (euCompliance.verdict === "NON_COMPLIANT") {
+    return (
+      <span className="cmp-pill pill-rose">
+        <ShieldBan className="cmp-pill-icon" />
+        <span>{euCompliance.pill}</span>
       </span>
-      <div className="badges-flex">
-        {flaggedAdditives.map((item) => {
-          const isUnique = uniqueIds.has(item.id);
-          return (
-            <span
-              key={item.id}
-              className={isUnique ? "additive-chip-warn" : "additive-chip-neutral"}
-              title={isUnique ? "Unique to this item" : "Present in both items"}
-            >
-              {formatAdditiveChipLabel(item)}
-              {isUnique ? " ★" : ""}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function renderSugarCell(analysis) {
-  const { hiddenSugars, sugarTriggers } = analysis;
-  const pillClass = hiddenSugars.sugarSplittingDetected
-    ? "pill-amber"
-    : hiddenSugars.detectedCount > 0
-    ? "pill-neutral"
-    : "pill-emerald";
-  const label = hiddenSugars.sugarSplittingDetected
-    ? `Sugar Splitting (${hiddenSugars.detectedCount})`
-    : `${hiddenSugars.detectedCount} Sugar Source${hiddenSugars.detectedCount === 1 ? "" : "s"}`;
-
-  return (
-    <div className="cmp-diff-cell">
-      <span className={`cmp-pill ${pillClass}`}>{label}</span>
-      {sugarTriggers.length > 0 && (
-        <div className="badges-flex">
-          {sugarTriggers.map((t, i) => (
-            <span key={i} className="trigger-pill">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function renderVegCell(analysis) {
-  if (!analysis.vegBlindspots.hasBlindspots) {
-    return <span className="cmp-pill pill-emerald">Veg Safe</span>;
+    );
+  }
+  if (euCompliance.verdict === "RESTRICTED_WARNING_REQUIRED") {
+    return (
+      <span className="cmp-pill pill-amber">
+        <AlertTriangle className="cmp-pill-icon" />
+        <span>{euCompliance.pill}</span>
+      </span>
+    );
   }
   return (
-    <div className="cmp-diff-cell">
-      <span className="cmp-pill pill-amber">Blindspot Found</span>
-      <div className="badges-flex">
-        {analysis.vegBlindspotTriggers.map((t, i) => (
-          <span key={i} className="trigger-pill warn">
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
+    <span className="cmp-pill pill-emerald">
+      <CheckCircle2 className="cmp-pill-icon" />
+      <span>{euCompliance.pill}</span>
+    </span>
   );
 }
 
-function renderNovaCell(analysis) {
-  const { novaGroup, novaTriggers } = analysis;
-  const pillClass =
-    novaGroup.group === 4 ? "pill-rose" : novaGroup.group === 3 ? "pill-amber" : "pill-emerald";
+function buildInitialSlots(incomingProducts = []) {
+  const defaults = [
+    createEmptySlot(DEMO_PAIRS[0].items[0].name, {
+      brand: DEMO_PAIRS[0].items[0].brand,
+      servingSize: DEMO_PAIRS[0].items[0].servingSize,
+      ingredientsText: DEMO_PAIRS[0].items[0].ingredientsText,
+      nutrition: DEMO_PAIRS[0].items[0].nutrition,
+    }),
+    createEmptySlot(DEMO_PAIRS[0].items[1].name, {
+      brand: DEMO_PAIRS[0].items[1].brand,
+      servingSize: DEMO_PAIRS[0].items[1].servingSize,
+      ingredientsText: DEMO_PAIRS[0].items[1].ingredientsText,
+      nutrition: DEMO_PAIRS[0].items[1].nutrition,
+    }),
+  ];
 
-  return (
-    <div className="cmp-diff-cell">
-      <span className={`cmp-pill ${pillClass}`}>NOVA Group {novaGroup.group}</span>
-      {novaTriggers.length > 0 && (
-        <div className="badges-flex">
-          {novaTriggers.map((t, i) => (
-            <span key={i} className="trigger-pill danger">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function renderBarcodeMetaCell(meta) {
-  if (!meta) {
-    return <span className="subtle-dash">Manual / OCR input</span>;
+  if (!incomingProducts || incomingProducts.length === 0) {
+    return defaults;
   }
-  return (
-    <div className="cmp-meta-lines">
-      <span>Brand: {meta.brand}</span>
-      {meta.nutriScore && (
-        <span className={`grade-pill grade-${meta.nutriScore.toLowerCase()}`}>
-          Nutri-Score {meta.nutriScore}
-        </span>
-      )}
-    </div>
+
+  const mapped = incomingProducts.slice(0, MAX_SLOTS).map((prod) =>
+    createEmptySlot(prod.productName || "Scanned Product", {
+      brand: prod.brand || "",
+      barcode: prod.barcode || "",
+      servingSize: prod.servingSize || prod.nutrition?.servingSize || "",
+      ingredientsText: prod.ingredients?.rawText || "",
+      source: prod.source || "manual",
+      ocrConfidence: prod.verification?.confidence ?? null,
+      ocrConfidenceLevel: prod.verification?.confidenceLevel ?? null,
+      isOcrVerified: Boolean(prod.verification?.verified),
+      nutrition: prod.nutrition || null,
+      declaredAllergens: prod.ingredients?.declaredAllergens || [],
+      productMeta: prod.identity
+        ? {
+            productName: prod.productName,
+            brand: prod.brand,
+            imageUrl: prod.identity.imageUrl,
+            quantity: prod.identity.quantity,
+            nutriScore: prod.nutrition?.nutriScore,
+          }
+        : null,
+    })
   );
+
+  // Ensure at least 2 comparison slots are always visible
+  while (mapped.length < 2) {
+    mapped.push(createEmptySlot(`Product ${String.fromCharCode(65 + mapped.length)}`));
+  }
+  return mapped;
 }
 
-export default function CompareItemsTab({ onInspectInScanner }) {
-  const [slotA, setSlotA] = useState(() => ({
-    ...createEmptySlot("Lay's Classic (India Pack)"),
-    ingredientsText: DEMO_PAIRS[0].itemA.ingredientsText,
-  }));
-  const [slotB, setSlotB] = useState(() => ({
-    ...createEmptySlot("Lay's Salted (EU / UK Pack)"),
-    ingredientsText: DEMO_PAIRS[0].itemB.ingredientsText,
-  }));
+export default function CompareItemsTab({
+  onInspectInScanner,
+  incomingProducts = [],
+  onClearIncoming,
+}) {
+  const [slots, setSlots] = useState(() => buildInitialSlots(incomingProducts));
 
   const [comparing, setComparing] = useState(false);
   const [error, setError] = useState("");
-  const [comparisonResult, setComparisonResult] = useState(null);
-  const [nutritionCompare, setNutritionCompare] = useState(null);
-  const [nutCompareMode, setNutCompareMode] = useState("per100"); // "per100" | "serving"
+  const [comparisonData, setComparisonData] = useState(null);
+  const [activeSection, setActiveSection] = useState("nutrition");
+  const [nutMode, setNutMode] = useState("base"); // "base" | "serving"
 
-  const updateSlot = (which, patch) => {
-    const setter = which === "A" ? setSlotA : setSlotB;
-    setter((prev) => ({ ...prev, ...patch }));
+  const updateSlot = (index, patch) => {
+    setSlots((prev) =>
+      prev.map((slot, i) => (i === index ? { ...slot, ...patch } : slot))
+    );
   };
 
-  const handleSlotBarcode = async (which, rawCode) => {
+  const handleAddSlot = () => {
+    if (slots.length >= MAX_SLOTS) return;
+    const label = String.fromCharCode(65 + slots.length);
+    setSlots((prev) => [...prev, createEmptySlot(`Product ${label}`)]);
+  };
+
+  const handleRemoveSlot = (index) => {
+    if (slots.length <= 2) return;
+    setSlots((prev) => prev.filter((_, i) => i !== index));
+    setComparisonData(null);
+  };
+
+  const handleSlotBarcode = async (index, rawCode) => {
     const code = String(rawCode || "").trim();
     if (!code) {
-      updateSlot(which, { slotError: "Enter a numeric barcode first." });
+      updateSlot(index, { slotError: "Enter a numeric barcode first." });
       return;
     }
 
-    updateSlot(which, { barcodeLoading: true, slotError: "" });
+    updateSlot(index, { barcodeLoading: true, slotError: "" });
     try {
       const data = await lookupBarcodeProduct(code);
       if (data.found && data.product) {
-        updateSlot(which, {
+        updateSlot(index, {
           name: data.product.productName || `Barcode ${code}`,
+          brand: data.product.brand || "",
+          barcode: code,
+          servingSize: data.product.servingSize || "",
           ingredientsText: data.product.ingredientsText || "",
-          source: "barcode",
+          source: "open_food_facts",
           ocrConfidence: null,
           ocrConfidenceLevel: null,
           isOcrVerified: false,
           productMeta: data.product,
+          nutrition: data.product.nutrition || null,
           slotError: data.product.ingredientsText
             ? ""
             : "Product found, but no ingredients list available in Open Food Facts.",
         });
       } else {
-        updateSlot(which, { slotError: data.message || "Barcode not found." });
+        updateSlot(index, { slotError: data.message || "Barcode not found." });
       }
     } catch (err) {
-      updateSlot(which, {
+      updateSlot(index, {
         slotError: err.response?.data?.error || "Failed to look up barcode.",
       });
     } finally {
-      updateSlot(which, { barcodeLoading: false });
+      updateSlot(index, { barcodeLoading: false });
     }
   };
 
-  const handleSlotOcr = async (which, file) => {
+  const handleSlotOcr = async (index, file) => {
     const validationError = validateImageFile(file);
     if (validationError) {
-      updateSlot(which, { slotError: validationError });
+      updateSlot(index, { slotError: validationError });
       return;
     }
 
-    updateSlot(which, { ocrLoading: true, slotError: "" });
+    updateSlot(index, { ocrLoading: true, slotError: "" });
 
     try {
       const data = await extractOcrFromImage(file);
       const text = data.text || "";
-      updateSlot(which, {
+      updateSlot(index, {
         ingredientsText: text,
         source: "ocr",
         productMeta: null,
@@ -480,20 +547,20 @@ export default function CompareItemsTab({ onInspectInScanner }) {
         slotError: text.trim() ? "" : "No legible text detected. Try editing manually.",
       });
     } catch (err) {
-      updateSlot(which, {
+      updateSlot(index, {
         slotError: err.response?.data?.error || "OCR processing failed.",
       });
     } finally {
-      updateSlot(which, { ocrLoading: false });
+      updateSlot(index, { ocrLoading: false });
     }
   };
 
-  const runCompare = async (overrideA, overrideB) => {
-    const targetA = overrideA || slotA;
-    const targetB = overrideB || slotB;
+  const runCompare = async (overrideSlots) => {
+    const targets = overrideSlots || slots;
+    const validCount = targets.filter((s) => s.ingredientsText.trim()).length;
 
-    if (!targetA.ingredientsText.trim() || !targetB.ingredientsText.trim()) {
-      setError("Please provide ingredients for both Item A and Item B before comparing.");
+    if (validCount < 2) {
+      setError("Please provide ingredients for at least 2 products before comparing.");
       return;
     }
 
@@ -501,40 +568,23 @@ export default function CompareItemsTab({ onInspectInScanner }) {
     setError("");
 
     try {
-      const data = await compareCustomProducts(
-        {
-          name: targetA.name.trim() || "Item A",
-          ingredientsText: targetA.ingredientsText.trim(),
-          source: targetA.source || "manual",
-          verified: targetA.source === "ocr" ? targetA.isOcrVerified : false,
-          ocrConfidence: targetA.ocrConfidence ?? null,
-          nutrition: targetA.productMeta?.nutrition ?? null,
-        },
-        {
-          name: targetB.name.trim() || "Item B",
-          ingredientsText: targetB.ingredientsText.trim(),
-          source: targetB.source || "manual",
-          verified: targetB.source === "ocr" ? targetB.isOcrVerified : false,
-          ocrConfidence: targetB.ocrConfidence ?? null,
-          nutrition: targetB.productMeta?.nutrition ?? null,
-        }
-      );
-      const nutA = targetA.productMeta?.nutrition ?? null;
-      const nutB = targetB.productMeta?.nutrition ?? null;
-      let nutResult = null;
-      if (nutA?.available || nutB?.available) {
-        try {
-          nutResult = await compareNutritionProfiles(nutA, nutB);
-        } catch {
-          nutResult = null;
-        }
-      }
-      setNutritionCompare(nutResult);
-      setComparisonResult({
-        ...data,
-        metaA: targetA.productMeta || null,
-        metaB: targetB.productMeta || null,
-      });
+      const payload = targets.map((s, idx) => ({
+        id: `slot-${String.fromCharCode(65 + idx)}`,
+        name: s.name.trim() || `Product ${String.fromCharCode(65 + idx)}`,
+        brand: s.brand || null,
+        barcode: s.barcode || null,
+        servingSize: s.servingSize || null,
+        ingredientsText: s.ingredientsText.trim(),
+        source: s.source || "manual",
+        verified: s.source === "ocr" ? s.isOcrVerified : false,
+        ocrConfidence: s.ocrConfidence ?? null,
+        imageUrl: s.productMeta?.imageUrl || null,
+        nutrition: s.nutrition || null,
+        declaredAllergens: s.declaredAllergens || [],
+      }));
+
+      const data = await compareMultipleProductsApi(payload);
+      setComparisonData(data);
     } catch (err) {
       setError(err.response?.data?.error || "Comparison failed.");
     } finally {
@@ -543,56 +593,51 @@ export default function CompareItemsTab({ onInspectInScanner }) {
   };
 
   const handleLoadDemoPair = (pair) => {
-    const nextA = {
-      ...createEmptySlot(pair.itemA.name),
-      ingredientsText: pair.itemA.ingredientsText,
-    };
-    const nextB = {
-      ...createEmptySlot(pair.itemB.name),
-      ingredientsText: pair.itemB.ingredientsText,
-    };
-    setSlotA(nextA);
-    setSlotB(nextB);
+    const next = pair.items.map((item) =>
+      createEmptySlot(item.name, {
+        brand: item.brand || "",
+        servingSize: item.servingSize || "",
+        ingredientsText: item.ingredientsText,
+        nutrition: item.nutrition || null,
+        source: "manual",
+      })
+    );
+    setSlots(next);
     setError("");
-    runCompare(nextA, nextB);
+    runCompare(next);
   };
 
-  const handleSwapSlots = () => {
-    const prevA = slotA;
-    const prevB = slotB;
-    setSlotA(prevB);
-    setSlotB(prevA);
-    if (comparisonResult) {
-      runCompare(prevB, prevA);
-    }
+  const handleSwapFirstTwo = () => {
+    if (slots.length < 2) return;
+    const next = [...slots];
+    [next[0], next[1]] = [next[1], next[0]];
+    setSlots(next);
+    if (comparisonData) runCompare(next);
   };
 
-  const handleClearBoth = () => {
-    setSlotA(createEmptySlot("Item A"));
-    setSlotB(createEmptySlot("Item B"));
-    setComparisonResult(null);
-    setNutritionCompare(null);
+  const handleClearAll = () => {
+    setSlots([createEmptySlot("Product A"), createEmptySlot("Product B")]);
+    setComparisonData(null);
     setError("");
+    if (onClearIncoming) onClearIncoming();
   };
 
-  const uniqueAIds = new Set(
-    comparisonResult?.comparison?.uniqueToA?.map((a) => a.id) || []
-  );
-  const uniqueBIds = new Set(
-    comparisonResult?.comparison?.uniqueToB?.map((b) => b.id) || []
-  );
+  const activeNutMatrix =
+    nutMode === "serving"
+      ? comparisonData?.nutritionComparison?.perServingComparison
+      : comparisonData?.nutritionComparison?.per100Comparison;
 
   return (
     <div className="compare-items-wrapper">
-      {/* Clean Header Banner */}
+      {/* Header Banner */}
       <div className="surface-card intro-banner">
         <div className="intro-icon-box">
           <ScaleIcon className="intro-icon" />
         </div>
         <div className="intro-text">
-          <h2 className="intro-title">Compare Any Two Food Products</h2>
+          <h2 className="intro-title">Product Comparison</h2>
           <p className="intro-body">
-            Load two products via text, barcodes, or packaging photos to compare EU regulatory compliance, shared vs. unique additives, sugar splitting, and NOVA processing tiers side by side.
+            Compare 2 to 4 packaged food products across declared nutrition (per 100g/ml &amp; per serving), ingredient order &amp; overlap, additives &amp; allergens, and statutory regulatory frameworks.
           </p>
         </div>
       </div>
@@ -614,23 +659,21 @@ export default function CompareItemsTab({ onInspectInScanner }) {
         </div>
       </div>
 
-      {/* Side-by-Side Inputs */}
+      {/* Product Selector Slots (2 to 4) */}
       <div className="surface-card">
         <div className="compare-inputs-grid">
-          <ItemSlotCard
-            label="A"
-            slot={slotA}
-            onUpdate={(patch) => updateSlot("A", patch)}
-            onBarcodeLookup={(code) => handleSlotBarcode("A", code)}
-            onOcrUpload={(file) => handleSlotOcr("A", file)}
-          />
-          <ItemSlotCard
-            label="B"
-            slot={slotB}
-            onUpdate={(patch) => updateSlot("B", patch)}
-            onBarcodeLookup={(code) => handleSlotBarcode("B", code)}
-            onOcrUpload={(file) => handleSlotOcr("B", file)}
-          />
+          {slots.map((slot, idx) => (
+            <ItemSlotCard
+              key={slot.slotId}
+              label={String.fromCharCode(65 + idx)}
+              slot={slot}
+              canRemove={slots.length > 2}
+              onRemove={() => handleRemoveSlot(idx)}
+              onUpdate={(patch) => updateSlot(idx, patch)}
+              onBarcodeLookup={(code) => handleSlotBarcode(idx, code)}
+              onOcrUpload={(file) => handleSlotOcr(idx, file)}
+            />
+          ))}
         </div>
 
         {error && <div className="toast-error">{error}</div>}
@@ -640,248 +683,476 @@ export default function CompareItemsTab({ onInspectInScanner }) {
             type="button"
             className="btn btn-glow-primary"
             onClick={() => runCompare()}
-            disabled={comparing || !slotA.ingredientsText.trim() || !slotB.ingredientsText.trim()}
+            disabled={comparing}
           >
             <ScanIcon className="btn-icon" />
-            <span>{comparing ? "Comparing Items..." : "Compare Item A vs. Item B"}</span>
+            <span>{comparing ? "Comparing Products..." : `Compare ${slots.length} Products`}</span>
           </button>
 
-          <button type="button" className="btn btn-outline btn-sm" onClick={handleSwapSlots}>
+          {slots.length < MAX_SLOTS && (
+            <button type="button" className="btn btn-outline btn-sm" onClick={handleAddSlot}>
+              + Add Product ({String.fromCharCode(65 + slots.length)})
+            </button>
+          )}
+
+          <button type="button" className="btn btn-outline btn-sm" onClick={handleSwapFirstTwo}>
             Swap A ↔ B
           </button>
 
-          <button type="button" className="btn btn-ghost" onClick={handleClearBoth}>
-            Clear Both
+          <button type="button" className="btn btn-ghost" onClick={handleClearAll}>
+            Clear All
           </button>
         </div>
       </div>
 
-      {/* Side-by-Side Diff Results */}
-      {comparisonResult && (
-        <section className="surface-card comparison-display-card" aria-label="Comparison Result">
-          <div className="cmp-summary-banner">
-            <div className="cmp-summary-copy">
-              <span className="cmp-summary-kicker">REGULATORY COMPARISON SUMMARY</span>
-              <p className="cmp-summary-headline">{comparisonResult.comparison.summaryHeadline}</p>
-            </div>
-            <div className="cmp-diff-counters">
-              <span className="cmp-counter-pill">
-                Shared: <strong>{comparisonResult.comparison.sharedAdditives.length}</strong>
-              </span>
-              <span className="cmp-counter-pill">
-                Unique to A: <strong>{comparisonResult.comparison.uniqueToA.length}</strong>
-              </span>
-              <span className="cmp-counter-pill">
-                Unique to B: <strong>{comparisonResult.comparison.uniqueToB.length}</strong>
-              </span>
-            </div>
+      {/* Comparison Results */}
+      {comparisonData && (
+        <div className="cmp-results-stack">
+          {/* Product Overview Cards */}
+          <div className="cmp-overview-grid">
+            {comparisonData.products.map((prod, idx) => (
+              <div key={prod.id} className="surface-card cmp-overview-card">
+                <div className="cmp-overview-top">
+                  <span
+                    className="cmp-slot-dot"
+                    style={{ background: CHART_COLORS[idx % CHART_COLORS.length] }}
+                  >
+                    {prod.slotLabel}
+                  </span>
+                  {renderVerdictPill(prod.euCompliance)}
+                </div>
+                <h4 className="cmp-overview-name">{prod.name}</h4>
+                <p className="cmp-overview-meta">
+                  {prod.brand ? `${prod.brand} · ` : ""}
+                  {prod.servingSize ? `Serve: ${prod.servingSize} · ` : ""}
+                  {prod.source === "open_food_facts"
+                    ? "Open Food Facts"
+                    : prod.source === "ocr"
+                    ? prod.verified
+                      ? "OCR (Verified)"
+                      : "OCR (Unverified)"
+                    : "Manual"}
+                </p>
+                <div className="cmp-overview-stats">
+                  <span className="fi-cat-pill">{prod.flaggedAdditivesCount} Additives</span>
+                  <span className="fi-cat-pill">{prod.sugarCount} Sugars</span>
+                  <span className="fi-cat-pill">
+                    NOVA {prod.processingIndicator?.group}
+                    {prod.processingIndicator?.isProvisional ? " (Prov.)" : ""}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="table-container">
-            <table className="comparison-matrix">
-              <thead>
-                <tr>
-                  <th style={{ width: "22%" }}>Audit Dimension</th>
-                  <th style={{ width: "39%" }}>
-                    <div className="jurisdiction-th">
-                      <span className="flag-circle">A</span>
-                      <span>{comparisonResult.itemA.name}</span>
+          {/* Section 4: Intelligent Objective Comparison Summary */}
+          <section className="surface-card fi-panel" aria-label="Comparison Summary">
+            <div className="cmp-summary-banner-v2">
+              <span className="fi-kicker">INTELLIGENT COMPARISON SUMMARY</span>
+              <p className="cmp-summary-headline-v2">{comparisonData.summary.headline}</p>
+              {comparisonData.summary.missingDataNotes?.length > 0 && (
+                <div className="verify-warnings-box">
+                  {comparisonData.summary.missingDataNotes.map((note, idx) => (
+                    <p key={idx} className="verify-warning-line">
+                      • Missing data: {note}
+                    </p>
+                  ))}
+                </div>
+              )}
+              <p className="nutrition-footnote">
+                {comparisonData.summary.neutralityDisclaimer}
+              </p>
+            </div>
+
+            {/* 4 Dimension Tabs */}
+            <div className="fi-tablist" role="tablist" aria-label="Comparison Dimensions">
+              {RESULT_TABS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSection === t.id}
+                  className={`fi-tab-btn ${activeSection === t.id ? "active" : ""}`}
+                  onClick={() => setActiveSection(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {/* SECTION 1: NUTRITION COMPARISON */}
+            {activeSection === "nutrition" && (
+              <div className="fi-pane">
+                <div className="fi-nut-toolbar">
+                  <div className="ocr-layout-toggle" role="group" aria-label="Nutrition Basis">
+                    <button
+                      type="button"
+                      className={`ocr-toggle-btn ${nutMode === "base" ? "active" : ""}`}
+                      onClick={() => setNutMode("base")}
+                    >
+                      Per 100g/ml
+                    </button>
+                    <button
+                      type="button"
+                      className={`ocr-toggle-btn ${nutMode === "serving" ? "active" : ""}`}
+                      onClick={() => setNutMode("serving")}
+                    >
+                      Per Serving
+                    </button>
+                  </div>
+                </div>
+
+                {!activeNutMatrix?.available ? (
+                  <div className="fi-empty-box">
+                    <p className="fi-empty-copy">{activeNutMatrix?.limitation}</p>
+                  </div>
+                ) : (
+                  <>
+                    {/* Grouped Visual Bar Chart */}
+                    <div className="fi-chart-card">
+                      <span className="parsed-block-label">
+                        Visual Comparison ({nutMode === "serving" ? "Per Serving" : `Per ${activeNutMatrix.basis}`})
+                      </span>
+                      <div className="cmp-grouped-chart">
+                        {CHART_KEYS.map((ck) => {
+                          const row = activeNutMatrix.rows.find((r) => r.key === ck.key);
+                          if (!row || !row.values.some((v) => v.value !== null)) return null;
+                          const maxVal = Math.max(
+                            ...row.values.map((v) => (typeof v.value === "number" ? v.value : 0)),
+                            1
+                          );
+                          return (
+                            <div key={ck.key} className="cmp-chart-group">
+                              <span className="cmp-chart-label">{ck.label}</span>
+                              <div className="cmp-chart-bars">
+                                {row.values.map((v, i) => (
+                                  <div key={v.productId} className="cmp-chart-bar-line">
+                                    <span
+                                      className="cmp-chart-key"
+                                      style={{ color: CHART_COLORS[i % CHART_COLORS.length] }}
+                                    >
+                                      {comparisonData.products[i]?.slotLabel}
+                                    </span>
+                                    <div className="fi-bar-track">
+                                      <div
+                                        className="fi-bar-fill"
+                                        style={{
+                                          width: v.value !== null ? `${Math.max(2, (v.value / maxVal) * 100)}%` : "0%",
+                                          background: CHART_COLORS[i % CHART_COLORS.length],
+                                        }}
+                                      />
+                                    </div>
+                                    <span className="cmp-chart-val">
+                                      {v.value !== null ? `${v.value} ${v.unit}` : "N/D"}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </th>
-                  <th style={{ width: "39%" }}>
-                    <div className="jurisdiction-th">
-                      <span className="flag-circle eu">B</span>
-                      <span>{comparisonResult.itemB.name}</span>
+
+                    {/* Side-by-Side Nutrition Table */}
+                    <div className="nutrition-facts-table-wrap">
+                      <table className="nutrition-facts-table">
+                        <thead>
+                          <tr>
+                            <th>Nutrient</th>
+                            {comparisonData.products.map((p) => (
+                              <th key={p.id}>
+                                {p.slotLabel}: {p.name}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {activeNutMatrix.rows.map((row) => (
+                            <tr key={row.key}>
+                              <td className="nut-label-cell">{row.label}</td>
+                              {row.values.map((v, i) => (
+                                <td key={v.productId}>
+                                  {v.value !== null ? (
+                                    <div className="cmp-nut-cell">
+                                      <strong>
+                                        {v.value} {v.unit}
+                                      </strong>
+                                      {i > 0 && v.deltaFromFirst !== null && (
+                                        <span className="cmp-delta-tag">
+                                          {v.deltaFromFirst > 0 ? `+${v.deltaFromFirst}` : v.deltaFromFirst}
+                                          {v.percentDiffFromFirst !== null
+                                            ? ` (${v.percentDiffFromFirst > 0 ? "+" : ""}${v.percentDiffFromFirst}%)`
+                                            : ""}
+                                        </span>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    <span className="nut-not-declared">Not declared</span>
+                                  )}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="factor-cell">
-                    <span className="factor-title">EU Market Verdict</span>
-                    <span className="factor-sub">EFSA banned &amp; Annex V rules</span>
-                  </td>
-                  <td>{renderVerdictCell(comparisonResult.itemA.analysis)}</td>
-                  <td>{renderVerdictCell(comparisonResult.itemB.analysis)}</td>
-                </tr>
-
-                <tr>
-                  <td className="factor-cell">
-                    <span className="factor-title">Flagged Additives</span>
-                    <span className="factor-sub">★ denotes unique to this item</span>
-                  </td>
-                  <td>{renderAdditiveDiffCell(comparisonResult.itemA.analysis, uniqueAIds)}</td>
-                  <td>{renderAdditiveDiffCell(comparisonResult.itemB.analysis, uniqueBIds)}</td>
-                </tr>
-
-                <tr>
-                  <td className="factor-cell">
-                    <span className="factor-title">Sugar Engineering</span>
-                    <span className="factor-sub">Streams &amp; sugar splitting</span>
-                  </td>
-                  <td>{renderSugarCell(comparisonResult.itemA.analysis)}</td>
-                  <td>{renderSugarCell(comparisonResult.itemB.analysis)}</td>
-                </tr>
-
-                <tr>
-                  <td className="factor-cell">
-                    <span className="factor-title">Veg-Dot Transparency</span>
-                    <span className="factor-sub">Animal/insect glaze blindspots</span>
-                  </td>
-                  <td>{renderVegCell(comparisonResult.itemA.analysis)}</td>
-                  <td>{renderVegCell(comparisonResult.itemB.analysis)}</td>
-                </tr>
-
-                <tr>
-                  <td className="factor-cell">
-                    <span className="factor-title">NOVA Processing Tier</span>
-                    <span className="factor-sub">Industrial processing grade</span>
-                  </td>
-                  <td>{renderNovaCell(comparisonResult.itemA.analysis)}</td>
-                  <td>{renderNovaCell(comparisonResult.itemB.analysis)}</td>
-                </tr>
-
-                {(comparisonResult.metaA || comparisonResult.metaB) && (
-                  <tr>
-                    <td className="factor-cell">
-                      <span className="factor-title">Barcode Metadata</span>
-                      <span className="factor-sub">Open Food Facts record</span>
-                    </td>
-                    <td>{renderBarcodeMetaCell(comparisonResult.metaA)}</td>
-                    <td>{renderBarcodeMetaCell(comparisonResult.metaB)}</td>
-                  </tr>
+                  </>
                 )}
+              </div>
+            )}
+
+            {/* SECTION 2: INGREDIENT COMPARISON */}
+            {activeSection === "ingredients" && (
+              <div className="fi-pane">
+                {comparisonData.ingredientComparison.allIdentical ? (
+                  <div className="fi-empty-box">
+                    <p className="fi-empty-title">Identical Ingredient Declarations</p>
+                    <p className="fi-empty-copy">
+                      All compared products list the exact same ingredients in the same sequence.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="verify-sub-box">
+                      <span className="parsed-block-label">
+                        Shared Across All ({comparisonData.ingredientComparison.sharedByAll.length})
+                      </span>
+                      {comparisonData.ingredientComparison.sharedByAll.length > 0 ? (
+                        <div className="order-chips-row">
+                          {comparisonData.ingredientComparison.sharedByAll.map((ing) => (
+                            <span key={ing.key} className="order-chip">
+                              {ing.name}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="subtle-dash">No exact shared ingredient entries</span>
+                      )}
+                    </div>
+
+                    <div className="fi-cards-grid">
+                      {comparisonData.ingredientComparison.uniqueByProduct.map((u) => (
+                        <div key={u.productId} className="fi-info-card">
+                          <span className="parsed-block-label">Unique to {u.productName}</span>
+                          {u.uniqueIngredients.length > 0 ? (
+                            <div className="order-chips-row">
+                              {u.uniqueIngredients.map((ing) => (
+                                <span key={ing.key} className="additive-chip-warn">
+                                  #{ing.order} {ing.name}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="subtle-dash">None</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    {comparisonData.ingredientComparison.orderDifferences.length > 0 && (
+                      <div className="nutrition-facts-table-wrap">
+                        <span className="parsed-block-label" style={{ display: "block", marginBottom: "0.4rem" }}>
+                          Ingredient Order Differences
+                        </span>
+                        <table className="nutrition-facts-table">
+                          <thead>
+                            <tr>
+                              <th>Ingredient</th>
+                              <th>Position by Product</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {comparisonData.ingredientComparison.orderDifferences.map((od) => (
+                              <tr key={od.key}>
+                                <td className="nut-label-cell">{od.name}</td>
+                                <td>
+                                  {od.positions.map((pos) => (
+                                    <span key={pos.productId} className="order-chip" style={{ marginRight: "0.35rem" }}>
+                                      {pos.productName}: <strong>#{pos.order}</strong>
+                                    </span>
+                                  ))}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {/* Sugar Sources per Product */}
+                <div className="fi-cards-grid">
+                  {comparisonData.ingredientComparison.sugarSourcesByProduct.map((sp) => (
+                    <div key={sp.productId} className="fi-info-card">
+                      <div className="fi-info-head">
+                        <span className="fi-info-name">{sp.productName} — Sugars</span>
+                        <span className="fi-cat-pill">
+                          {sp.detectedCount} source{sp.detectedCount === 1 ? "" : "s"}
+                        </span>
+                      </div>
+                      {sp.sources.length > 0 ? (
+                        <div className="order-chips-row">
+                          {sp.sources.map((s, idx) => (
+                            <span key={idx} className="trigger-pill">
+                              {s.matchedAlias || s.canonicalName}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="subtle-dash">No caloric sugar aliases detected</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <p className="order-disclaimer">
+                  {comparisonData.ingredientComparison.orderDisclaimer}
+                </p>
+              </div>
+            )}
+
+            {/* SECTION 3: ADDITIVES & ALLERGENS */}
+            {activeSection === "additives" && (
+              <div className="fi-pane">
+                {comparisonData.additiveRegulatoryComparison.allAdditives.length === 0 ? (
+                  <div className="fi-empty-box">
+                    <p className="fi-empty-title">No flagged additives detected across products</p>
+                  </div>
+                ) : (
+                  <div className="nutrition-facts-table-wrap">
+                    <table className="nutrition-facts-table">
+                      <thead>
+                        <tr>
+                          <th>Additive &amp; Purpose</th>
+                          {comparisonData.products.map((p) => (
+                            <th key={p.id}>{p.slotLabel}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {comparisonData.additiveRegulatoryComparison.allAdditives.map((add) => (
+                          <tr key={add.id}>
+                            <td>
+                              <div className="cmp-add-cell">
+                                <strong>{add.name}</strong>{" "}
+                                <span className="fi-code-inline">{add.code}</span>
+                                <span className="fi-info-meta">{add.commonPurpose}</span>
+                              </div>
+                            </td>
+                            {comparisonData.products.map((p) => (
+                              <td key={p.id}>
+                                {add.presentIn.includes(p.id) ? (
+                                  <span className="extract-status-pill status-uncertain">Present</span>
+                                ) : (
+                                  <span className="subtle-dash">—</span>
+                                )}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <div className="fi-cards-grid">
+                  {comparisonData.ingredientComparison.allergensByProduct.map((ap) => (
+                    <div key={ap.productId} className="fi-info-card">
+                      <span className="fi-info-name">{ap.productName} — Allergens</span>
+                      {ap.declared.length > 0 && (
+                        <div className="order-chips-row">
+                          {ap.declared.map((a) => (
+                            <span key={a.id} className="fi-risk-tag risk-high">
+                              Declared: {a.name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {ap.possibleIngredientMatches.length > 0 && (
+                        <div className="order-chips-row">
+                          {ap.possibleIngredientMatches.map((a) => (
+                            <span key={a.id} className="fi-risk-tag risk-moderate">
+                              Possible: {a.name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {ap.declared.length === 0 && ap.possibleIngredientMatches.length === 0 && (
+                        <span className="subtle-dash">No allergen terms detected (verify pack)</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* SECTION 4: REGULATORY COMPARISON */}
+            {activeSection === "regulatory" && (
+              <div className="fi-pane">
+                <div className="nutrition-facts-table-wrap">
+                  <table className="nutrition-facts-table">
+                    <thead>
+                      <tr>
+                        <th>Additive</th>
+                        <th>FSSAI (India)</th>
+                        <th>EFSA (EU)</th>
+                        <th>US FDA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comparisonData.additiveRegulatoryComparison.allAdditives.length === 0 ? (
+                        <tr>
+                          <td colSpan={4} className="nut-not-declared">
+                            No flagged additives requiring statutory citations across the compared items.
+                          </td>
+                        </tr>
+                      ) : (
+                        comparisonData.additiveRegulatoryComparison.allAdditives.map((add) => (
+                          <tr key={add.id}>
+                            <td>
+                              <strong>{add.name}</strong>
+                              <div className="fi-code-inline">{add.code}</div>
+                            </td>
+                            <td>
+                              <strong>{add.regulatoryLinks.fssai.status}</strong>
+                              <div className="fi-info-meta">{add.regulatoryLinks.fssai.citation}</div>
+                            </td>
+                            <td>
+                              <strong>{add.regulatoryLinks.eu.status}</strong>
+                              <div className="fi-info-meta">{add.regulatoryLinks.eu.citation}</div>
+                            </td>
+                            <td>
+                              <strong>{add.regulatoryLinks.fda.status}</strong>
+                              <div className="fi-info-meta">{add.regulatoryLinks.fda.citation}</div>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
 
                 {onInspectInScanner && (
-                  <tr>
-                    <td className="factor-cell">
-                      <span className="factor-title">Full Statutory Matrix</span>
-                      <span className="factor-sub">View legal citations per item</span>
-                    </td>
-                    <td>
+                  <div className="order-chips-row">
+                    {comparisonData.products.map((p) => (
                       <button
+                        key={p.id}
                         type="button"
                         className="btn btn-outline btn-sm"
-                        onClick={() => onInspectInScanner(comparisonResult.itemA.analysis.rawText)}
+                        onClick={() => onInspectInScanner(p.ingredientsText)}
                       >
-                        <span>Audit A in Scanner</span>
+                        <span>Inspect {p.slotLabel}: {p.name}</span>
                         <ArrowUpRight className="btn-inline-icon" />
                       </button>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        onClick={() => onInspectInScanner(comparisonResult.itemB.analysis.rawText)}
-                      >
-                        <span>Audit B in Scanner</span>
-                        <ArrowUpRight className="btn-inline-icon" />
-                      </button>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* Phase 3: Side-by-Side Nutritional Comparison (Per 100g/ml & Per Serving) */}
-      {comparisonResult && nutritionCompare && (
-        <section className="surface-card fi-panel" aria-label="Nutritional Comparison">
-          <div className="fi-header">
-            <div>
-              <span className="fi-kicker">NUTRITIONAL COMPARISON</span>
-              <h3 className="fi-title">
-                {comparisonResult.itemA.name} vs. {comparisonResult.itemB.name}
-              </h3>
-            </div>
-            <div className="ocr-layout-toggle" role="group" aria-label="Comparison Basis">
-              <button
-                type="button"
-                className={`ocr-toggle-btn ${nutCompareMode === "per100" ? "active" : ""}`}
-                onClick={() => setNutCompareMode("per100")}
-              >
-                Per 100g/ml
-              </button>
-              <button
-                type="button"
-                className={`ocr-toggle-btn ${nutCompareMode === "serving" ? "active" : ""}`}
-                onClick={() => setNutCompareMode("serving")}
-              >
-                Per Serving
-              </button>
-            </div>
-          </div>
-
-          {(() => {
-            const activeComp =
-              nutCompareMode === "serving"
-                ? nutritionCompare.perServingComparison
-                : nutritionCompare.per100Comparison;
-
-            if (!activeComp?.available) {
-              return (
-                <div className="fi-empty-box">
-                  <p className="fi-empty-copy">{activeComp?.limitation}</p>
-                </div>
-              );
-            }
-
-            return (
-              <div className="nutrition-facts-table-wrap">
-                <table className="nutrition-facts-table">
-                  <thead>
-                    <tr>
-                      <th>Nutrient</th>
-                      <th>{comparisonResult.itemA.name}</th>
-                      <th>{comparisonResult.itemB.name}</th>
-                      <th>Difference (B − A)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {activeComp.rows.map((row) => (
-                      <tr key={row.key}>
-                        <td className="nut-label-cell">{row.label}</td>
-                        <td>
-                          {row.valueA !== null ? (
-                            <strong>
-                              {row.valueA} {row.unit}
-                            </strong>
-                          ) : (
-                            <span className="nut-not-declared">Not declared</span>
-                          )}
-                        </td>
-                        <td>
-                          {row.valueB !== null ? (
-                            <strong>
-                              {row.valueB} {row.unit}
-                            </strong>
-                          ) : (
-                            <span className="nut-not-declared">Not declared</span>
-                          )}
-                        </td>
-                        <td>
-                          {row.delta !== null ? (
-                            <span className="fi-cat-pill">
-                              {row.delta > 0 ? `+${row.delta}` : row.delta} {row.unit}
-                              {row.percentDiff !== null ? ` (${row.percentDiff > 0 ? "+" : ""}${row.percentDiff}%)` : ""}
-                            </span>
-                          ) : (
-                            <span className="subtle-dash">—</span>
-                          )}
-                        </td>
-                      </tr>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+                )}
               </div>
-            );
-          })()}
-
-          <p className="fi-global-disclaimer">{nutritionCompare.disclaimer}</p>
-        </section>
+            )}
+          </section>
+        </div>
       )}
     </div>
   );

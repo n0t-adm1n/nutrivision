@@ -9,6 +9,7 @@ const { extractStructuredProduct } = require("./services/labelExtractionService"
 const { analyzeNutrition, compareNutrition } = require("./services/nutritionAnalysisService");
 const { analyzeIngredientIntelligence } = require("./services/ingredientIntelligenceService");
 const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerService");
+const { compareMultipleProducts } = require("./services/comparisonService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 
 const app = express();
@@ -388,6 +389,29 @@ app.post("/api/intelligence/compare-nutrition", (req, res) => {
     console.error("Nutrition Compare Error:", error);
     return res.status(500).json({
       error: error.message || "Failed to compare nutrition profiles.",
+    });
+  }
+});
+
+// 10. Phase 4: Multi-Product Comparison (2 to 4 products across 4 dimensions)
+app.post("/api/compare-products", (req, res) => {
+  try {
+    const { products } = req.body || {};
+    if (!Array.isArray(products) || products.length < 2) {
+      return res.status(400).json({
+        error: "Please provide at least 2 products in 'products' to compare.",
+      });
+    }
+
+    const result = compareMultipleProducts(products);
+    return res.json({
+      success: true,
+      ...result,
+    });
+  } catch (error) {
+    console.error("Multi-Product Compare Error:", error);
+    return res.status(400).json({
+      error: error.message || "Failed to compare the selected products.",
     });
   }
 });

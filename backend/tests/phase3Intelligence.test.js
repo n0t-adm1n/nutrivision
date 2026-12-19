@@ -16,7 +16,7 @@ const {
 const { detectAdditives, detectHiddenSugars } = require("../services/ingredientAnalysisService");
 
 console.log("=================================================");
-console.log("Running NutriVision 2.0 Phase 3 Tests...");
+console.log("Running NutriVision Phase 3 Tests...");
 console.log("=================================================\n");
 
 let passed = 0;

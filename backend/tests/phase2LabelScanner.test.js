@@ -6,7 +6,7 @@ const { analyzeNutrition } = require("../services/nutritionAnalysisService");
 const { VERIFICATION_STATUS } = require("../models/productModel");
 
 console.log("=================================================");
-console.log("Running NutriVision 2.0 Phase 2 Scanner Tests...");
+console.log("Running NutriVision Phase 2 Scanner Tests...");
 console.log("=================================================\n");
 
 let passed = 0;

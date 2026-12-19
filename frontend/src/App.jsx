@@ -13,6 +13,8 @@ function App() {
     mode: "samples",
     launchId: 0,
   });
+  const [compareInbox, setCompareInbox] = useState([]);
+  const [compareLaunchId, setCompareLaunchId] = useState(0);
 
   const navigateTo = (view) => {
     setActiveView(view);
@@ -30,6 +32,23 @@ function App() {
 
   const handleInspectInScanner = (ingredientsText) => {
     handleLaunchScanner({ text: ingredientsText, mode: "samples" });
+  };
+
+  const handleSendToCompare = (product) => {
+    if (!product) return;
+    setCompareInbox((prev) => [
+      ...prev.slice(-3),
+      {
+        ...product,
+        inboxId: Date.now() + Math.random(),
+      },
+    ]);
+    setCompareLaunchId((id) => id + 1);
+    navigateTo("compare");
+  };
+
+  const handleClearCompareInbox = () => {
+    setCompareInbox([]);
   };
 
   return (
@@ -50,11 +69,17 @@ function App() {
             key={`scanner-${scannerConfig.launchId}`}
             initialText={scannerConfig.text}
             initialMode={scannerConfig.mode}
+            onSendToCompare={handleSendToCompare}
           />
         )}
 
         {activeView === "compare" && (
-          <CompareItemsTab onInspectInScanner={handleInspectInScanner} />
+          <CompareItemsTab
+            key={`compare-${compareLaunchId}`}
+            onInspectInScanner={handleInspectInScanner}
+            incomingProducts={compareInbox}
+            onClearIncoming={handleClearCompareInbox}
+          />
         )}
 
         {activeView === "dualQuality" && (

@@ -68,7 +68,11 @@ function createEmptyManualProduct(ingredientsText = "") {
   };
 }
 
-export default function ScannerTab({ initialText = "", initialMode = "samples" }) {
+export default function ScannerTab({
+  initialText = "",
+  initialMode = "samples",
+  onSendToCompare,
+}) {
   const [inputMode, setInputMode] = useState(initialMode); // "samples" | "upload" | "barcode"
 
   // Image upload mode state (Combined photo OR separate Ingredients & Nutrition photos)
@@ -689,6 +693,29 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
 
           {/* Progressive Disclosure: Full Legal Matrix */}
           <AdditivesTable additives={analysisResult.flaggedAdditives} />
+
+          {onSendToCompare && structuredProduct && (
+            <div className="send-to-compare-bar">
+              <span className="send-to-compare-text">
+                Want to compare <strong>{structuredProduct.productName || "this product"}</strong> with another food label?
+              </span>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() =>
+                  onSendToCompare({
+                    ...structuredProduct,
+                    verification: {
+                      ...structuredProduct.verification,
+                      verified: isConfirmed,
+                    },
+                  })
+                }
+              >
+                Send to Compare →
+              </button>
+            </div>
+          )}
         </section>
       )}
     </div>
