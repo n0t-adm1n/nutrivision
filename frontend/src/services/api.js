@@ -2,6 +2,11 @@ import axios from "axios";
 
 export const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+const apiClient = axios.create({
+  baseURL: API_BASE,
+  withCredentials: true,
+});
+
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
@@ -21,7 +26,7 @@ export function validateImageFile(file) {
 export async function extractOcrFromImage(file) {
   const formData = new FormData();
   formData.append("image", file);
-  const response = await axios.post(`${API_BASE}/ocr`, formData, {
+  const response = await apiClient.post("/ocr", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;
@@ -46,7 +51,7 @@ export async function extractStructuredLabelOcr({
   if (brand) formData.append("brand", brand);
   if (barcode) formData.append("barcode", barcode);
 
-  const response = await axios.post(`${API_BASE}/ocr/label`, formData, {
+  const response = await apiClient.post("/ocr/label", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;
@@ -56,29 +61,29 @@ export async function extractStructuredLabelOcr({
  * Phase 2: Structured parsing of raw/pasted ingredient and nutrition text.
  */
 export async function parseStructuredLabel(payload) {
-  const response = await axios.post(`${API_BASE}/parse-label`, payload);
+  const response = await apiClient.post("/parse-label", payload);
   return response.data;
 }
 
 export async function analyzeIngredientsText(payload) {
   const body =
     typeof payload === "string" ? { ingredientsText: payload } : payload;
-  const response = await axios.post(`${API_BASE}/analyze-text`, body);
+  const response = await apiClient.post("/analyze-text", body);
   return response.data;
 }
 
 export async function lookupBarcodeProduct(code) {
-  const response = await axios.get(`${API_BASE}/barcode/${encodeURIComponent(code)}`);
+  const response = await apiClient.get(`/barcode/${encodeURIComponent(code)}`);
   return response.data;
 }
 
 export async function fetchDualQualityComparisons() {
-  const response = await axios.get(`${API_BASE}/comparisons`);
+  const response = await apiClient.get("/comparisons");
   return response.data;
 }
 
 export async function compareCustomProducts(itemA, itemB) {
-  const response = await axios.post(`${API_BASE}/compare-custom`, {
+  const response = await apiClient.post("/compare-custom", {
     itemA,
     itemB,
   });
@@ -86,7 +91,7 @@ export async function compareCustomProducts(itemA, itemB) {
 }
 
 export async function compareNutritionProfiles(nutritionA, nutritionB) {
-  const response = await axios.post(`${API_BASE}/intelligence/compare-nutrition`, {
+  const response = await apiClient.post("/intelligence/compare-nutrition", {
     nutritionA,
     nutritionB,
   });
@@ -97,7 +102,7 @@ export async function compareNutritionProfiles(nutritionA, nutritionB) {
  * Phase 4: Multi-Product Comparison (2 to 4 products across all 4 dimensions).
  */
 export async function compareMultipleProductsApi(products) {
-  const response = await axios.post(`${API_BASE}/compare-products`, {
+  const response = await apiClient.post("/compare-products", {
     products,
   });
   return response.data;
@@ -107,8 +112,8 @@ export async function compareMultipleProductsApi(products) {
  * Phase 5: Requests a downloadable PDF audit report built strictly from real product/analysis data.
  */
 export async function downloadAuditReportPdf({ product, analysis }) {
-  const response = await axios.post(
-    `${API_BASE}/reports/pdf`,
+  const response = await apiClient.post(
+    "/reports/pdf",
     { product, analysis },
     { responseType: "blob" }
   );
@@ -126,4 +131,58 @@ export async function downloadAuditReportPdf({ product, analysis }) {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+}
+
+// --------------------------------------------------
+// Auth (Optional — guest scanning stays unrestricted)
+// --------------------------------------------------
+
+export async function fetchCurrentUser() {
+  const response = await apiClient.get("/auth/me");
+  return response.data; // { authenticated, user }
+}
+
+export async function registerUser({ email, password, displayName, timezone }) {
+  const response = await apiClient.post("/auth/register", {
+    email,
+    password,
+    displayName,
+    timezone,
+  });
+  return response.data; // { user }
+}
+
+export async function loginUser({ email, password }) {
+  const response = await apiClient.post("/auth/login", {
+    email,
+    password,
+  });
+  return response.data; // { user }
+}
+
+export async function logoutUser() {
+  const response = await apiClient.post("/auth/logout");
+  return response.data; // { ok: true }
+}
+
+// --------------------------------------------------
+// Daily Packaged-Food Intake Logs
+// --------------------------------------------------
+
+export async function createIntakeLog(payload) {
+  const response = await apiClient.post("/logs", payload);
+  return response.data; // { log }
+}
+
+export async function fetchDailyIntake({ date, timezone } = {}) {
+  const params = {};
+  if (date) params.date = date;
+  if (timezone) params.timezone = timezone;
+  const response = await apiClient.get("/logs/daily", { params });
+  return response.data; // { date, timezone, dailyRefStandard, totalItems, totals, items, note }
+}
+
+export async function deleteIntakeLog(logId) {
+  const response = await apiClient.delete(`/logs/${encodeURIComponent(logId)}`);
+  return response.data; // { ok: true, id }
 }
