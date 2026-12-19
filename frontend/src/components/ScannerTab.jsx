@@ -182,6 +182,10 @@ export default function ScannerTab({
       setError("Please enter a numeric barcode.");
       return;
     }
+    if (!/^\d+$/.test(code)) {
+      setError("Barcode must contain digits only (typically 8 to 13 digits).");
+      return;
+    }
 
     setBarcodeLoading(true);
     setError("");
@@ -587,9 +591,16 @@ export default function ScannerTab({
               <div className="search-bar-row">
                 <input
                   type="text"
+                  inputMode="numeric"
                   placeholder="Enter 8 to 13 digit EAN/UPC barcode..."
                   value={barcodeInput}
                   onChange={(e) => setBarcodeInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleBarcodeLookup(barcodeInput);
+                    }
+                  }}
                   className="search-input"
                 />
                 <button

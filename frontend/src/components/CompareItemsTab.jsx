@@ -251,10 +251,17 @@ function ItemSlotCard({
           <div className="slot-barcode-row">
             <input
               type="text"
+              inputMode="numeric"
               className="slot-text-input"
               placeholder="Enter 8–13 digit EAN/UPC..."
               value={slot.barcodeInput}
               onChange={(e) => onUpdate({ barcodeInput: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  onBarcodeLookup(slot.barcodeInput);
+                }
+              }}
             />
             <button
               type="button"
@@ -490,6 +497,10 @@ export default function CompareItemsTab({
     const code = String(rawCode || "").trim();
     if (!code) {
       updateSlot(index, { slotError: "Enter a numeric barcode first." });
+      return;
+    }
+    if (!/^\d+$/.test(code)) {
+      updateSlot(index, { slotError: "Barcode must contain digits only." });
       return;
     }
 

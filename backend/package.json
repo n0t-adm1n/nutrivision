@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/analyzer.test.js"
+    "test": "node tests/analyzer.test.js && node tests/phase1Services.test.js && node tests/phase2LabelScanner.test.js && node tests/phase3Intelligence.test.js && node tests/phase4Comparison.test.js && node tests/phase5RegulatoryAndReport.test.js && node tests/integration.test.js",
+    "eval:ocr": "node tests/ocrEvaluationHarness.js"
   },
   "keywords": [],
   "author": "",
