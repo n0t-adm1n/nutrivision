@@ -84,3 +84,11 @@ export async function compareCustomProducts(itemA, itemB) {
   });
   return response.data;
 }
+
+export async function compareNutritionProfiles(nutritionA, nutritionB) {
+  const response = await axios.post(`${API_BASE}/intelligence/compare-nutrition`, {
+    nutritionA,
+    nutritionB,
+  });
+  return response.data;
+}

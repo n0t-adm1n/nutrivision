@@ -6,6 +6,8 @@ require("dotenv").config();
 const { getRegulatoryRules, getDualQualityPairs } = require("./data/dataLoader");
 const { extractTextFromImage } = require("./services/ocrService");
 const { extractStructuredProduct } = require("./services/labelExtractionService");
+const { analyzeNutrition, compareNutrition } = require("./services/nutritionAnalysisService");
+const { analyzeIngredientIntelligence } = require("./services/ingredientIntelligenceService");
 const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 
@@ -229,6 +231,7 @@ app.post("/api/analyze-text", (req, res) => {
       confidenceLevel,
       warnings,
       nutrition,
+      declaredAllergens,
     } = req.body || {};
 
     if (!ingredientsText || typeof ingredientsText !== "string" || !ingredientsText.trim()) {
@@ -244,6 +247,7 @@ app.post("/api/analyze-text", (req, res) => {
       confidenceLevel,
       warnings,
       nutrition,
+      declaredAllergens,
     });
     return res.json(analysis);
   } catch (error) {
@@ -320,6 +324,70 @@ app.post("/api/compare-custom", (req, res) => {
     console.error("Custom Compare Error:", error);
     return res.status(500).json({
       error: error.message || "Failed to compare the two ingredient lists.",
+    });
+  }
+});
+
+// 8. Phase 3: Food Intelligence (Independent Nutrition Analysis + Ingredient Intelligence)
+app.post("/api/intelligence/analyze", (req, res) => {
+  try {
+    const body = req.body || {};
+    const product = body.structuredProduct || null;
+    const ingredientsText = product?.ingredients?.rawText ?? body.ingredientsText ?? "";
+    const nutrition = product?.nutrition ?? body.nutrition ?? null;
+    const source = product?.source ?? body.source ?? "manual";
+    const verified = Boolean(product?.verification?.verified ?? body.verified);
+    const declaredAllergens =
+      product?.ingredients?.declaredAllergens ?? body.declaredAllergens ?? [];
+
+    const nutritionAnalysis = analyzeNutrition(nutrition);
+    const ingredientIntelligence = analyzeIngredientIntelligence(ingredientsText, {
+      source,
+      verified,
+      declaredAllergens,
+    });
+    const regulatoryAnalysis = ingredientsText.trim()
+      ? analyzeIngredients(ingredientsText, {
+          source,
+          verified,
+          ocrConfidence: product?.verification?.confidence ?? body.ocrConfidence ?? null,
+          confidenceLevel: product?.verification?.confidenceLevel ?? body.confidenceLevel ?? null,
+          warnings: product?.verification?.warnings ?? body.warnings ?? [],
+          nutrition,
+          declaredAllergens,
+        })
+      : null;
+
+    return res.json({
+      success: true,
+      analyzedAt: new Date().toISOString(),
+      nutritionAnalysis,
+      ingredientIntelligence,
+      regulatoryAnalysis,
+      disclaimer:
+        "Analyzes declared packaged-food label information only. Does not determine actual chemical composition, predict medical effects, or provide personalized medical advice.",
+    });
+  } catch (error) {
+    console.error("Food Intelligence Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to run Food Intelligence analysis.",
+    });
+  }
+});
+
+// 9. Phase 3: Nutritional Comparison (Per 100g/ml & Per Serving)
+app.post("/api/intelligence/compare-nutrition", (req, res) => {
+  try {
+    const { nutritionA, nutritionB } = req.body || {};
+    const result = compareNutrition(nutritionA || null, nutritionB || null);
+    return res.json({
+      success: true,
+      ...result,
+    });
+  } catch (error) {
+    console.error("Nutrition Compare Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to compare nutrition profiles.",
     });
   }
 });

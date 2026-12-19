@@ -14,6 +14,7 @@ import {
   extractOcrFromImage,
   lookupBarcodeProduct,
   compareCustomProducts,
+  compareNutritionProfiles,
 } from "../services/api";
 import { DEMO_BARCODES } from "../constants/demoData";
 
@@ -414,6 +415,8 @@ export default function CompareItemsTab({ onInspectInScanner }) {
   const [comparing, setComparing] = useState(false);
   const [error, setError] = useState("");
   const [comparisonResult, setComparisonResult] = useState(null);
+  const [nutritionCompare, setNutritionCompare] = useState(null);
+  const [nutCompareMode, setNutCompareMode] = useState("per100"); // "per100" | "serving"
 
   const updateSlot = (which, patch) => {
     const setter = which === "A" ? setSlotA : setSlotB;
@@ -516,6 +519,17 @@ export default function CompareItemsTab({ onInspectInScanner }) {
           nutrition: targetB.productMeta?.nutrition ?? null,
         }
       );
+      const nutA = targetA.productMeta?.nutrition ?? null;
+      const nutB = targetB.productMeta?.nutrition ?? null;
+      let nutResult = null;
+      if (nutA?.available || nutB?.available) {
+        try {
+          nutResult = await compareNutritionProfiles(nutA, nutB);
+        } catch {
+          nutResult = null;
+        }
+      }
+      setNutritionCompare(nutResult);
       setComparisonResult({
         ...data,
         metaA: targetA.productMeta || null,
@@ -557,6 +571,7 @@ export default function CompareItemsTab({ onInspectInScanner }) {
     setSlotA(createEmptySlot("Item A"));
     setSlotB(createEmptySlot("Item B"));
     setComparisonResult(null);
+    setNutritionCompare(null);
     setError("");
   };
 
@@ -769,6 +784,103 @@ export default function CompareItemsTab({ onInspectInScanner }) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {/* Phase 3: Side-by-Side Nutritional Comparison (Per 100g/ml & Per Serving) */}
+      {comparisonResult && nutritionCompare && (
+        <section className="surface-card fi-panel" aria-label="Nutritional Comparison">
+          <div className="fi-header">
+            <div>
+              <span className="fi-kicker">NUTRITIONAL COMPARISON</span>
+              <h3 className="fi-title">
+                {comparisonResult.itemA.name} vs. {comparisonResult.itemB.name}
+              </h3>
+            </div>
+            <div className="ocr-layout-toggle" role="group" aria-label="Comparison Basis">
+              <button
+                type="button"
+                className={`ocr-toggle-btn ${nutCompareMode === "per100" ? "active" : ""}`}
+                onClick={() => setNutCompareMode("per100")}
+              >
+                Per 100g/ml
+              </button>
+              <button
+                type="button"
+                className={`ocr-toggle-btn ${nutCompareMode === "serving" ? "active" : ""}`}
+                onClick={() => setNutCompareMode("serving")}
+              >
+                Per Serving
+              </button>
+            </div>
+          </div>
+
+          {(() => {
+            const activeComp =
+              nutCompareMode === "serving"
+                ? nutritionCompare.perServingComparison
+                : nutritionCompare.per100Comparison;
+
+            if (!activeComp?.available) {
+              return (
+                <div className="fi-empty-box">
+                  <p className="fi-empty-copy">{activeComp?.limitation}</p>
+                </div>
+              );
+            }
+
+            return (
+              <div className="nutrition-facts-table-wrap">
+                <table className="nutrition-facts-table">
+                  <thead>
+                    <tr>
+                      <th>Nutrient</th>
+                      <th>{comparisonResult.itemA.name}</th>
+                      <th>{comparisonResult.itemB.name}</th>
+                      <th>Difference (B − A)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {activeComp.rows.map((row) => (
+                      <tr key={row.key}>
+                        <td className="nut-label-cell">{row.label}</td>
+                        <td>
+                          {row.valueA !== null ? (
+                            <strong>
+                              {row.valueA} {row.unit}
+                            </strong>
+                          ) : (
+                            <span className="nut-not-declared">Not declared</span>
+                          )}
+                        </td>
+                        <td>
+                          {row.valueB !== null ? (
+                            <strong>
+                              {row.valueB} {row.unit}
+                            </strong>
+                          ) : (
+                            <span className="nut-not-declared">Not declared</span>
+                          )}
+                        </td>
+                        <td>
+                          {row.delta !== null ? (
+                            <span className="fi-cat-pill">
+                              {row.delta > 0 ? `+${row.delta}` : row.delta} {row.unit}
+                              {row.percentDiff !== null ? ` (${row.percentDiff > 0 ? "+" : ""}${row.percentDiff}%)` : ""}
+                            </span>
+                          ) : (
+                            <span className="subtle-dash">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })()}
+
+          <p className="fi-global-disclaimer">{nutritionCompare.disclaimer}</p>
         </section>
       )}
     </div>

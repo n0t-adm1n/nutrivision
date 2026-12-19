@@ -3,72 +3,126 @@
     "canonicalName": "Table Sugar / Sucrose",
     "aliases": ["Sugar", "White Sugar", "Cane Sugar", "Beet Sugar", "Refined Sugar", "Granulated Sugar", "Sucrose"],
     "type": "Refined Disaccharide",
-    "risk": "High glycemic index, empty calories, primary contributor to obesity and dental caries."
+    "risk": "High glycemic index, empty calories, primary contributor to obesity and dental caries.",
+    "whyCategorized": "Pure sucrose (glucose + fructose) added for sweetness; counts directly toward free/added sugars."
   },
   {
     "canonicalName": "Maltodextrin",
     "aliases": ["Maltodextrin", "Maltodextrine"],
     "type": "Hydrolyzed Starch",
-    "risk": "Glycemic index higher than table sugar (GI 110-185); rapidly spikes blood glucose, frequently used as cheap filler and carrier."
+    "risk": "Glycemic index higher than table sugar (GI 110-185); rapidly spikes blood glucose, frequently used as cheap filler and carrier.",
+    "whyCategorized": "Rapidly digestible starch hydrolysate that behaves metabolically like a simple sugar despite low sweetness."
   },
   {
     "canonicalName": "Liquid Glucose / Glucose Syrup",
     "aliases": ["Liquid Glucose", "Glucose Syrup", "Glucose-Fructose Syrup", "Glucose"],
     "type": "Concentrated Sugar Syrup",
-    "risk": "Manufactured from enzymatic hydrolysis of starch; promotes rapid insulin surge; popular industrial anti-crystallization agent."
+    "risk": "Manufactured from enzymatic hydrolysis of starch; promotes rapid insulin surge; popular industrial anti-crystallization agent.",
+    "whyCategorized": "Concentrated aqueous solution of glucose and oligosaccharides used to sweeten and modify texture."
   },
   {
     "canonicalName": "Invert Sugar Syrup",
     "aliases": ["Invert Sugar Syrup", "Invert Sugar", "Invert Syrup", "Inverted Sugar"],
     "type": "Equimolar Glucose + Fructose",
-    "risk": "Sweeter than regular sucrose; rapidly absorbed; masks lower ingredient ranking via sugar splitting."
+    "risk": "Sweeter than regular sucrose; rapidly absorbed; masks lower ingredient ranking via sugar splitting.",
+    "whyCategorized": "Chemically or enzymatically split sucrose syrup that retains moisture and boosts perceived sweetness."
   },
   {
     "canonicalName": "Dextrose",
     "aliases": ["Dextrose", "Dextrose Monohydrate", "Dextrose Anhydrous"],
     "type": "Simple Monosaccharide (D-Glucose)",
-    "risk": "Instant blood sugar elevation (GI 100); common carrier in seasoning mixes."
+    "risk": "Instant blood sugar elevation (GI 100); common carrier in seasoning mixes.",
+    "whyCategorized": "Purified D-glucose crystal used as a fast-acting sweetener, browning agent, or seasoning carrier."
   },
   {
     "canonicalName": "High-Fructose Corn Syrup (HFCS)",
     "aliases": ["High-Fructose Corn Syrup", "HFCS", "High Fructose Corn Syrup", "Corn Syrup", "Corn Syrup Solids", "Isoglucose"],
     "type": "Fructose-Enriched Corn Derivative",
-    "risk": "Strong epidemiological link to non-alcoholic fatty liver disease (NAFLD) and visceral adiposity."
+    "risk": "Strong epidemiological link to non-alcoholic fatty liver disease (NAFLD) and visceral adiposity.",
+    "whyCategorized": "Industrial corn-starch syrup enriched with free fructose, widely used in drinks and baked goods."
   },
   {
     "canonicalName": "Fructose",
     "aliases": ["Fructose", "Crystalline Fructose", "Fruit Sugar"],
     "type": "Monosaccharide",
-    "risk": "Metabolized directly by liver into triglycerides without triggering satiety hormone leptin."
+    "risk": "Metabolized directly by liver into triglycerides without triggering satiety hormone leptin.",
+    "whyCategorized": "Free monosaccharide sugar added for high sweetness intensity."
   },
   {
     "canonicalName": "Caramel Color (Caramelized Sugar)",
     "aliases": ["Caramel Color", "Caramel Colour", "Caramel", "INS 150a", "INS 150c", "INS 150d", "E150d", "Plain Caramel"],
     "type": "Thermal / Chemical Sugar Derivative",
-    "risk": "Formed by heating carbohydrates with ammonia/sulfites; Class IV (150d) contains 4-MeI, a potential carcinogen."
+    "risk": "Formed by heating carbohydrates with ammonia/sulfites; Class IV (150d) contains 4-MeI, a potential carcinogen.",
+    "whyCategorized": "Derived by heating sugars; used primarily for colour/flavour rather than bulk sweetness."
   },
   {
     "canonicalName": "Malt Extract / Barley Malt",
     "aliases": ["Malt Extract", "Barley Malt Extract", "Malt Syrup", "Barley Malt"],
     "type": "Cereal Sugar (Maltose)",
-    "risk": "Predominantly high-glycemic maltose; frequently marketed as 'natural malt goodness' in energy drinks while delivering high sugar loads."
+    "risk": "Predominantly high-glycemic maltose; frequently marketed as 'natural malt goodness' in energy drinks while delivering high sugar loads.",
+    "whyCategorized": "Concentrated extract of malted cereal grains rich in maltose and simple carbohydrates."
   },
   {
     "canonicalName": "Honey & Nectars",
     "aliases": ["Honey", "Agave Nectar", "Agave Syrup", "Maple Syrup"],
     "type": "Natural Concentrated Sweeteners",
-    "risk": "High natural fructose density; metabolized similarly to added refined sugars despite 'natural' marketing claims."
+    "risk": "High natural fructose density; metabolized similarly to added refined sugars despite 'natural' marketing claims.",
+    "whyCategorized": "Free sugars derived from natural sources; classified as free/added sugars by WHO & FSSAI when added to packaged foods."
   },
   {
     "canonicalName": "Molasses & Unrefined Sugars",
     "aliases": ["Molasses", "Treacle", "Blackstrap Molasses", "Golden Syrup", "Brown Sugar", "Jaggery", "Demerara Sugar", "Muscovado"],
     "type": "Sugar Refining Byproduct",
-    "risk": "Still 85-95% pure sucrose and glucose; contributes heavily to total caloric and glycemic load."
+    "risk": "Still 85-95% pure sucrose and glucose; contributes heavily to total caloric and glycemic load.",
+    "whyCategorized": "Partially refined or unrefined cane/beet sugar products that remain predominantly sucrose."
   },
   {
     "canonicalName": "Fruit Juice Concentrates",
-    "aliases": ["Fruit Juice Concentrate", "Apple Juice Concentrate", "Grape Juice Concentrate"],
+    "aliases": ["Fruit Juice Concentrate", "Apple Juice Concentrate", "Grape Juice Concentrate", "Mango Puree Concentrate"],
     "type": "Dehydrated Fruit Sugar",
-    "risk": "Industrial sweetener stripped of whole fruit fiber; functions physiologically identically to liquid sugar syrup."
+    "risk": "Industrial sweetener stripped of whole fruit fiber; functions physiologically identically to liquid sugar syrup.",
+    "whyCategorized": "Concentrated juice stripped of intact fibre, often used to sweeten products while claiming 'no refined sugar'."
+  },
+  {
+    "canonicalName": "Maltose",
+    "aliases": ["Maltose", "Malt Sugar"],
+    "type": "Disaccharide",
+    "risk": "High glycemic response (GI ~105); breaks down rapidly into two glucose molecules.",
+    "whyCategorized": "Caloric disaccharide formed from two glucose units, commonly produced during starch hydrolysis."
+  },
+  {
+    "canonicalName": "Palm / Coconut Sugar",
+    "aliases": ["Palm Sugar", "Coconut Sugar", "Coconut Blossom Sugar", "Neera Sugar"],
+    "type": "Natural Concentrated Sweetener",
+    "risk": "Primarily sucrose with trace minerals; delivers comparable caloric and glycemic impact to table sugar.",
+    "whyCategorized": "Sap-derived sweetener composed mainly of sucrose; still counts as an added sugar on packaged labels."
+  },
+  {
+    "canonicalName": "Brown Rice Syrup",
+    "aliases": ["Brown Rice Syrup", "Rice Syrup", "Rice Malt Syrup"],
+    "type": "Hydrolyzed Grain Syrup",
+    "risk": "Predominantly maltose and maltotriose; causes rapid blood glucose spikes despite 'organic' positioning.",
+    "whyCategorized": "Liquid starch sweetener produced by enzymatically breaking down rice starch into simple sugars."
+  },
+  {
+    "canonicalName": "Date Syrup / Date Paste",
+    "aliases": ["Date Syrup", "Date Sugar", "Date Paste", "Date Concentrate"],
+    "type": "Concentrated Fruit Sweetener",
+    "risk": "Very high free-sugar density; used as a sugar substitute in bars and snacks.",
+    "whyCategorized": "Concentrated fruit-derived sugar source contributing free sugars when added to processed foods."
+  },
+  {
+    "canonicalName": "Lactose (Added Milk Sugar)",
+    "aliases": ["Lactose", "Milk Sugar"],
+    "type": "Milk Disaccharide",
+    "risk": "Contributes to total sugars and may cause digestive discomfort in lactose-intolerant individuals.",
+    "whyCategorized": "Naturally occurring milk sugar often added as a bulking, browning, or mild sweetening ingredient."
+  },
+  {
+    "canonicalName": "Cane Juice Solids / Panela",
+    "aliases": ["Evaporated Cane Juice", "Cane Juice Solids", "Dehydrated Cane Juice", "Panela", "Raw Cane Sugar"],
+    "type": "Partially Refined Sucrose",
+    "risk": "Nutritionally similar to refined white sugar despite alternate naming on packaging.",
+    "whyCategorized": "Alternate labelling name for minimally refined cane sucrose crystals."
   }
 ]

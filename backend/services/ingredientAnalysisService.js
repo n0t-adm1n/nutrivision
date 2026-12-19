@@ -99,34 +99,42 @@ function detectHiddenSugars(text) {
   }
 
   const hiddenSugars = getHiddenSugars();
-  const detected = [];
-  const sugarTriggers = [];
 
+  // Match longest aliases globally first and mask matched spans so phrases like
+  // "Coconut Sugar" or "Invert Sugar Syrup" are not double-counted as plain "Sugar".
+  const aliasCandidates = [];
   for (const sugar of hiddenSugars) {
-    let found = false;
-    let matchedAlias = "";
-
     for (const alias of sugar.aliases) {
-      const escaped = escapeRegex(alias).replace(/\\\s\+/g, "\\s+");
-      const pattern = new RegExp(`\\b${escaped}\\b`, "i");
-      const match = text.match(pattern);
-      if (match) {
-        found = true;
-        matchedAlias = match[0];
-        break;
-      }
-    }
-
-    if (found) {
-      detected.push({
-        canonicalName: sugar.canonicalName,
-        type: sugar.type,
-        matchedAlias,
-        risk: sugar.risk,
-      });
-      sugarTriggers.push(matchedAlias.toLowerCase());
+      aliasCandidates.push({ sugar, alias });
     }
   }
+  aliasCandidates.sort((a, b) => b.alias.length - a.alias.length);
+
+  let workingText = text;
+  const detectedByCanonical = new Map();
+
+  for (const { sugar, alias } of aliasCandidates) {
+    const escaped = escapeRegex(alias).replace(/\\\s\+/g, "\\s+");
+    const pattern = new RegExp(`\\b${escaped}\\b`, "gi");
+    const matches = [...workingText.matchAll(pattern)];
+
+    if (matches.length > 0) {
+      if (!detectedByCanonical.has(sugar.canonicalName)) {
+        detectedByCanonical.set(sugar.canonicalName, {
+          canonicalName: sugar.canonicalName,
+          type: sugar.type,
+          matchedAlias: matches[0][0],
+          risk: sugar.risk,
+        });
+      }
+
+      // Mask matched spans with spaces to prevent shorter nested aliases from double-matching
+      workingText = workingText.replace(pattern, (m) => " ".repeat(m.length));
+    }
+  }
+
+  const detected = Array.from(detectedByCanonical.values());
+  const sugarTriggers = detected.map((d) => d.matchedAlias.toLowerCase());
 
   const detectedCount = detected.length;
   const sugarSplittingDetected = detectedCount >= 2;

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "refined-wheat-flour",
+    "canonicalName": "Refined Wheat Flour (Maida)",
+    "aliases": ["refined wheat flour", "maida", "enriched wheat flour", "all purpose flour", "wheat flour"],
+    "category": "Cereal / Grain Base",
+    "commonPurpose": "Primary structural carbohydrate providing dough elasticity, texture, and bulk in biscuits, breads, and noodles.",
+    "labelInfo": "Milled wheat with bran and germ removed (lower fibre than whole wheat/atta). Contains gluten (wheat allergen).",
+    "regulatoryRef": null
+  },
+  {
+    "id": "whole-wheat-flour",
+    "canonicalName": "Whole Wheat Flour (Atta)",
+    "aliases": ["whole wheat flour", "atta", "wholegrain wheat", "wholemeal flour"],
+    "category": "Cereal / Grain Base",
+    "commonPurpose": "Provides structural base with retained bran, germ, and dietary fibre.",
+    "labelInfo": "Contains gluten (wheat allergen). Check declared percentage if marketed as 'whole wheat'.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "rolled-oats",
+    "canonicalName": "Rolled Oats",
+    "aliases": ["rolled oats", "whole grain rolled oats", "wholegrain rolled oats", "oats"],
+    "category": "Cereal / Grain Base",
+    "commonPurpose": "Wholegrain cereal base supplying complex carbohydrates and soluble beta-glucan fibre.",
+    "labelInfo": "Naturally low in saturated fat; may carry cross-contact warnings for gluten/wheat.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "potatoes",
+    "canonicalName": "Potatoes",
+    "aliases": ["potatoes", "potato", "potato flakes", "dehydrated potato"],
+    "category": "Whole Vegetable / Starch Base",
+    "commonPurpose": "Primary raw base ingredient in chips, crisps, and extruded snacks.",
+    "labelInfo": "Sliced whole potatoes differ in processing from reconstituted potato flakes/powder.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "popped-corn",
+    "canonicalName": "Corn / Popped Corn",
+    "aliases": ["popped corn", "corn", "maize", "corn meal", "corn grits"],
+    "category": "Cereal / Grain Base",
+    "commonPurpose": "Whole or milled grain base for popcorn, tortillas, and puffed snacks.",
+    "labelInfo": "Naturally gluten-free grain; check seasoning oils and additives separately.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "sunflower-oil",
+    "canonicalName": "Sunflower Oil",
+    "aliases": ["sunflower oil", "high-oleic sunflower oil", "refined sunflower oil"],
+    "category": "Fat / Oil",
+    "commonPurpose": "Frying, roasting, or moisture retention oil.",
+    "labelInfo": "Generally lower in saturated fat than palm/palmolein oil; check Nutrition Facts for exact saturated fat per 100g.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "rapeseed-oil",
+    "canonicalName": "Rapeseed / Canola Oil",
+    "aliases": ["rapeseed oil", "canola oil", "low erucic acid rapeseed oil"],
+    "category": "Fat / Oil",
+    "commonPurpose": "Frying and baking oil commonly used in European snack reformulations.",
+    "labelInfo": "Rich in monounsaturated fats and relatively low in saturated fat.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "palm-oil",
+    "canonicalName": "Palmolein / Palm Oil",
+    "aliases": ["palmolein oil", "palmolein", "palm oil", "refined palmolein oil", "refined palm oil"],
+    "category": "Fat / Oil",
+    "commonPurpose": "Low-cost, heat-stable frying and shelf-life fat.",
+    "labelInfo": "Higher in saturated fat (~45–50%) compared to sunflower or rapeseed oils.",
+    "regulatoryRef": "palmoil"
+  },
+  {
+    "id": "iodized-salt",
+    "canonicalName": "Salt / Iodized Salt",
+    "aliases": ["iodized salt", "iodised salt", "salt", "edible common salt", "sodium chloride", "sea salt"],
+    "category": "Seasoning / Mineral",
+    "commonPurpose": "Flavouring, preservation, and iodine fortification (in India, iodised salt).",
+    "labelInfo": "Primary contributor to dietary sodium. Refer to Sodium (mg/g) in Nutrition Facts.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "milk-solids",
+    "canonicalName": "Milk Solids / Milk Powder",
+    "aliases": ["milk solids", "skimmed milk powder", "whole milk powder", "smp", "milk powder"],
+    "category": "Dairy Ingredient",
+    "commonPurpose": "Adds creaminess, browning, protein, and mouthfeel in confectionery, biscuits, and beverages.",
+    "labelInfo": "Contains milk allergen (lactose & milk proteins).",
+    "regulatoryRef": null
+  },
+  {
+    "id": "cocoa-solids",
+    "canonicalName": "Cocoa Solids",
+    "aliases": ["cocoa solids", "cocoa powder", "cocoa mass", "alkalized cocoa"],
+    "category": "Flavour / Plant Solid",
+    "commonPurpose": "Provides chocolate flavour, colour, and bitterness.",
+    "labelInfo": "Check declared percentage and sugar content to judge cocoa vs sugar balance.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "citric-acid",
+    "canonicalName": "Citric Acid",
+    "aliases": ["citric acid", "ins 330", "e330", "e-330"],
+    "category": "Acidity Regulator",
+    "commonPurpose": "Controls pH, adds tart/sour taste, and helps preserve colour and flavour.",
+    "labelInfo": "Common organic acid permitted across FSSAI, EU, and FDA standards.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "beta-carotene",
+    "canonicalName": "Beta-Carotene",
+    "aliases": ["beta carotene", "beta-carotene", "ins 160a", "e160a"],
+    "category": "Natural / Nature-Identical Colour",
+    "commonPurpose": "Imparts yellow-to-orange colour as an alternative to synthetic azo dyes.",
+    "labelInfo": "Widely used in EU/UK formulations replacing Sunset Yellow (INS 110) or Tartrazine (INS 102).",
+    "regulatoryRef": null
+  },
+  {
+    "id": "calcium-propionate",
+    "canonicalName": "Calcium Propionate",
+    "aliases": ["calcium propionate", "ins 282", "e282", "e-282"],
+    "category": "Preservative",
+    "commonPurpose": "Inhibits mould and bacterial growth in commercial sliced breads and bakery goods.",
+    "labelInfo": "Extends shelf life in baked products without altering flavour strongly.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "sodium-benzoate",
+    "canonicalName": "Sodium Benzoate",
+    "aliases": ["sodium benzoate", "ins 211", "e211", "e-211", "preservative (211)"],
+    "category": "Preservative",
+    "commonPurpose": "Prevents yeast and fungal spoilage in acidic beverages, sauces, and jams.",
+    "labelInfo": "Commonly regulated with maximum permitted mg/kg limits.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "soy-lecithin",
+    "canonicalName": "Soy Lecithin",
+    "aliases": ["soy lecithin", "soya lecithin", "lecithin (soy)", "ins 322", "e322"],
+    "category": "Emulsifier",
+    "commonPurpose": "Blends fats and water, improves cocoa butter flow in chocolate, and prevents separation.",
+    "labelInfo": "Usually derived from soy (check allergen notice); some products use sunflower lecithin.",
+    "regulatoryRef": "ins322"
+  },
+  {
+    "id": "cmc",
+    "canonicalName": "Carboxymethyl Cellulose (CMC)",
+    "aliases": ["carboxymethyl cellulose", "ins 466", "e466", "e-466", "cellulose gum"],
+    "category": "Stabilizer / Thickener",
+    "commonPurpose": "Provides viscosity, suspension stability, and mouthfeel in drinks and sauces.",
+    "labelInfo": "Modified plant cellulose thickener indicating industrial formulation.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "raising-agents",
+    "canonicalName": "Raising Agents (Baking Soda / Powder)",
+    "aliases": ["raising agents", "sodium bicarbonate", "ins 500", "ins 503", "baking powder", "baking soda"],
+    "category": "Raising / Leavening Agent",
+    "commonPurpose": "Releases gas during baking so biscuits, cakes, and batters rise.",
+    "labelInfo": "Standard leavening agent in baked goods; sodium-based agents contribute minor sodium.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "nature-identical-flavour",
+    "canonicalName": "Nature-Identical / Artificial Flavouring",
+    "aliases": ["nature identical flavour", "nature identical flavor", "nature identical flavouring substances", "artificial flavour", "artificial flavor", "flavouring substances"],
+    "category": "Flavouring",
+    "commonPurpose": "Restores, standardizes, or intensifies aroma and taste lost during industrial processing.",
+    "labelInfo": "Indicates added aroma compounds beyond whole spices/ingredients; a NOVA-4 processing indicator.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "bakers-yeast",
+    "canonicalName": "Baker's Yeast",
+    "aliases": ["baker's yeast", "bakers yeast", "yeast"],
+    "category": "Fermentation Agent",
+    "commonPurpose": "Ferments sugars to leaven bread dough and develop aroma.",
+    "labelInfo": "Living microorganism inactivated during baking.",
+    "regulatoryRef": null
+  },
+  {
+    "id": "gram-flour",
+    "canonicalName": "Gram Pulse Flour (Besan)",
+    "aliases": ["gram pulse flour", "gram flour", "besan", "chickpea flour"],
+    "category": "Pulse / Legume Base",
+    "commonPurpose": "Provides protein, crisp structure, and binding in Indian namkeens and savouries.",
+    "labelInfo": "Naturally gluten-free legume flour.",
+    "regulatoryRef": null
+  }
+]

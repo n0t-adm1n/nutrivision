@@ -18,6 +18,7 @@ const {
   calculateNovaGroup,
 } = require("./ingredientAnalysisService");
 const { analyzeNutrition } = require("./nutritionAnalysisService");
+const { analyzeIngredientIntelligence } = require("./ingredientIntelligenceService");
 const {
   categorizeAdditives,
   evaluateEuCompliance,
@@ -44,6 +45,11 @@ function analyzeIngredients(rawText, options = {}) {
   );
   const novaGroup = calculateNovaGroup(flaggedAdditives, hiddenSugarsResult, text);
   const nutritionAnalysis = analyzeNutrition(options.nutrition || null);
+  const ingredientIntelligence = analyzeIngredientIntelligence(text, {
+    source: options.source || "manual",
+    verified: Boolean(options.verified),
+    declaredAllergens: options.declaredAllergens || parsedLabel.declaredAllergens,
+  });
   const categorized = categorizeAdditives(flaggedAdditives);
 
   const verification = createVerificationState({
@@ -68,6 +74,7 @@ function analyzeIngredients(rawText, options = {}) {
     parsedLabel,
     verification,
     nutritionAnalysis,
+    ingredientIntelligence,
     euCompliance,
     novaGroup,
     flaggedAdditives,

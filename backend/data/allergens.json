@@ -1,0 +1,87 @@
+[
+  {
+    "id": "milk",
+    "name": "Milk & Dairy",
+    "declaredTerms": ["milk", "dairy", "lactose", "milk solids", "milk products"],
+    "ingredientAliases": [
+      "milk", "milk solids", "skimmed milk powder", "whole milk powder", "whey", "whey powder",
+      "casein", "caseinate", "lactose", "butter", "table butter", "ghee", "cream", "milk fat",
+      "cheese", "paneer", "buttermilk", "yogurt", "curd"
+    ],
+    "note": "Common major allergen regulated under FSSAI and EU Annex II."
+  },
+  {
+    "id": "peanuts",
+    "name": "Peanuts (Groundnuts)",
+    "declaredTerms": ["peanut", "peanuts", "groundnut", "groundnuts"],
+    "ingredientAliases": [
+      "peanut", "peanuts", "groundnut", "groundnuts", "peanut butter", "peanut oil", "arachis oil"
+    ],
+    "note": "Legume allergen capable of causing severe reactions."
+  },
+  {
+    "id": "tree_nuts",
+    "name": "Tree Nuts",
+    "declaredTerms": ["tree nut", "tree nuts", "nuts", "almond", "cashew", "walnut", "pistachio", "hazelnut", "pecan", "macadamia", "brazil nut"],
+    "ingredientAliases": [
+      "almond", "almonds", "cashew", "cashews", "walnut", "walnuts", "pistachio", "pistachios",
+      "hazelnut", "hazelnuts", "pecan", "pecans", "macadamia", "brazil nut", "praline", "marzipan"
+    ],
+    "note": "Includes almonds, cashews, hazelnuts, walnuts, pistachios, and related nuts."
+  },
+  {
+    "id": "soy",
+    "name": "Soy / Soya",
+    "declaredTerms": ["soy", "soya", "soybean", "soyabean"],
+    "ingredientAliases": [
+      "soy", "soya", "soybean", "soyabean", "soy lecithin", "soya lecithin", "soy protein",
+      "soya flour", "soy flour", "tofu", "edamame", "miso"
+    ],
+    "note": "Soy derivatives including soy lecithin may trigger reactions in sensitive individuals."
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat / Gluten Cereals",
+    "declaredTerms": ["wheat", "gluten", "barley", "rye"],
+    "ingredientAliases": [
+      "wheat", "refined wheat flour", "whole wheat flour", "maida", "atta", "semolina", "suji",
+      "rava", "gluten", "wheat gluten", "barley malt", "barley", "rye", "durum wheat"
+    ],
+    "note": "Gluten-containing cereals regulated under FSSAI and EU Annex II."
+  },
+  {
+    "id": "eggs",
+    "name": "Eggs",
+    "declaredTerms": ["egg", "eggs"],
+    "ingredientAliases": [
+      "egg", "eggs", "egg powder", "egg white", "egg yolk", "albumen", "albumin", "dried egg",
+      "liquid egg", "ovalbumin", "lysozyme"
+    ],
+    "note": "Major allergen; also relevant for vegetarian dietary preference in India."
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "declaredTerms": ["fish"],
+    "ingredientAliases": [
+      "fish", "fish sauce", "fish oil", "anchovy", "anchovies", "salmon", "tuna", "cod", "sardine", "mackerel"
+    ],
+    "note": "Major seafood allergen."
+  },
+  {
+    "id": "crustaceans",
+    "name": "Crustaceans / Shellfish",
+    "declaredTerms": ["crustacean", "crustaceans", "shellfish", "shrimp", "prawn", "crab", "lobster"],
+    "ingredientAliases": [
+      "crustacean", "crustaceans", "shellfish", "shrimp", "prawn", "prawns", "crab", "lobster", "krill"
+    ],
+    "note": "Includes prawns, shrimp, crab, and lobster."
+  },
+  {
+    "id": "sesame",
+    "name": "Sesame Seeds",
+    "declaredTerms": ["sesame"],
+    "ingredientAliases": ["sesame", "sesame seed", "sesame seeds", "sesame oil", "til", "tahini"],
+    "note": "Recognized allergen commonly used in Indian snacks and bakery toppings."
+  }
+]

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import ComplianceVerdict from "./ComplianceVerdict";
 import ConsumerSummary from "./ConsumerSummary";
-import NutritionFactsCard from "./NutritionFactsCard";
+import FoodIntelligencePanel from "./FoodIntelligencePanel";
 import AdditivesTable from "./AdditivesTable";
 import LabelVerificationPanel from "./LabelVerificationPanel";
 import SampleChips from "./SampleChips";
@@ -281,6 +281,7 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
         confidenceLevel: structuredProduct.verification?.confidenceLevel ?? null,
         warnings: structuredProduct.verification?.warnings ?? [],
         nutrition: structuredProduct.nutrition || null,
+        declaredAllergens: structuredProduct.ingredients?.declaredAllergens ?? [],
       });
       setAnalysisResult(data);
     } catch (err) {
@@ -680,10 +681,10 @@ export default function ScannerTab({ initialText = "", initialMode = "samples" }
           {/* Plain-Language Bento Cards (Single Source of Truth) */}
           <ConsumerSummary analysis={analysisResult} />
 
-          {/* Phase 2: Declared Nutrition Facts Summary */}
-          <NutritionFactsCard
+          {/* Phase 3: Food Intelligence & Nutrition Analysis (6 dedicated views) */}
+          <FoodIntelligencePanel
             product={structuredProduct}
-            nutritionAnalysis={analysisResult.nutritionAnalysis}
+            analysis={analysisResult}
           />
 
           {/* Progressive Disclosure: Full Legal Matrix */}
