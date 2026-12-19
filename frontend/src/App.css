@@ -4744,3 +4744,58 @@ body {
     padding: 20px;
   }
 }
+
+/* --------------------------------------------------
+   Header Optional Auth Controls
+   -------------------------------------------------- */
+.nv-header-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nv-header-user {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.nv-header-auth-btn {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.nv-header-auth-btn:hover {
+  border-color: #9ca3af;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.nv-header-signin-btn {
+  border-color: #15803d;
+  color: #15803d;
+}
+
+.nv-header-signin-btn:hover {
+  border-color: #166534;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+@media (max-width: 720px) {
+  .nv-header-user {
+    display: none;
+  }
+}

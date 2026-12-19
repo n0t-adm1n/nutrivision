@@ -1,4 +1,11 @@
-export default function Header({ activeView, onNavigate }) {
+export default function Header({
+  activeView,
+  onNavigate,
+  user = null,
+  authLoading = false,
+  onOpenAuth,
+  onLogout,
+}) {
   return (
     <header className="app-header">
       <div className="navbar-container">
@@ -45,7 +52,43 @@ export default function Header({ activeView, onNavigate }) {
           >
             Compare Two
           </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "dailyLog"}
+            className={`clean-nav-link ${activeView === "dailyLog" ? "active" : ""}`}
+            onClick={() => onNavigate("dailyLog")}
+          >
+            Daily Log
+          </button>
         </nav>
+
+        <div className="nv-header-auth">
+          {!authLoading &&
+            (user ? (
+              <>
+                <span className="nv-header-user" title={user.email}>
+                  {user.displayName}
+                </span>
+                <button
+                  type="button"
+                  className="nv-header-auth-btn"
+                  onClick={() => onLogout?.()}
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="nv-header-auth-btn nv-header-signin-btn"
+                onClick={() => onOpenAuth?.("login")}
+              >
+                Sign in
+              </button>
+            ))}
+        </div>
       </div>
     </header>
   );
