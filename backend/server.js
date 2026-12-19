@@ -4,7 +4,6 @@ const cookieParser = require("cookie-parser");
 const multer = require("multer");
 require("dotenv").config();
 
-
 const { getRegulatoryRules, getDualQualityPairs } = require("./data/dataLoader");
 const { extractTextFromImage } = require("./services/ocrService");
 const { extractStructuredProduct } = require("./services/labelExtractionService");
@@ -15,7 +14,7 @@ const { compareMultipleProducts } = require("./services/comparisonService");
 const { generateAuditReportPdf } = require("./services/pdfReportService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 const authRoutes = require("./routes/authRoutes");
-
+const intakeLogRoutes = require("./routes/intakeLogRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -43,6 +42,7 @@ app.use(
 );
 app.use(cookieParser());
 app.use(express.json({ limit: "2mb" }));
+
 // --------------------------------------------------
 // In-Memory Curated Data Sources (via centralized loader)
 // --------------------------------------------------
@@ -467,11 +467,12 @@ app.post("/api/reports/pdf", (req, res) => {
       analysis: resolvedAnalysis,
     });
 
-    const safeName = String(product?.productName || "nutrivision-product")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 40) || "product";
+    const safeName =
+      String(product?.productName || "nutrivision-product")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "product";
 
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
@@ -489,6 +490,9 @@ app.post("/api/reports/pdf", (req, res) => {
 
 // 12. User Authentication (Cookie-based JWT; optional for guest scanning)
 app.use("/api/auth", authRoutes);
+
+// 13. Daily Packaged-Food Intake Logs (Requires authenticated session)
+app.use("/api/logs", intakeLogRoutes);
 
 // --------------------------------------------------
 // Error Handling Middleware
