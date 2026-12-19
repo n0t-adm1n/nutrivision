@@ -5271,3 +5271,175 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --------------------------------------------------
+   Inline Log-to-Today Control (ScanResultsView)
+   -------------------------------------------------- */
+.nv-log-control {
+  margin: 24px 0;
+  padding: 20px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  color: #1f2937;
+}
+
+.nv-log-control-head {
+  margin-bottom: 14px;
+}
+
+.nv-log-control-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nv-log-control-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.nv-log-guest-row,
+.nv-log-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nv-log-guest-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #4b5563;
+  line-height: 1.5;
+  flex: 1 1 280px;
+}
+
+.nv-log-guest-actions,
+.nv-log-success-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nv-log-success {
+  padding: 12px 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  background: #f0fdf4;
+}
+
+.nv-log-success-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #166534;
+  line-height: 1.45;
+}
+
+.nv-log-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nv-log-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 360px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.nv-log-name-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.9rem;
+}
+
+.nv-log-name-field input:focus {
+  outline: none;
+  border-color: #15803d;
+}
+
+.nv-log-unit-note {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid #d97706;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.nv-log-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nv-log-mode-group {
+  display: inline-flex;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.nv-log-mode-btn {
+  padding: 8px 12px;
+  border: none;
+  border-right: 1px solid #e5e7eb;
+  background: transparent;
+  color: #4b5563;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nv-log-mode-btn:last-child {
+  border-right: none;
+}
+
+.nv-log-mode-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.nv-log-mode-btn.is-active {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.nv-log-qty-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.nv-log-qty-wrap:focus-within {
+  border-color: #15803d;
+}
+
+.nv-log-qty-input {
+  width: 78px;
+  padding: 8px 8px 8px 10px;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 0.9rem;
