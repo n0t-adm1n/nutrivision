@@ -1,11 +1,11 @@
 const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
-const fs = require("fs");
-const path = require("path");
 require("dotenv").config();
 
+const { getRegulatoryRules, getDualQualityPairs } = require("./data/dataLoader");
 const { extractTextFromImage } = require("./services/ocrService");
+const { extractStructuredProduct } = require("./services/labelExtractionService");
 const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 
@@ -19,20 +19,10 @@ app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 
 // --------------------------------------------------
-// In-Memory Curated Data Sources
+// In-Memory Curated Data Sources (via centralized loader)
 // --------------------------------------------------
-const comparisonsPath = path.join(__dirname, "data", "dualQualityPairs.json");
-const rulesPath = path.join(__dirname, "data", "regulatoryRules.json");
-
-let dualQualityPairs = [];
-let regulatoryRules = [];
-
-try {
-  dualQualityPairs = JSON.parse(fs.readFileSync(comparisonsPath, "utf-8"));
-  regulatoryRules = JSON.parse(fs.readFileSync(rulesPath, "utf-8"));
-} catch (err) {
-  console.error("Failed to load backend dataset files:", err.message);
-}
+const dualQualityPairs = getDualQualityPairs();
+const regulatoryRules = getRegulatoryRules();
 
 // --------------------------------------------------
 // Multer Configuration (Strictly In-Memory)
@@ -80,14 +70,18 @@ app.post("/api/ocr", upload.single("image"), async (req, res, next) => {
     }
 
     // Process image buffer in memory
-    const { text, confidence } = await extractTextFromImage(req.file.buffer);
+    const ocrResult = await extractTextFromImage(req.file.buffer);
 
     // Buffer is automatically freed when req is garbage collected
     return res.json({
       success: true,
-      text: text || "",
-      confidence,
-      characterCount: text ? text.length : 0,
+      text: ocrResult.text || "",
+      confidence: ocrResult.confidence,
+      confidenceLevel: ocrResult.confidenceLevel,
+      requiresReview: ocrResult.requiresReview,
+      verificationStatus: ocrResult.verificationStatus,
+      warnings: ocrResult.warnings,
+      characterCount: ocrResult.text ? ocrResult.text.length : 0,
       note: "Image processed strictly in memory and discarded.",
     });
   } catch (error) {
@@ -98,10 +92,144 @@ app.post("/api/ocr", upload.single("image"), async (req, res, next) => {
   }
 });
 
+// 2b. Phase 2 Smart Label OCR (Combined image OR separate Ingredients + Nutrition images)
+const labelUpload = upload.fields([
+  { name: "image", maxCount: 1 },
+  { name: "ingredientsImage", maxCount: 1 },
+  { name: "nutritionImage", maxCount: 1 },
+]);
+
+app.post("/api/ocr/label", labelUpload, async (req, res) => {
+  try {
+    const files = req.files || {};
+    const combinedFile = files.image?.[0] || null;
+    const ingredientsFile = files.ingredientsImage?.[0] || null;
+    const nutritionFile = files.nutritionImage?.[0] || null;
+
+    if (!combinedFile && !ingredientsFile && !nutritionFile) {
+      return res.status(400).json({
+        error:
+          "Please upload a combined label photo ('image') or separate 'ingredientsImage' / 'nutritionImage' files.",
+      });
+    }
+
+    let fullText = "";
+    let ingredientsText = "";
+    let nutritionText = "";
+    const confidences = [];
+    const ocrWarnings = [];
+
+    if (combinedFile?.buffer) {
+      const result = await extractTextFromImage(combinedFile.buffer);
+      fullText = result.text || "";
+      confidences.push(result.confidence);
+      ocrWarnings.push(...(result.warnings || []));
+    }
+
+    if (ingredientsFile?.buffer) {
+      const result = await extractTextFromImage(ingredientsFile.buffer);
+      ingredientsText = result.text || "";
+      confidences.push(result.confidence);
+      ocrWarnings.push(...(result.warnings || []).map((w) => `[Ingredients] ${w}`));
+    }
+
+    if (nutritionFile?.buffer) {
+      const result = await extractTextFromImage(nutritionFile.buffer);
+      nutritionText = result.text || "";
+      confidences.push(result.confidence);
+      ocrWarnings.push(...(result.warnings || []).map((w) => `[Nutrition] ${w}`));
+    }
+
+    const avgConfidence =
+      confidences.length > 0
+        ? Math.round(confidences.reduce((sum, c) => sum + c, 0) / confidences.length)
+        : 0;
+    const confidenceLevel =
+      !fullText.trim() && !ingredientsText.trim() && !nutritionText.trim()
+        ? "UNREADABLE"
+        : avgConfidence >= 80
+        ? "HIGH"
+        : avgConfidence >= 50
+        ? "MEDIUM"
+        : "LOW";
+
+    const structuredProduct = extractStructuredProduct({
+      fullText,
+      ingredientsText,
+      nutritionText,
+      source: "ocr",
+      verified: false,
+      ocrConfidence: avgConfidence,
+      confidenceLevel,
+      ocrWarnings,
+      originalOcrText: {
+        full: fullText || null,
+        ingredients: ingredientsText || null,
+        nutrition: nutritionText || null,
+      },
+      productName: req.body?.productName || "",
+      brand: req.body?.brand || null,
+      barcode: req.body?.barcode || null,
+      countryOfOrigin: req.body?.countryOfOrigin || null,
+    });
+
+    return res.json({
+      success: true,
+      structuredProduct,
+      note: "Images processed strictly in memory and discarded. Review and verify extracted fields before analysis.",
+    });
+  } catch (error) {
+    console.error("Structured Label OCR Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to extract structured label information from image(s).",
+    });
+  }
+});
+
+// 2c. Phase 2 Structured Text Parsing (Manual / Pasted label sections without OCR image)
+app.post("/api/parse-label", (req, res) => {
+  try {
+    const body = req.body || {};
+    const structuredProduct = extractStructuredProduct({
+      fullText: body.fullText || "",
+      ingredientsText: body.ingredientsText || "",
+      nutritionText: body.nutritionText || "",
+      source: body.source || "manual",
+      verified: Boolean(body.verified),
+      ocrConfidence: typeof body.ocrConfidence === "number" ? body.ocrConfidence : null,
+      confidenceLevel: body.confidenceLevel || null,
+      originalOcrText: body.originalOcrText || null,
+      productName: body.productName || "",
+      brand: body.brand || null,
+      barcode: body.barcode || null,
+      countryOfOrigin: body.countryOfOrigin || null,
+      servingSize: body.servingSize || null,
+    });
+
+    return res.json({
+      success: true,
+      structuredProduct,
+    });
+  } catch (error) {
+    console.error("Parse Label Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to parse label text.",
+    });
+  }
+});
+
 // 3. Deterministic Regulatory Analysis
 app.post("/api/analyze-text", (req, res) => {
   try {
-    const { ingredientsText } = req.body;
+    const {
+      ingredientsText,
+      source,
+      verified,
+      ocrConfidence,
+      confidenceLevel,
+      warnings,
+      nutrition,
+    } = req.body || {};
 
     if (!ingredientsText || typeof ingredientsText !== "string" || !ingredientsText.trim()) {
       return res.status(400).json({
@@ -109,7 +237,14 @@ app.post("/api/analyze-text", (req, res) => {
       });
     }
 
-    const analysis = analyzeIngredients(ingredientsText);
+    const analysis = analyzeIngredients(ingredientsText, {
+      source,
+      verified,
+      ocrConfidence,
+      confidenceLevel,
+      warnings,
+      nutrition,
+    });
     return res.json(analysis);
   } catch (error) {
     console.error("Analysis Error:", error);
@@ -218,9 +353,11 @@ app.use((err, req, res, next) => {
 // --------------------------------------------------
 // Start Server
 // --------------------------------------------------
-app.listen(PORT, () => {
-  console.log(`NutriVision Regulatory Analyzer running on port ${PORT}`);
-  console.log(`Loaded ${regulatoryRules.length} regulatory rules and ${dualQualityPairs.length} dual-quality pairs.`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`NutriVision Regulatory Analyzer running on port ${PORT}`);
+    console.log(`Loaded ${regulatoryRules.length} regulatory rules and ${dualQualityPairs.length} dual-quality pairs.`);
+  });
+}
 
 module.exports = app;

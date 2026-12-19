@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 import {
   ScanIcon,
   ScaleIcon,
@@ -10,8 +9,13 @@ import {
   AlertTriangle,
   ShieldBan,
 } from "./Icons";
-
-const API_BASE = "http://localhost:5000/api";
+import {
+  validateImageFile,
+  extractOcrFromImage,
+  lookupBarcodeProduct,
+  compareCustomProducts,
+} from "../services/api";
+import { DEMO_BARCODES } from "../constants/demoData";
 
 const DEMO_PAIRS = [
   {
@@ -57,21 +61,17 @@ const DEMO_PAIRS = [
   },
 ];
 
-const QUICK_BARCODES = [
-  { code: "8901491101837", label: "Lay's (IN)" },
-  { code: "8901058852391", label: "Cerelac (IN)" },
-  { code: "8901764012235", label: "Maggi (IN)" },
-  { code: "7622210449283", label: "Oreo" },
-];
-
 const createEmptySlot = (defaultName) => ({
   name: defaultName,
   ingredientsText: "",
   inputMode: "text", // "text" | "barcode" | "ocr"
+  source: "manual", // "manual" | "barcode" | "ocr"
   barcodeInput: "",
   barcodeLoading: false,
   ocrLoading: false,
   ocrConfidence: null,
+  ocrConfidenceLevel: null,
+  isOcrVerified: false,
   productMeta: null,
   slotError: "",
 });
@@ -142,7 +142,7 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
             </button>
           </div>
           <div className="slot-quick-chips">
-            {QUICK_BARCODES.map((b) => (
+            {DEMO_BARCODES.map((b) => (
               <button
                 key={b.code}
                 type="button"
@@ -152,7 +152,7 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
                   onBarcodeLookup(b.code);
                 }}
               >
-                {b.label}
+                {b.shortLabel}
               </button>
             ))}
           </div>
@@ -181,8 +181,28 @@ function ItemSlotCard({ label, slot, onUpdate, onBarcodeLookup, onOcrUpload }) {
             />
           </label>
           {slot.ocrConfidence !== null && (
-            <span className="slot-meta-note">OCR Confidence: {slot.ocrConfidence}%</span>
+            <span className="slot-meta-note">
+              OCR Confidence: {slot.ocrConfidence}%
+              {slot.ocrConfidenceLevel ? ` (${slot.ocrConfidenceLevel})` : ""}
+            </span>
           )}
+        </div>
+      )}
+
+      {slot.source === "ocr" && slot.ocrConfidence !== null && (
+        <div className={`ocr-verify-banner ${slot.isOcrVerified ? "verified" : "unverified"}`}>
+          <p className="ocr-verify-text">
+            <strong>{slot.isOcrVerified ? "OCR verified." : "OCR unverified."}</strong>{" "}
+            {!slot.isOcrVerified && "Review extracted text before comparing."}
+          </p>
+          <label className="ocr-verify-checkbox">
+            <input
+              type="checkbox"
+              checked={slot.isOcrVerified}
+              onChange={(e) => onUpdate({ isOcrVerified: e.target.checked })}
+            />
+            <span>Verified</span>
+          </label>
         </div>
       )}
 
@@ -409,12 +429,15 @@ export default function CompareItemsTab({ onInspectInScanner }) {
 
     updateSlot(which, { barcodeLoading: true, slotError: "" });
     try {
-      const res = await axios.get(`${API_BASE}/barcode/${code}`);
-      const data = res.data;
+      const data = await lookupBarcodeProduct(code);
       if (data.found && data.product) {
         updateSlot(which, {
           name: data.product.productName || `Barcode ${code}`,
           ingredientsText: data.product.ingredientsText || "",
+          source: "barcode",
+          ocrConfidence: null,
+          ocrConfidenceLevel: null,
+          isOcrVerified: false,
           productMeta: data.product,
           slotError: data.product.ingredientsText
             ? ""
@@ -433,28 +456,24 @@ export default function CompareItemsTab({ onInspectInScanner }) {
   };
 
   const handleSlotOcr = async (which, file) => {
-    const allowed = ["image/jpeg", "image/png", "image/webp"];
-    if (!allowed.includes(file.type)) {
-      updateSlot(which, { slotError: "Please choose a JPEG, PNG, or WebP image." });
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      updateSlot(which, { slotError: "Image exceeds 5MB maximum limit." });
+    const validationError = validateImageFile(file);
+    if (validationError) {
+      updateSlot(which, { slotError: validationError });
       return;
     }
 
     updateSlot(which, { ocrLoading: true, slotError: "" });
-    const formData = new FormData();
-    formData.append("image", file);
 
     try {
-      const res = await axios.post(`${API_BASE}/ocr`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      const text = res.data.text || "";
+      const data = await extractOcrFromImage(file);
+      const text = data.text || "";
       updateSlot(which, {
         ingredientsText: text,
-        ocrConfidence: res.data.confidence ?? null,
+        source: "ocr",
+        productMeta: null,
+        ocrConfidence: data.confidence ?? null,
+        ocrConfidenceLevel: data.confidenceLevel || null,
+        isOcrVerified: false,
         slotError: text.trim() ? "" : "No legible text detected. Try editing manually.",
       });
     } catch (err) {
@@ -479,18 +498,26 @@ export default function CompareItemsTab({ onInspectInScanner }) {
     setError("");
 
     try {
-      const res = await axios.post(`${API_BASE}/compare-custom`, {
-        itemA: {
+      const data = await compareCustomProducts(
+        {
           name: targetA.name.trim() || "Item A",
           ingredientsText: targetA.ingredientsText.trim(),
+          source: targetA.source || "manual",
+          verified: targetA.source === "ocr" ? targetA.isOcrVerified : false,
+          ocrConfidence: targetA.ocrConfidence ?? null,
+          nutrition: targetA.productMeta?.nutrition ?? null,
         },
-        itemB: {
+        {
           name: targetB.name.trim() || "Item B",
           ingredientsText: targetB.ingredientsText.trim(),
-        },
-      });
+          source: targetB.source || "manual",
+          verified: targetB.source === "ocr" ? targetB.isOcrVerified : false,
+          ocrConfidence: targetB.ocrConfidence ?? null,
+          nutrition: targetB.productMeta?.nutrition ?? null,
+        }
+      );
       setComparisonResult({
-        ...res.data,
+        ...data,
         metaA: targetA.productMeta || null,
         metaB: targetB.productMeta || null,
       });

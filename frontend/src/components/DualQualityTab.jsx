@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import axios from "axios";
 import { ScaleIcon, ChevronDown, ChevronUp, ArrowUpRight } from "./Icons";
-
-const API_BASE = "http://localhost:5000/api";
+import { fetchDualQualityComparisons } from "../services/api";
 
 function renderOilBase(oilBase, flaggedOils = [], isEu = false) {
   if (!oilBase || oilBase.startsWith("N/A")) {
@@ -95,10 +93,9 @@ export default function DualQualityTab({ onInspectInScanner }) {
   };
 
   useEffect(() => {
-    axios
-      .get(`${API_BASE}/comparisons`)
-      .then((res) => {
-        const list = res.data.products || [];
+    fetchDualQualityComparisons()
+      .then((data) => {
+        const list = data.products || [];
         setProducts(list);
         if (list.length > 0) {
           setSelectedId(list[0].id);

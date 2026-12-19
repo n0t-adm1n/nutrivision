@@ -3,10 +3,32 @@ const Tesseract = require("tesseract.js");
 
 const trainedDataDir = path.join(__dirname, "..");
 
+function classifyConfidenceLevel(text, confidence) {
+  if (!text || !text.trim()) return "UNREADABLE";
+  if (confidence >= 80) return "HIGH";
+  if (confidence >= 50) return "MEDIUM";
+  return "LOW";
+}
+
+function buildOcrWarnings(text, confidenceLevel) {
+  const warnings = [];
+  if (confidenceLevel === "UNREADABLE") {
+    warnings.push("No legible text was detected. Try a sharper, well-lit close-up or paste ingredients manually.");
+  } else if (confidenceLevel === "LOW") {
+    warnings.push("Low OCR confidence — carefully verify all numbers, INS/E-codes, and chemical names before running analysis.");
+  } else if (confidenceLevel === "MEDIUM") {
+    warnings.push("Moderate OCR confidence — please review the extracted declaration for typos before analyzing.");
+  } else {
+    warnings.push("OCR output is unverified — confirm key additive codes (INS/E-numbers) before treating results as final.");
+  }
+  return warnings;
+}
+
 /**
- * Extracts text from an image buffer using tesseract.js locally
+ * Extracts text from an image buffer using tesseract.js locally.
+ * Always flags output as unverified (`requiresReview: true`) so callers enforce human review.
  * @param {Buffer} imageBuffer - In-memory image file buffer
- * @returns {Promise<{ text: string, confidence: number }>}
+ * @returns {Promise<{ text: string, confidence: number, confidenceLevel: string, requiresReview: boolean, verificationStatus: string, warnings: string[] }>}
  */
 async function extractTextFromImage(imageBuffer) {
   if (!imageBuffer || !Buffer.isBuffer(imageBuffer)) {
@@ -20,15 +42,23 @@ async function extractTextFromImage(imageBuffer) {
     });
 
     const rawText = result?.data?.text || "";
-    const confidence = result?.data?.confidence || 0;
+    const rawConfidence = result?.data?.confidence || 0;
+    const confidence = Math.round(rawConfidence);
 
     const cleanedText = rawText
       .replace(/\r\n/g, "\n")
       .trim();
 
+    const confidenceLevel = classifyConfidenceLevel(cleanedText, confidence);
+    const warnings = buildOcrWarnings(cleanedText, confidenceLevel);
+
     return {
       text: cleanedText,
-      confidence: Math.round(confidence),
+      confidence,
+      confidenceLevel,
+      requiresReview: true,
+      verificationStatus: "unverified_ocr",
+      warnings,
     };
   } catch (error) {
     console.error("OCR Extraction failed:", error);
@@ -38,4 +68,5 @@ async function extractTextFromImage(imageBuffer) {
 
 module.exports = {
   extractTextFromImage,
+  classifyConfidenceLevel,
 };
