@@ -4562,3 +4562,185 @@ body {
     display: none;
   }
 }
+
+/* --------------------------------------------------
+   Optional Auth Modal (Minimal Calm Styling)
+   -------------------------------------------------- */
+.nv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 24, 39, 0.36);
+}
+
+.nv-modal-panel {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 24px;
+  color: #1f2937;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+}
+
+.nv-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.nv-modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.nv-modal-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.nv-modal-close {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nv-modal-close:hover:not(:disabled) {
+  color: #111827;
+  background: #f3f4f6;
+}
+
+.nv-auth-tabs {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nv-auth-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 8px 2px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.nv-auth-tab:hover:not(:disabled) {
+  color: #1f2937;
+}
+
+.nv-auth-tab.is-active {
+  color: #111827;
+}
+
+.nv-auth-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #15803d;
+}
+
+.nv-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.nv-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.nv-auth-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.nv-auth-field input:focus {
+  border-color: #15803d;
+}
+
+.nv-auth-field input:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+}
+
+.nv-auth-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.nv-auth-actions {
+  margin-top: 4px;
+}
+
+.nv-auth-submit {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nv-auth-submit:hover:not(:disabled) {
+  background: #166534;
+}
+
+.nv-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .nv-modal-panel {
+    padding: 20px;
+  }
+}
