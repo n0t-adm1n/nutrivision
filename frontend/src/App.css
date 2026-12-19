@@ -4799,3 +4799,475 @@ body {
     display: none;
   }
 }
+
+/* --------------------------------------------------
+   Daily Intake Log (Minimal Calm Layout)
+   -------------------------------------------------- */
+.nv-daily-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+  color: #1f2937;
+}
+
+.nv-daily-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nv-daily-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.nv-daily-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.nv-daily-muted {
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.nv-daily-date-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nv-daily-icon-btn {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.nv-daily-icon-btn:hover:not(:disabled) {
+  border-color: #9ca3af;
+  background: #f9fafb;
+  color: #111827;
+}
+
+.nv-daily-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nv-daily-date-input {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.nv-daily-date-input:focus {
+  outline: none;
+  border-color: #15803d;
+}
+
+.nv-daily-primary-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nv-daily-primary-btn:hover:not(:disabled) {
+  background: #166534;
+}
+
+.nv-daily-secondary-btn {
+  padding: 7px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nv-daily-secondary-btn:hover:not(:disabled) {
+  border-color: #9ca3af;
+  background: #f9fafb;
+  color: #111827;
+}
+
+.nv-daily-text-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  color: #15803d;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nv-daily-text-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.nv-daily-remove-btn {
+  color: #6b7280;
+}
+
+.nv-daily-remove-btn:hover:not(:disabled) {
+  color: #b91c1c;
+}
+
+.nv-daily-danger-btn {
+  padding: 5px 11px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nv-daily-danger-btn:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.nv-daily-guest-block,
+.nv-daily-empty {
+  padding: 28px 0;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.nv-daily-guest-block p {
+  margin: 0 0 18px;
+  color: #4b5563;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.nv-daily-guest-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nv-daily-empty-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.nv-daily-empty .nv-daily-primary-btn {
+  margin-top: 14px;
+}
+
+.nv-daily-error {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nv-daily-error p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.nv-daily-error-inline {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.nv-daily-section {
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nv-daily-section:last-child {
+  border-bottom: none;
+}
+
+.nv-daily-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.nv-daily-section-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nv-daily-section-meta {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.nv-daily-totals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nv-daily-nutrient-row {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.nv-daily-nutrient-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.nv-daily-nutrient-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nv-daily-nutrient-label {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.nv-daily-nutrient-value {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-daily-nutrient-value.is-undeclared {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.nv-daily-bar-track {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  overflow: hidden;
+}
+
+.nv-daily-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.nv-daily-bar-fill.is-ok {
+  background: #15803d;
+}
+
+.nv-daily-bar-fill.is-caution {
+  background: #d97706;
+}
+
+.nv-daily-bar-fill.is-high {
+  background: #dc2626;
+}
+
+.nv-daily-bar-fill.is-neutral {
+  background: #9ca3af;
+}
+
+.nv-daily-nutrient-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.nv-daily-partial-note {
+  color: #b45309;
+}
+
+.nv-daily-footnote {
+  margin: 16px 0 0;
+  font-size: 0.82rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.nv-daily-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nv-daily-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.nv-daily-item:first-child {
+  padding-top: 4px;
+}
+
+.nv-daily-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.nv-daily-item-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nv-daily-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.nv-daily-item-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nv-daily-item-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nv-daily-item-brand {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.nv-daily-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.nv-daily-item-quick-nutrients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-daily-item-reg {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #b45309;
+}
+
+.nv-daily-item-actions {
+  flex-shrink: 0;
+}
+
+.nv-daily-confirm-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nv-daily-item-details {
+  margin-top: 10px;
+}
+
+.nv-daily-item-details summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #6b7280;
+  user-select: none;
+}
+
+.nv-daily-item-details summary:hover {
+  color: #111827;
+}
+
+.nv-daily-nutrients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.nv-daily-nutrients-cell dt {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.nv-daily-nutrients-cell dd {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .nv-daily-item-main {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nv-daily-nutrients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

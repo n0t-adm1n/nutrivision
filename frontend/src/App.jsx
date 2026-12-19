@@ -5,6 +5,7 @@ import ScannerTab from "./components/ScannerTab";
 import CompareItemsTab from "./components/CompareItemsTab";
 import DualQualityTab from "./components/DualQualityTab";
 import AuthModal from "./components/AuthModal";
+import DailyLogTab from "./components/DailyLogTab";
 import { fetchCurrentUser, logoutUser } from "./services/api";
 import "./App.css";
 
@@ -149,38 +150,12 @@ function App() {
         )}
 
         {activeView === "dailyLog" && (
-          <section
-            style={{
-              maxWidth: "780px",
-              margin: "32px auto",
-              padding: "24px 0",
-              borderTop: "1px solid #e5e7eb",
-            }}
-          >
-            <h1 style={{ margin: "0 0 8px", fontSize: "1.4rem", color: "#111827" }}>
-              Daily Intake Log
-            </h1>
-            {authLoading ? (
-              <p style={{ color: "#6b7280" }}>Checking session...</p>
-            ) : user ? (
-              <p style={{ color: "#4b5563" }}>
-                Signed in as <strong>{user.displayName}</strong> ({user.email}). The full Daily Log view will be mounted here next.
-              </p>
-            ) : (
-              <div>
-                <p style={{ color: "#4b5563", marginBottom: "16px" }}>
-                  Sign in to track your daily packaged-food intake against India FSSAI 2020 daily reference limits. Label scanning and comparisons always work without an account.
-                </p>
-                <button
-                  type="button"
-                  className="nv-header-auth-btn nv-header-signin-btn"
-                  onClick={() => handleOpenAuth("login")}
-                >
-                  Sign in or create account
-                </button>
-              </div>
-            )}
-          </section>
+          <DailyLogTab
+            user={user}
+            authLoading={authLoading}
+            onOpenAuth={handleOpenAuth}
+            onLaunchScanner={handleLaunchScanner}
+          />
         )}
       </main>
 
