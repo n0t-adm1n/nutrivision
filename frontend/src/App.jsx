@@ -133,6 +133,7 @@ function App() {
             onSendToCompare={handleSendToCompare}
             user={user}
             onOpenAuth={handleOpenAuth}
+            onOpenDailyLog={() => navigateTo("dailyLog")}
           />
         )}
 

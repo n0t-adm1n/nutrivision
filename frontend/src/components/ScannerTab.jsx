@@ -69,6 +69,9 @@ export default function ScannerTab({
   initialText = "",
   initialMode = "barcode",
   onSendToCompare,
+  user = null,
+  onOpenAuth,
+  onOpenDailyLog,
 }) {
   const [inputMode, setInputMode] = useState(initialMode); // "samples" | "upload" | "barcode"
 
@@ -725,6 +728,9 @@ export default function ScannerTab({
           analysis={analysisResult}
           imageUrl={barcodeProduct?.imageUrl || null}
           verified={isConfirmed}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenDailyLog={onOpenDailyLog}
           onEditLabel={() => setAnalysisResult(null)}
           onNewScan={handleResetToInput}
           onSendToCompare={
