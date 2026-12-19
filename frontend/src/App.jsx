@@ -10,7 +10,7 @@ function App() {
   const [activeView, setActiveView] = useState("home");
   const [scannerConfig, setScannerConfig] = useState({
     text: "",
-    mode: "samples",
+    mode: "barcode",
     launchId: 0,
   });
   const [compareInbox, setCompareInbox] = useState([]);

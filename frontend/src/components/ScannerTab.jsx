@@ -67,7 +67,7 @@ function createEmptyManualProduct(ingredientsText = "") {
 
 export default function ScannerTab({
   initialText = "",
-  initialMode = "samples",
+  initialMode = "barcode",
   onSendToCompare,
 }) {
   const [inputMode, setInputMode] = useState(initialMode); // "samples" | "upload" | "barcode"
@@ -103,6 +103,7 @@ export default function ScannerTab({
   const [reparsing, setReparsing] = useState(false);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [barcodeLoading, setBarcodeLoading] = useState(false);
+  const [barcodeImgLoading, setBarcodeImgLoading] = useState(false);
   const [error, setError] = useState("");
 
   // Revoke preview object URLs safely on change/unmount
@@ -267,6 +268,51 @@ export default function ScannerTab({
     }
   };
 
+  // Decode barcode number directly from an uploaded image (in-memory via browser BarcodeDetector)
+  const handleBarcodeImageUpload = async (file) => {
+    setError("");
+    if (!file) return;
+    const validationError = validateImageFile(file);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    if (typeof window === "undefined" || !("BarcodeDetector" in window)) {
+      setError(
+        "Barcode image scanning is not supported in this browser (try Chrome/Edge or enter the barcode digits manually)."
+      );
+      return;
+    }
+
+    setBarcodeImgLoading(true);
+    try {
+      const detector = new window.BarcodeDetector({
+        formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39"],
+      });
+      const bitmap = await createImageBitmap(file);
+      let results = [];
+      try {
+        results = await detector.detect(bitmap);
+      } finally {
+        if (typeof bitmap.close === "function") bitmap.close();
+      }
+
+      const code = results?.[0]?.rawValue?.trim();
+      if (!code) {
+        setError("No barcode detected in that image. Try a sharper close-up or type the digits manually.");
+        return;
+      }
+
+      setBarcodeInput(code);
+      await handleBarcodeLookup(code);
+    } catch {
+      setError("Could not read a barcode from that image. Please try another photo or enter digits manually.");
+    } finally {
+      setBarcodeImgLoading(false);
+    }
+  };
+
   // Run final regulatory + nutrition analysis from the verified product object
   const handleConfirmAndAnalyze = async () => {
     if (!structuredProduct?.ingredients?.rawText?.trim()) {
@@ -281,13 +327,14 @@ export default function ScannerTab({
       const data = await analyzeIngredientsText({
         ingredientsText: structuredProduct.ingredients.rawText.trim(),
         source: structuredProduct.source || "manual",
-        verified: isConfirmed,
+        verified: true,
         ocrConfidence: structuredProduct.verification?.confidence ?? null,
         confidenceLevel: structuredProduct.verification?.confidenceLevel ?? null,
         warnings: structuredProduct.verification?.warnings ?? [],
         nutrition: structuredProduct.nutrition || null,
         declaredAllergens: structuredProduct.ingredients?.declaredAllergens ?? [],
       });
+      setIsConfirmed(true);
       setAnalysisResult(data);
     } catch (err) {
       setError(err.response?.data?.error || "Analysis failed.");
@@ -317,14 +364,14 @@ export default function ScannerTab({
           <div className="mode-segmented-bar">
             <button
               type="button"
-              className={`mode-pill ${inputMode === "samples" ? "active" : ""}`}
+              className={`mode-pill ${inputMode === "barcode" ? "active" : ""}`}
               onClick={() => {
-                setInputMode("samples");
+                setInputMode("barcode");
                 setError("");
               }}
             >
-              <SparklesIcon className="mode-icon" />
-              <span>Manual &amp; Samples</span>
+              <BarcodeIcon className="mode-icon" />
+              <span>Barcode Lookup</span>
             </button>
             <button
               type="button"
@@ -339,14 +386,14 @@ export default function ScannerTab({
             </button>
             <button
               type="button"
-              className={`mode-pill ${inputMode === "barcode" ? "active" : ""}`}
+              className={`mode-pill ${inputMode === "samples" ? "active" : ""}`}
               onClick={() => {
-                setInputMode("barcode");
+                setInputMode("samples");
                 setError("");
               }}
             >
-              <BarcodeIcon className="mode-icon" />
-              <span>Barcode Lookup</span>
+              <SparklesIcon className="mode-icon" />
+              <span>Manual &amp; Samples</span>
             </button>
           </div>
 
@@ -610,6 +657,26 @@ export default function ScannerTab({
                 </button>
               </div>
 
+              <div className="barcode-upload-row">
+                <label htmlFor="barcode-image-input" className="btn btn-outline btn-sm barcode-img-btn">
+                  <CameraIcon className="mode-icon" />
+                  <span>{barcodeImgLoading ? "Scanning image..." : "Scan barcode from image"}</span>
+                </label>
+                <input
+                  id="barcode-image-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  disabled={barcodeImgLoading || barcodeLoading}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleBarcodeImageUpload(file);
+                    e.target.value = "";
+                  }}
+                />
+                <span className="barcode-img-hint">JPEG, PNG, or WebP · decoded locally in browser</span>
+              </div>
+
               <div className="preset-barcodes-row">
                 <span className="preset-tag-label">Popular Indian Foods:</span>
                 <div className="preset-barcode-chips">
@@ -635,7 +702,7 @@ export default function ScannerTab({
         </div>
       )}
 
-      {/* 2. 4-Step Verification Screen (hidden once analysis results are shown) */}
+      {/* 2. Unified Verification Screen (hidden once analysis results are shown) */}
       {structuredProduct && !analysisResult && (
         <LabelVerificationPanel
           product={structuredProduct}
@@ -644,8 +711,6 @@ export default function ScannerTab({
           }}
           onReparseIngredients={handleReparseIngredients}
           reparsing={reparsing}
-          confirmed={isConfirmed}
-          onChangeConfirmed={setIsConfirmed}
           onConfirmAndAnalyze={handleConfirmAndAnalyze}
           analyzing={analysisLoading}
           onBackToInput={handleResetToInput}

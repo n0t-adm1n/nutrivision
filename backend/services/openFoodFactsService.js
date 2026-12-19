@@ -105,9 +105,7 @@ async function fetchAndAnalyzeBarcode(barcode) {
           ...(!ingredientsText ? ["ingredients"] : []),
           ...(nutrition.missingFields || []).map((k) => `nutrition.${k}`),
         ],
-        warnings: [
-          "Open Food Facts is crowd-sourced; verify declared ingredients and nutrition against the physical pack.",
-        ],
+        warnings: [],
       }),
       analysis,
     });

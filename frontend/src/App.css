@@ -3838,6 +3838,132 @@ body {
   border-top: 1px solid #e5e7eb;
 }
 
+.lv-footer-wrap {
+  flex-wrap: wrap;
+}
+
+.lv-footer-end {
+  justify-content: flex-end;
+}
+
+.barcode-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+}
+
+.barcode-img-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.barcode-img-hint {
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.lv-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.lv-meta-line {
+  margin: 0.22rem 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.lv-review-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lv-review-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.lv-review-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.lv-block-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.lv-block-meta {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.lv-review-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #374151;
+}
+
+.lv-review-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.lv-review-nut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+}
+
+.lv-review-nut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.lv-review-nut-label {
+  font-size: 0.86rem;
+  color: #374151;
+}
+
+.lv-review-nut-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-review-nut-val.missing {
+  font-weight: 400;
+  font-style: italic;
+  color: #9ca3af;
+}
+
+@media (max-width: 680px) {
+  .lv-review-nut-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Calm Consumer Results View (.sr-*) */
 .sr-page {
   background: #ffffff;
