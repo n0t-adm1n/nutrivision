@@ -1,7 +1,9 @@
 const express = require("express");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const multer = require("multer");
 require("dotenv").config();
+
 
 const { getRegulatoryRules, getDualQualityPairs } = require("./data/dataLoader");
 const { extractTextFromImage } = require("./services/ocrService");
@@ -12,6 +14,8 @@ const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerS
 const { compareMultipleProducts } = require("./services/comparisonService");
 const { generateAuditReportPdf } = require("./services/pdfReportService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
+const authRoutes = require("./routes/authRoutes");
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,9 +23,26 @@ const PORT = process.env.PORT || 5000;
 // --------------------------------------------------
 // Middleware
 // --------------------------------------------------
-app.use(cors());
-app.use(express.json({ limit: "2mb" }));
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      const err = new Error("Not allowed by CORS");
+      err.status = 403;
+      return callback(err);
+    },
+    credentials: true,
+  })
+);
+app.use(cookieParser());
+app.use(express.json({ limit: "2mb" }));
 // --------------------------------------------------
 // In-Memory Curated Data Sources (via centralized loader)
 // --------------------------------------------------
@@ -466,6 +487,9 @@ app.post("/api/reports/pdf", (req, res) => {
   }
 });
 
+// 12. User Authentication (Cookie-based JWT; optional for guest scanning)
+app.use("/api/auth", authRoutes);
+
 // --------------------------------------------------
 // Error Handling Middleware
 // --------------------------------------------------
@@ -484,7 +508,11 @@ app.use((err, req, res, next) => {
   }
 
   if (err) {
-    return res.status(400).json({
+    const isInvalidFileType =
+      typeof err.message === "string" &&
+      err.message.startsWith("Invalid file type.");
+    const status = err.status || err.statusCode || (isInvalidFileType ? 400 : 500);
+    return res.status(status).json({
       error: err.message || "An unexpected server error occurred.",
     });
   }
