@@ -79,6 +79,11 @@ export default function AdditivesTable({ additives }) {
                         <span className="additive-primary-name">{item.name}</span>
                         <span className="additive-code-tag">{item.code}</span>
                         <span className="additive-category-tag">{item.category}</span>
+                        {item.verificationStatus === "requires_manual_verification" && (
+                          <span className="extract-status-pill status-uncertain">
+                            Verify Latest Gazette
+                          </span>
+                        )}
                       </div>
                     </td>
 

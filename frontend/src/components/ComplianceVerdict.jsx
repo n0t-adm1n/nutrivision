@@ -11,19 +11,28 @@ export default function ComplianceVerdict({ compliance }) {
         return {
           cardClass: "verdict-banner banner-danger",
           icon: <ShieldBan className="verdict-svg danger" />,
-          title: "Prohibited on European Shelves",
-          pill: "BANNED IN EU",
+          title: compliance.statusLabel || "Potential regulatory violation detected",
+          pill: "POTENTIAL VIOLATION",
           pillClass: "status-pill-danger",
-          tagline: "Contains food additives banned across the European Union under Regulation (EU) 2022/63 due to genotoxicity or health hazards.",
+          tagline: "Contains declared additive(s) listed as prohibited in EU food regulations (e.g., Regulation (EU) 2022/63). Ingredient declarations alone cannot establish complete legal compliance.",
         };
       case "RESTRICTED_WARNING_REQUIRED":
         return {
           cardClass: "verdict-banner banner-warning",
           icon: <ShieldAlert className="verdict-svg warning" />,
-          title: "Mandatory Child Warning Required in EU",
-          pill: "WARNING REQUIRED",
+          title: compliance.statusLabel || "Warning or category-dependent restriction",
+          pill: "WARNING / RESTRICTION",
           pillClass: "status-pill-warning",
-          tagline: "Contains Southampton azo dyes requiring the statutory label: 'May have an adverse effect on activity and attention in children' under Regulation (EC) 1333/2008 Annex V.",
+          tagline: "Contains Southampton azo dye(s) subject to Regulation (EC) 1333/2008 Annex V child-attention labelling unless the statutory warning is printed on the physical pack.",
+        };
+      case "INSUFFICIENT_INFO":
+        return {
+          cardClass: "verdict-banner banner-warning-subtle",
+          icon: <ShieldAlert className="verdict-svg warning" />,
+          title: "Insufficient information to determine status",
+          pill: "INSUFFICIENT INFO",
+          pillClass: "status-pill-warning",
+          tagline: "No declared ingredient text was supplied to evaluate against regulatory rules.",
         };
       case "COMPLIANT":
       default:
@@ -36,11 +45,15 @@ export default function ComplianceVerdict({ compliance }) {
           ) : (
             <ShieldCheck className="verdict-svg success" />
           ),
-          title: "No EU-Banned Additives Detected",
-          pill: "NO BANNED ADDITIVES",
+          title:
+            compliance.statusLabel ||
+            (hasRestrictedAdditives
+              ? "Warning or category-dependent restriction"
+              : "No listed regulatory trigger detected"),
+          pill: hasRestrictedAdditives ? "CATEGORY-RESTRICTED" : "NO LISTED TRIGGER",
           pillClass: "status-pill-clean",
           tagline:
-            "No EU-prohibited additives or mandatory Annex V child-warning dyes were found in the declared text. Note: This rule engine screens declared ingredients only and does not verify laboratory limits such as heavy metals, pesticides, or dosage caps.",
+            "No EU-prohibited additives or missing Annex V warning dyes were found in the declared text. Ingredient declarations alone cannot verify concentrations, food-category limits, or complete legal compliance.",
         };
     }
   };

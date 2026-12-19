@@ -10,6 +10,7 @@ const { analyzeNutrition, compareNutrition } = require("./services/nutritionAnal
 const { analyzeIngredientIntelligence } = require("./services/ingredientIntelligenceService");
 const { analyzeIngredients, compareTwoProducts } = require("./services/analyzerService");
 const { compareMultipleProducts } = require("./services/comparisonService");
+const { generateAuditReportPdf } = require("./services/pdfReportService");
 const { fetchAndAnalyzeBarcode } = require("./services/openFoodFactsService");
 
 const app = express();
@@ -412,6 +413,55 @@ app.post("/api/compare-products", (req, res) => {
     console.error("Multi-Product Compare Error:", error);
     return res.status(400).json({
       error: error.message || "Failed to compare the selected products.",
+    });
+  }
+});
+
+// 11. Phase 5: Downloadable PDF Audit Report
+app.post("/api/reports/pdf", (req, res) => {
+  try {
+    const { product = {}, analysis = null } = req.body || {};
+    const ingredientsText = product?.ingredients?.rawText || analysis?.rawText || "";
+
+    if (!analysis && !String(ingredientsText).trim()) {
+      return res.status(400).json({
+        error: "Please provide a product or analysis result before generating a PDF report.",
+      });
+    }
+
+    const resolvedAnalysis =
+      analysis ||
+      analyzeIngredients(ingredientsText, {
+        source: product?.source || "manual",
+        verified: Boolean(product?.verification?.verified),
+        ocrConfidence: product?.verification?.confidence ?? null,
+        confidenceLevel: product?.verification?.confidenceLevel ?? null,
+        warnings: product?.verification?.warnings ?? [],
+        nutrition: product?.nutrition || null,
+        declaredAllergens: product?.ingredients?.declaredAllergens ?? [],
+      });
+
+    const pdfBuffer = generateAuditReportPdf({
+      product,
+      analysis: resolvedAnalysis,
+    });
+
+    const safeName = String(product?.productName || "nutrivision-product")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "product";
+
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="nutrivision-${safeName}-report.pdf"`
+    );
+    return res.send(pdfBuffer);
+  } catch (error) {
+    console.error("PDF Report Generation Error:", error);
+    return res.status(500).json({
+      error: error.message || "Failed to generate PDF audit report.",
     });
   }
 });

@@ -12,6 +12,7 @@ import {
   parseStructuredLabel,
   lookupBarcodeProduct,
   analyzeIngredientsText,
+  downloadAuditReportPdf,
 } from "../services/api";
 import { DEMO_BARCODES } from "../constants/demoData";
 
@@ -105,6 +106,7 @@ export default function ScannerTab({
   const [parsingLoading, setParsingLoading] = useState(false);
   const [reparsing, setReparsing] = useState(false);
   const [analysisLoading, setAnalysisLoading] = useState(false);
+  const [pdfLoading, setPdfLoading] = useState(false);
   const [barcodeLoading, setBarcodeLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -697,23 +699,52 @@ export default function ScannerTab({
           {onSendToCompare && structuredProduct && (
             <div className="send-to-compare-bar">
               <span className="send-to-compare-text">
-                Want to compare <strong>{structuredProduct.productName || "this product"}</strong> with another food label?
+                Export <strong>{structuredProduct.productName || "this product"}</strong> or compare it side by side with another label.
               </span>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() =>
-                  onSendToCompare({
-                    ...structuredProduct,
-                    verification: {
-                      ...structuredProduct.verification,
-                      verified: isConfirmed,
-                    },
-                  })
-                }
-              >
-                Send to Compare →
-              </button>
+              <div className="order-chips-row">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  disabled={pdfLoading}
+                  onClick={async () => {
+                    setPdfLoading(true);
+                    setError("");
+                    try {
+                      await downloadAuditReportPdf({
+                        product: {
+                          ...structuredProduct,
+                          verification: {
+                            ...structuredProduct.verification,
+                            verified: isConfirmed,
+                          },
+                        },
+                        analysis: analysisResult,
+                      });
+                    } catch (err) {
+                      setError(err.response?.data?.error || "Failed to generate PDF report.");
+                    } finally {
+                      setPdfLoading(false);
+                    }
+                  }}
+                >
+                  {pdfLoading ? "Generating PDF..." : "Download PDF Report"}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() =>
+                    onSendToCompare({
+                      ...structuredProduct,
+                      verification: {
+                        ...structuredProduct.verification,
+                        verified: isConfirmed,
+                      },
+                    })
+                  }
+                >
+                  Send to Compare →
+                </button>
+              </div>
             </div>
           )}
         </section>

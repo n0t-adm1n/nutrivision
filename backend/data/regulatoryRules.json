@@ -5,8 +5,16 @@
     "name": "Titanium Dioxide",
     "category": "Food Colour / Whitening Agent",
     "aliases": [
-      "INS 171", "INS171", "E 171", "E-171", "E171", "171",
-      "Titanium Dioxide", "Titanium white", "CI 77891", "Pigment White 6"
+      "INS 171",
+      "INS171",
+      "E 171",
+      "E-171",
+      "E171",
+      "171",
+      "Titanium Dioxide",
+      "Titanium white",
+      "CI 77891",
+      "Pigment White 6"
     ],
     "classification": "EU_BANNED",
     "riskLevel": "HIGH",
@@ -21,7 +29,47 @@
     "fdaDetails": "Permitted as a color additive exempt from certification up to 1% by weight of food under 21 CFR 73.575.",
     "fdaCitation": "21 CFR § 73.575",
     "explanation": "Titanium dioxide is an inorganic whitening pigment banned in Europe due to DNA damage (genotoxicity) risks, yet widely used in Indian confectionery, cake decor, and powdered drink premixes.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Food Colour / Whitening Agent",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "10,000 mg/kg",
+        "conditions": "Permitted by FSSAI under Food Safety and Standards (Food Products Standards and Food Additives) Regulations up to 10,000 mg/kg (1%) in chewing gums, sweets, and powdered drink mixes.",
+        "regulationName": "FSS (Food Products Standards and Food Additives) Regulations 2011, Appendix A",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Food Colour / Whitening Agent",
+        "status": "BANNED",
+        "maxPermittedLevel": null,
+        "conditions": "Banned across the European Union for all food uses under Commission Regulation (EU) 2022/63. EFSA safety evaluation concluded it can no longer be considered safe due to genotoxicity concerns and accumulation of nanoparticles.",
+        "regulationName": "Regulation (EU) 2022/63; EFSA Journal 2021;19(5):6585",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": "2022",
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Food Colour / Whitening Agent",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "1%",
+        "conditions": "Permitted as a color additive exempt from certification up to 1% by weight of food under 21 CFR 73.575.",
+        "regulationName": "21 CFR § 73.575",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e102",
@@ -29,8 +77,16 @@
     "name": "Tartrazine",
     "category": "Synthetic Azo Dye (Yellow)",
     "aliases": [
-      "INS 102", "INS102", "E 102", "E-102", "E102", "102",
-      "Tartrazine", "FD&C Yellow No. 5", "Yellow 5", "CI 19140"
+      "INS 102",
+      "INS102",
+      "E 102",
+      "E-102",
+      "E102",
+      "102",
+      "Tartrazine",
+      "FD&C Yellow No. 5",
+      "Yellow 5",
+      "CI 19140"
     ],
     "classification": "ANNEX_V_DYE",
     "riskLevel": "MODERATE",
@@ -45,7 +101,47 @@
     "fdaDetails": "Permitted subject to batch certification (FD&C Yellow No. 5). Mandatory declaration on ingredient labels due to documented allergic and asthmatic reactions.",
     "fdaCitation": "21 CFR § 74.705",
     "explanation": "One of the six 'Southampton Six' azo dyes linked to hyperactivity and ADHD symptoms in children. Requires explicit warning in the EU, while permitted in India without any child warning.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Azo Dye (Yellow)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted synthetic food color under FSSAI regulations up to 100 mg/kg (or 200 mg/kg in canned foods) with no mandatory child hyperactivity warning required.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations & Food Additives Compendium",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Azo Dye (Yellow)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Subject to mandatory statutory warning label in the EU: 'may have an adverse effect on activity and attention in children' under Regulation (EC) No 1333/2008 Annex V. Many European manufacturers have voluntarily phased it out in favor of turmeric/beta-carotene.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Azo Dye (Yellow)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted subject to batch certification (FD&C Yellow No. 5). Mandatory declaration on ingredient labels due to documented allergic and asthmatic reactions.",
+        "regulationName": "21 CFR § 74.705",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e110",
@@ -53,8 +149,18 @@
     "name": "Sunset Yellow FCF",
     "category": "Synthetic Azo Dye (Orange)",
     "aliases": [
-      "INS 110", "INS110", "E 110", "E-110", "E110", "110",
-      "Sunset Yellow", "Sunset Yellow FCF", "FD&C Yellow No. 6", "Yellow 6", "CI 15985", "Orange Yellow S"
+      "INS 110",
+      "INS110",
+      "E 110",
+      "E-110",
+      "E110",
+      "110",
+      "Sunset Yellow",
+      "Sunset Yellow FCF",
+      "FD&C Yellow No. 6",
+      "Yellow 6",
+      "CI 15985",
+      "Orange Yellow S"
     ],
     "classification": "ANNEX_V_DYE",
     "riskLevel": "MODERATE",
@@ -69,7 +175,47 @@
     "fdaDetails": "Permitted certified color (FD&C Yellow No. 6) under 21 CFR 74.706.",
     "fdaCitation": "21 CFR § 74.706",
     "explanation": "Southampton dye linked to child behavioral issues and allergic responses. EU products formulate with paprika or carrot extract instead; Indian formulations frequently rely on synthetic INS 110.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Azo Dye (Orange)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted synthetic food color under FSSAI up to 100 mg/kg without child warning requirements. Widely found in orange sodas, namkeens, and sweets in India.",
+        "regulationName": "FSS (Food Products Standards and Food Additives) Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Azo Dye (Orange)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Mandatory EU warning required under Annex V: 'may have an adverse effect on activity and attention in children'. EFSA lowered the ADI to 1 mg/kg bw in 2014.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Azo Dye (Orange)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted certified color (FD&C Yellow No. 6) under 21 CFR 74.706.",
+        "regulationName": "21 CFR § 74.706",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e122",
@@ -77,8 +223,16 @@
     "name": "Carmoisine (Azorubine)",
     "category": "Synthetic Azo Dye (Red)",
     "aliases": [
-      "INS 122", "INS122", "E 122", "E-122", "E122", "122",
-      "Carmoisine", "Azorubine", "Food Red 3", "CI 14720"
+      "INS 122",
+      "INS122",
+      "E 122",
+      "E-122",
+      "E122",
+      "122",
+      "Carmoisine",
+      "Azorubine",
+      "Food Red 3",
+      "CI 14720"
     ],
     "classification": "ANNEX_V_DYE",
     "riskLevel": "MODERATE",
@@ -93,7 +247,47 @@
     "fdaDetails": "Not approved as a food color additive in the United States by the FDA.",
     "fdaCitation": "FDA Color Additive Status List",
     "explanation": "Red azo dye unapproved in the US and restricted in the EU with child hyperactivity warnings, but commonly used in Indian jams, ice creams, and syrups.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted synthetic red color in specified food matrices up to 100 mg/kg.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Requires mandatory Annex V child hyperactivity warning: 'may have an adverse effect on activity and attention in children'.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "UNAPPROVED",
+        "maxPermittedLevel": null,
+        "conditions": "Not approved as a food color additive in the United States by the FDA.",
+        "regulationName": "FDA Color Additive Status List",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e124",
@@ -101,8 +295,16 @@
     "name": "Ponceau 4R",
     "category": "Synthetic Azo Dye (Red)",
     "aliases": [
-      "INS 124", "INS124", "E 124", "E-124", "E124", "124",
-      "Ponceau 4R", "Cochineal Red A", "Food Red 7", "CI 16255"
+      "INS 124",
+      "INS124",
+      "E 124",
+      "E-124",
+      "E124",
+      "124",
+      "Ponceau 4R",
+      "Cochineal Red A",
+      "Food Red 7",
+      "CI 16255"
     ],
     "classification": "ANNEX_V_DYE",
     "riskLevel": "MODERATE",
@@ -117,7 +319,47 @@
     "fdaDetails": "Not authorized by the FDA for use in foods in the United States.",
     "fdaCitation": "FDA Color Additive Status List",
     "explanation": "Synthetic strawberry-red color banned in the US and warning-mandated in Europe, but standard in Indian confectionery and fruit-flavored beverages.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted in India in specified products up to 100 mg/kg without behavioral warnings.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Subject to mandatory Annex V warning: 'may have an adverse effect on activity and attention in children'.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "UNAPPROVED",
+        "maxPermittedLevel": null,
+        "conditions": "Not authorized by the FDA for use in foods in the United States.",
+        "regulationName": "FDA Color Additive Status List",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e129",
@@ -125,8 +367,17 @@
     "name": "Allura Red AC",
     "category": "Synthetic Azo Dye (Red)",
     "aliases": [
-      "INS 129", "INS129", "E 129", "E-129", "E129", "129",
-      "Allura Red", "Allura Red AC", "FD&C Red No. 40", "Red 40", "CI 16035"
+      "INS 129",
+      "INS129",
+      "E 129",
+      "E-129",
+      "E129",
+      "129",
+      "Allura Red",
+      "Allura Red AC",
+      "FD&C Red No. 40",
+      "Red 40",
+      "CI 16035"
     ],
     "classification": "ANNEX_V_DYE",
     "riskLevel": "MODERATE",
@@ -141,7 +392,47 @@
     "fdaDetails": "Permitted certified color (FD&C Red No. 40) under 21 CFR 74.340.",
     "fdaCitation": "21 CFR § 74.340",
     "explanation": "Widely used red colorant requiring warning in the EU due to behavioral concerns in young children.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted synthetic color up to 100 mg/kg under FSSAI regulations.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Requires mandatory child warning under Annex V: 'may have an adverse effect on activity and attention in children'.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Azo Dye (Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted certified color (FD&C Red No. 40) under 21 CFR 74.340.",
+        "regulationName": "21 CFR § 74.340",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e104",
@@ -149,8 +440,16 @@
     "name": "Quinoline Yellow",
     "category": "Synthetic Dye (Yellow-Green)",
     "aliases": [
-      "INS 104", "INS104", "E 104", "E-104", "E104", "104",
-      "Quinoline Yellow", "Quinoline Yellow WS", "Food Yellow 13", "CI 47005"
+      "INS 104",
+      "INS104",
+      "E 104",
+      "E-104",
+      "E104",
+      "104",
+      "Quinoline Yellow",
+      "Quinoline Yellow WS",
+      "Food Yellow 13",
+      "CI 47005"
     ],
     "classification": "INDIA_BANNED",
     "riskLevel": "MODERATE",
@@ -164,7 +463,47 @@
     "fdaDetails": "Not permitted in foods by US FDA.",
     "fdaCitation": "FDA Color Additive Status List",
     "explanation": "A dye not permitted under FSSAI's primary authorized food color list, showing regulatory strictness in India for certain synthetic dyes.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Dye (Yellow-Green)",
+        "status": "PROHIBITED_OR_RESTRICTED",
+        "maxPermittedLevel": null,
+        "conditions": "Not permitted in the general synthetic food color list for most standard food categories in India under FSSAI.",
+        "regulationName": "FSSAI Food Additives Standards Compendium",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Dye (Yellow-Green)",
+        "status": "RESTRICTED_WARNING_REQUIRED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized in the EU but subject to Annex V child warning: 'may have an adverse effect on activity and attention in children'.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex V",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Dye (Yellow-Green)",
+        "status": "UNAPPROVED",
+        "maxPermittedLevel": null,
+        "conditions": "Not permitted in foods by US FDA.",
+        "regulationName": "FDA Color Additive Status List",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "e127",
@@ -172,8 +511,16 @@
     "name": "Erythrosine",
     "category": "Synthetic Color (Cherry Red)",
     "aliases": [
-      "INS 127", "INS127", "E 127", "E-127", "E127", "127",
-      "Erythrosine", "FD&C Red No. 3", "Red 3", "CI 45430"
+      "INS 127",
+      "INS127",
+      "E 127",
+      "E-127",
+      "E127",
+      "127",
+      "Erythrosine",
+      "FD&C Red No. 3",
+      "Red 3",
+      "CI 45430"
     ],
     "classification": "US_RESTRICTED",
     "riskLevel": "HIGH",
@@ -188,7 +535,47 @@
     "fdaDetails": "Banned by US FDA for cosmetics and externally applied drugs in 1990 due to animal thyroid cancer evidence. Banned in food by California Food Safety Act (AB 418, effective 2027); under active federal FDA review.",
     "fdaCitation": "55 FR 3516; California AB 418",
     "explanation": "Organoiodine red dye associated with thyroid disruption and carcinogenicity in animal models. Heavily restricted in Europe, while allowed in India.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Color (Cherry Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "100 mg/kg",
+        "conditions": "Permitted in India in designated foods up to 100 mg/kg.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Color (Cherry Red)",
+        "status": "STRICTLY_LIMITED",
+        "maxPermittedLevel": "150-200 mg/kg",
+        "conditions": "Severely restricted in the EU: authorized ONLY for cocktail cherries, candied cherries, and Bigarreaux cherries (max 150-200 mg/kg). Prohibited in all other foods.",
+        "regulationName": "Regulation (EC) No 1333/2008, Annex II",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Color (Cherry Red)",
+        "status": "RESTRICTED_REVOCATION_PENDING",
+        "maxPermittedLevel": null,
+        "conditions": "Banned by US FDA for cosmetics and externally applied drugs in 1990 due to animal thyroid cancer evidence. Banned in food by California Food Safety Act (AB 418, effective 2027); under active federal FDA review.",
+        "regulationName": "55 FR 3516; California AB 418",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "bvo",
@@ -196,7 +583,9 @@
     "name": "Brominated Vegetable Oil",
     "category": "Emulsifier / Stabilizer",
     "aliases": [
-      "BVO", "Brominated Vegetable Oil", "Brominated Oil"
+      "BVO",
+      "Brominated Vegetable Oil",
+      "Brominated Oil"
     ],
     "classification": "US_RESTRICTED",
     "riskLevel": "HIGH",
@@ -211,7 +600,47 @@
     "fdaDetails": "FDA revoked its regulation authorizing the use of BVO in food in July 2024 (21 CFR 180.30) due to bioaccumulation of bromine in body tissues and thyroid toxicity.",
     "fdaCitation": "89 FR 55041 (Revocation of 21 CFR § 180.30)",
     "explanation": "Historical clouding agent in citrus sodas now banned across US, EU, and India due to organ damage and bromine accumulation.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Emulsifier / Stabilizer",
+        "status": "PROHIBITED",
+        "maxPermittedLevel": null,
+        "conditions": "Prohibited in India under FSS (Prohibition and Restrictions on Sales) Regulations.",
+        "regulationName": "FSS (Prohibition and Restrictions on Sales) Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Emulsifier / Stabilizer",
+        "status": "BANNED",
+        "maxPermittedLevel": null,
+        "conditions": "Never authorized as a food additive in the EU (not on positive list under Regulation (EC) 1333/2008).",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Emulsifier / Stabilizer",
+        "status": "BANNED_2024",
+        "maxPermittedLevel": null,
+        "conditions": "FDA revoked its regulation authorizing the use of BVO in food in July 2024 (21 CFR 180.30) due to bioaccumulation of bromine in body tissues and thyroid toxicity.",
+        "regulationName": "89 FR 55041 (Revocation of 21 CFR § 180.30)",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": "2024",
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins924",
@@ -219,8 +648,15 @@
     "name": "Potassium Bromate",
     "category": "Flour Treatment Agent / Oxidizer",
     "aliases": [
-      "INS 924", "INS924", "INS 924a", "INS924a", "E 924", "E-924", "E924",
-      "Potassium Bromate", "Potassium bromate (flour improver)"
+      "INS 924",
+      "INS924",
+      "INS 924a",
+      "INS924a",
+      "E 924",
+      "E-924",
+      "E924",
+      "Potassium Bromate",
+      "Potassium bromate (flour improver)"
     ],
     "classification": "INDIA_BANNED",
     "riskLevel": "HIGH",
@@ -235,7 +671,47 @@
     "fdaDetails": "Permitted in bread flour up to 75 ppm under 21 CFR 136.110, though FDA has urged bakers to voluntarily cease its use.",
     "fdaCitation": "21 CFR § 136.110",
     "explanation": "A powerful flour improver that FSSAI proactively banned in India in 2016, following the EU's lead, despite US FDA still permitting it.",
-    "isNova4": false
+    "isNova4": false,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flour Treatment Agent / Oxidizer",
+        "status": "BANNED_2016",
+        "maxPermittedLevel": null,
+        "conditions": "Banned by FSSAI in 2016 from all bakery products following a study by the Centre for Science and Environment (CSE) revealing cancer risks.",
+        "regulationName": "FSSAI Notification No. 1-12/Standards/SP(L&C/A)/FSSAI-2015",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": "2016",
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flour Treatment Agent / Oxidizer",
+        "status": "BANNED",
+        "maxPermittedLevel": null,
+        "conditions": "Banned in the European Union in 1990 due to IARC classification as Group 2B (possibly carcinogenic to humans).",
+        "regulationName": "Directive 90/496/EEC; IARC Monograph Vol. 73",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": "1990",
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flour Treatment Agent / Oxidizer",
+        "status": "PERMITTED_DISCOURAGED",
+        "maxPermittedLevel": "75 ppm",
+        "conditions": "Permitted in bread flour up to 75 ppm under 21 CFR 136.110, though FDA has urged bakers to voluntarily cease its use.",
+        "regulationName": "21 CFR § 136.110",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins904",
@@ -243,8 +719,17 @@
     "name": "Shellac",
     "category": "Glazing Agent / Surface Coater",
     "aliases": [
-      "INS 904", "INS904", "E 904", "E-904", "E904", "904",
-      "Shellac", "Glazing Agent (904)", "Glazing Agent 904", "Resinous Glaze", "Confectioner's Glaze"
+      "INS 904",
+      "INS904",
+      "E 904",
+      "E-904",
+      "E904",
+      "904",
+      "Shellac",
+      "Glazing Agent (904)",
+      "Glazing Agent 904",
+      "Resinous Glaze",
+      "Confectioner's Glaze"
     ],
     "classification": "VEG_DOT_BLINDSPOT",
     "riskLevel": "ETHICAL_CONCERN",
@@ -259,7 +744,47 @@
     "fdaDetails": "Permitted as GRAS for confectionery glaze.",
     "fdaCitation": "21 CFR § 184.1706",
     "explanation": "Derived from the secretion of female lac insects (Kerria lacca). Millions of strict vegetarians and vegans in India consume it unknowingly because FSSAI regulations do not classify insect glazes as non-vegetarian.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Glazing Agent / Surface Coater",
+        "status": "PERMITTED_VEG_EXEMPT",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted glazing agent. Crucially, under FSSAI Labelling regulations, food additives of insect origin are legally exempt from triggering the brown non-vegetarian logo, so products with Shellac frequently carry India's Green Veg Dot.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations, Clause 2.2.2",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Glazing Agent / Surface Coater",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized glazing agent under Regulation (EC) 1333/2008 Annex II.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Glazing Agent / Surface Coater",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted as GRAS for confectionery glaze.",
+        "regulationName": "21 CFR § 184.1706",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins901",
@@ -267,8 +792,17 @@
     "name": "Beeswax (White & Yellow)",
     "category": "Glazing Agent / Polish",
     "aliases": [
-      "INS 901", "INS901", "E 901", "E-901", "E901", "901",
-      "Beeswax", "White Beeswax", "Yellow Beeswax", "Glazing Agent (901)", "Glazing Agent 901"
+      "INS 901",
+      "INS901",
+      "E 901",
+      "E-901",
+      "E901",
+      "901",
+      "Beeswax",
+      "White Beeswax",
+      "Yellow Beeswax",
+      "Glazing Agent (901)",
+      "Glazing Agent 901"
     ],
     "classification": "VEG_DOT_BLINDSPOT",
     "riskLevel": "ETHICAL_CONCERN",
@@ -283,7 +817,47 @@
     "fdaDetails": "GRAS under 21 CFR 184.1973.",
     "fdaCitation": "21 CFR § 184.1973",
     "explanation": "Harvested from honeybee combs. Carries the green vegetarian dot on Indian snacks and sweets despite being animal-derived, creating a transparency blindspot for strict vegans.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Glazing Agent / Polish",
+        "status": "PERMITTED_VEG_EXEMPT",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted glazing agent. Exempt from India's mandatory brown non-veg dot despite being a honeybee byproduct.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Glazing Agent / Polish",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized glazing agent under Regulation (EC) 1333/2008.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Glazing Agent / Polish",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "GRAS under 21 CFR 184.1973.",
+        "regulationName": "21 CFR § 184.1973",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins920",
@@ -291,8 +865,16 @@
     "name": "L-Cysteine",
     "category": "Flour Treatment Agent / Dough Relaxer",
     "aliases": [
-      "INS 920", "INS920", "E 920", "E-920", "E920", "920",
-      "L-Cysteine", "L-Cysteine Hydrochloride", "Cysteine", "Flour Treatment Agent (920)"
+      "INS 920",
+      "INS920",
+      "E 920",
+      "E-920",
+      "E920",
+      "920",
+      "L-Cysteine",
+      "L-Cysteine Hydrochloride",
+      "Cysteine",
+      "Flour Treatment Agent (920)"
     ],
     "classification": "VEG_DOT_BLINDSPOT",
     "riskLevel": "ETHICAL_CONCERN",
@@ -307,7 +889,47 @@
     "fdaDetails": "GRAS under 21 CFR 184.1271.",
     "fdaCitation": "21 CFR § 184.1271",
     "explanation": "Often sourced industrially from poultry feathers (or pig bristles). Under Indian labelling laws, processing aids and micro-additives do not require a brown non-veg dot, masking its animal origin.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flour Treatment Agent / Dough Relaxer",
+        "status": "PERMITTED_VEG_EXEMPT",
+        "maxPermittedLevel": "90 mg/kg",
+        "conditions": "Permitted in bakery products up to 90 mg/kg. Does not mandate declaring the biological source (duck feathers vs. microbial), and packages routinely carry the Green Veg Dot.",
+        "regulationName": "FSS (Food Products Standards and Food Additives) Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flour Treatment Agent / Dough Relaxer",
+        "status": "PERMITTED_RESTRICTED_SOURCE",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted in flour treatment. In 2012, EU explicitly prohibited using human hair as a raw material source (Directive 2010/69/EU).",
+        "regulationName": "Directive 2010/69/EU; Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flour Treatment Agent / Dough Relaxer",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "GRAS under 21 CFR 184.1271.",
+        "regulationName": "21 CFR § 184.1271",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins120",
@@ -315,8 +937,17 @@
     "name": "Carmine / Cochineal",
     "category": "Natural Color (Crimson Red)",
     "aliases": [
-      "INS 120", "INS120", "E 120", "E-120", "E120", "120",
-      "Carmine", "Cochineal", "Carminic Acid", "Natural Red 4", "CI 75470"
+      "INS 120",
+      "INS120",
+      "E 120",
+      "E-120",
+      "E120",
+      "120",
+      "Carmine",
+      "Cochineal",
+      "Carminic Acid",
+      "Natural Red 4",
+      "CI 75470"
     ],
     "classification": "VEG_DOT_BLINDSPOT",
     "riskLevel": "ETHICAL_CONCERN",
@@ -331,7 +962,47 @@
     "fdaDetails": "Must be explicitly declared on food labels by name ('carmine' or 'cochineal extract') to alert allergic individuals (21 CFR 73.100).",
     "fdaCitation": "21 CFR § 73.100",
     "explanation": "Extracted from crushed female cochineal insects. While natural, it is unsuitable for vegetarians and vegans.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Natural Color (Crimson Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted natural color. In India, cochineal is derived from crushed female insects, which contradicts traditional vegetarian dietary practices.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Natural Color (Crimson Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized red color under Regulation (EC) 1333/2008. Must be declared as 'carmine' or 'cochineal' due to severe allergen potential.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Natural Color (Crimson Red)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Must be explicitly declared on food labels by name ('carmine' or 'cochineal extract') to alert allergic individuals (21 CFR 73.100).",
+        "regulationName": "21 CFR § 73.100",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "palmoil",
@@ -339,9 +1010,13 @@
     "name": "Palmolein / Refined Palm Oil",
     "category": "Industrial Fat / Frying Medium",
     "aliases": [
-      "Palmolein Oil", "Refined Palmolein", "Refined Palm Olein",
-      "Fractionated Palm Oil", "Hydrogenated Palm Oil",
-      "Palm Oil", "Palmolein"
+      "Palmolein Oil",
+      "Refined Palmolein",
+      "Refined Palm Olein",
+      "Fractionated Palm Oil",
+      "Hydrogenated Palm Oil",
+      "Palm Oil",
+      "Palmolein"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "MODERATE",
@@ -356,7 +1031,47 @@
     "fdaDetails": "Permitted conventional food fat.",
     "fdaCitation": "21 CFR § 184.1259",
     "explanation": "High in saturated palmitic acid (approx. 50%) and industrial processing contaminants. While European snack makers predominantly reformulate with high-oleic sunflower or rapeseed oil, Indian packaged foods almost universally rely on palmolein.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Industrial Fat / Frying Medium",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Standard frying oil used across 90%+ of packaged Indian chips, namkeens, and biscuits due to low cost and long shelf life.",
+        "regulationName": "FSSAI Edible Oils Standards",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Industrial Fat / Frying Medium",
+        "status": "PERMITTED_LABEL_RESTRICTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted, but EU Regulation 1169/2011 mandates specific vegetable oil declaration (cannot just hide behind 'Vegetable Oil'). EFSA monitors 3-MCPD and glycidyl esters in refined palm oil for nephrotoxicity and genotoxic carcinogenicity.",
+        "regulationName": "Regulation (EU) No 1169/2011; EFSA Journal 2016;14(5):4426",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Industrial Fat / Frying Medium",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted conventional food fat.",
+        "regulationName": "21 CFR § 184.1259",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins621",
@@ -364,8 +1079,16 @@
     "name": "Monosodium Glutamate (MSG)",
     "category": "Flavor Enhancer (Umami)",
     "aliases": [
-      "INS 621", "INS621", "E 621", "E-621", "E621", "621",
-      "Monosodium Glutamate", "MSG", "Glutamate", "Sodium Glutamate"
+      "INS 621",
+      "INS621",
+      "E 621",
+      "E-621",
+      "E621",
+      "621",
+      "Monosodium Glutamate",
+      "MSG",
+      "Glutamate",
+      "Sodium Glutamate"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -380,7 +1103,47 @@
     "fdaDetails": "Recognized as GRAS by FDA.",
     "fdaCitation": "21 CFR § 182.1",
     "explanation": "Classic industrial flavor enhancer indicating high palatability engineering and ultra-processing (NOVA-4).",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flavor Enhancer (Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP in specified foods. Must carry 'Not recommended for infants below 12 months' on retail packaging.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flavor Enhancer (Umami)",
+        "status": "PERMITTED_GROUP_LIMIT",
+        "maxPermittedLevel": "10 g/kg",
+        "conditions": "Authorized in the EU with a group maximum limit of 10 g/kg (as glutamic acid).",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flavor Enhancer (Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Recognized as GRAS by FDA.",
+        "regulationName": "21 CFR § 182.1",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins627",
@@ -388,8 +1151,15 @@
     "name": "Disodium Guanylate",
     "category": "Flavor Enhancer (Synergistic Umami)",
     "aliases": [
-      "INS 627", "INS627", "E 627", "E-627", "E627", "627",
-      "Disodium Guanylate", "Sodium Guanylate", "GMP"
+      "INS 627",
+      "INS627",
+      "E 627",
+      "E-627",
+      "E627",
+      "627",
+      "Disodium Guanylate",
+      "Sodium Guanylate",
+      "GMP"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -404,7 +1174,47 @@
     "fdaDetails": "Permitted flavor enhancer under 21 CFR 172.530.",
     "fdaCitation": "21 CFR § 172.530",
     "explanation": "Synergistic flavor enhancer typically paired with MSG or inosinate in ultra-processed chips, noodles, and savory seasonings.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP in snack foods and seasonings.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized food additive in EU under Regulation 1333/2008.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted flavor enhancer under 21 CFR 172.530.",
+        "regulationName": "21 CFR § 172.530",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins631",
@@ -412,8 +1222,15 @@
     "name": "Disodium Inosinate",
     "category": "Flavor Enhancer (Synergistic Umami)",
     "aliases": [
-      "INS 631", "INS631", "E 631", "E-631", "E631", "631",
-      "Disodium Inosinate", "Sodium Inosinate", "IMP"
+      "INS 631",
+      "INS631",
+      "E 631",
+      "E-631",
+      "E631",
+      "631",
+      "Disodium Inosinate",
+      "Sodium Inosinate",
+      "IMP"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -428,7 +1245,47 @@
     "fdaDetails": "Permitted flavor enhancer under 21 CFR 172.535.",
     "fdaCitation": "21 CFR § 172.535",
     "explanation": "Flavor enhancer derived from yeast or meat/fish extracts, frequently used to amplify savory taste in ultra-processed snacks.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP in processed foods.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized additive in EU.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flavor Enhancer (Synergistic Umami)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted flavor enhancer under 21 CFR 172.535.",
+        "regulationName": "21 CFR § 172.535",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins635",
@@ -436,8 +1293,16 @@
     "name": "Disodium 5'-Ribonucleotides",
     "category": "Flavor Enhancer (5'-Ribonucleotide Blend)",
     "aliases": [
-      "INS 635", "INS635", "E 635", "E-635", "E635", "635",
-      "Disodium 5'-ribonucleotides", "Disodium 5-ribonucleotide", "Flavor Enhancer (635)", "Flavor Enhancer 635"
+      "INS 635",
+      "INS635",
+      "E 635",
+      "E-635",
+      "E635",
+      "635",
+      "Disodium 5'-ribonucleotides",
+      "Disodium 5-ribonucleotide",
+      "Flavor Enhancer (635)",
+      "Flavor Enhancer 635"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -452,7 +1317,47 @@
     "fdaDetails": "Approved food additive.",
     "fdaCitation": "21 CFR § 172.530",
     "explanation": "Equimolar mixture of disodium inosinate and disodium guanylate, characteristic of industrial noodle tastemakers and potato crisps.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Flavor Enhancer (5'-Ribonucleotide Blend)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP in instant noodles and seasonings.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Flavor Enhancer (5'-Ribonucleotide Blend)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized in EU.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Flavor Enhancer (5'-Ribonucleotide Blend)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Approved food additive.",
+        "regulationName": "21 CFR § 172.530",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins950",
@@ -460,8 +1365,16 @@
     "name": "Acesulfame Potassium (Ace-K)",
     "category": "High-Intensity Artificial Sweetener",
     "aliases": [
-      "INS 950", "INS950", "E 950", "E-950", "E950", "950",
-      "Acesulfame Potassium", "Acesulfame K", "Ace-K", "Artificial Sweetener (950)"
+      "INS 950",
+      "INS950",
+      "E 950",
+      "E-950",
+      "E950",
+      "950",
+      "Acesulfame Potassium",
+      "Acesulfame K",
+      "Ace-K",
+      "Artificial Sweetener (950)"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "MODERATE",
@@ -476,7 +1389,47 @@
     "fdaDetails": "Approved general-purpose sweetener under 21 CFR 172.800.",
     "fdaCitation": "21 CFR § 172.800",
     "explanation": "Zero-calorie synthetic sweetener ~200 times sweeter than sucrose. Indicator of ultra-processed diet beverages and confectioneries.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted in designated foods with statutory declaration: 'Contains Artificial Sweetener'.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED_MAX_LIMITS",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized with strict maximum usable levels per food category. WHO guideline advises against non-sugar sweeteners for body weight control.",
+        "regulationName": "Regulation (EC) 1333/2008; WHO Guideline on NSS (2023)",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Approved general-purpose sweetener under 21 CFR 172.800.",
+        "regulationName": "21 CFR § 172.800",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins951",
@@ -484,8 +1437,14 @@
     "name": "Aspartame",
     "category": "High-Intensity Artificial Sweetener",
     "aliases": [
-      "INS 951", "INS951", "E 951", "E-951", "E951", "951",
-      "Aspartame", "Artificial Sweetener (951)"
+      "INS 951",
+      "INS951",
+      "E 951",
+      "E-951",
+      "E951",
+      "951",
+      "Aspartame",
+      "Artificial Sweetener (951)"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "MODERATE",
@@ -500,7 +1459,47 @@
     "fdaDetails": "Permitted with mandatory Phenylketonurics warning under 21 CFR 172.804.",
     "fdaCitation": "21 CFR § 172.804",
     "explanation": "Synthetic peptide sweetener classified as Group 2B possible carcinogen by IARC in 2023. Landmark marker of industrial beverage formulations.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted with mandatory warning: 'Contains Aspartame. Not recommended for children.' and 'Phenylketonurics: Contains Phenylalanine'.",
+        "regulationName": "FSS (Packaging and Labelling) Regulations",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED_PHENYLALANINE_WARNING",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized in the EU. Mandatory label statement: 'contains a source of phenylalanine' for phenylketonuria sufferers. IARC classified aspartame as Group 2B (possibly carcinogenic to humans) in 2023.",
+        "regulationName": "Regulation (EC) 1333/2008; IARC Monograph Vol. 134",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted with mandatory Phenylketonurics warning under 21 CFR 172.804.",
+        "regulationName": "21 CFR § 172.804",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins955",
@@ -508,8 +1507,15 @@
     "name": "Sucralose",
     "category": "High-Intensity Artificial Sweetener",
     "aliases": [
-      "INS 955", "INS955", "E 955", "E-955", "E955", "955",
-      "Sucralose", "Splenda", "Artificial Sweetener (955)"
+      "INS 955",
+      "INS955",
+      "E 955",
+      "E-955",
+      "E955",
+      "955",
+      "Sucralose",
+      "Splenda",
+      "Artificial Sweetener (955)"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -524,7 +1530,47 @@
     "fdaDetails": "Approved under 21 CFR 172.831.",
     "fdaCitation": "21 CFR § 172.831",
     "explanation": "Chlorinated sucrose derivative ~600 times sweeter than sugar. Industrial marker of non-nutritive reformulations.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted in beverages and confectionery with mandatory declaration.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized high-potency sweetener under Regulation (EC) 1333/2008.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "High-Intensity Artificial Sweetener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Approved under 21 CFR 172.831.",
+        "regulationName": "21 CFR § 172.831",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins471",
@@ -532,8 +1578,16 @@
     "name": "Mono- and Diglycerides of Fatty Acids",
     "category": "Industrial Emulsifier / Crumb Softener",
     "aliases": [
-      "INS 471", "INS471", "E 471", "E-471", "E471", "471",
-      "Mono- and Diglycerides", "Mono and Diglycerides of Fatty Acids", "Emulsifier (471)", "Emulsifier 471"
+      "INS 471",
+      "INS471",
+      "E 471",
+      "E-471",
+      "E471",
+      "471",
+      "Mono- and Diglycerides",
+      "Mono and Diglycerides of Fatty Acids",
+      "Emulsifier (471)",
+      "Emulsifier 471"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -548,7 +1602,47 @@
     "fdaDetails": "GRAS under 21 CFR 184.1505.",
     "fdaCitation": "21 CFR § 184.1505",
     "explanation": "Manufactured from plant or animal fats through transesterification. Replaces whole eggs/milk to extend shelf life in ultra-processed breads and cakes.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Industrial Emulsifier / Crumb Softener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP across bakery and dairy products.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Industrial Emulsifier / Crumb Softener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized under Regulation (EC) 1333/2008. Re-evaluated by EFSA in 2017.",
+        "regulationName": "Regulation (EC) 1333/2008; EFSA Journal 2017;15(11):5045",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Industrial Emulsifier / Crumb Softener",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "GRAS under 21 CFR 184.1505.",
+        "regulationName": "21 CFR § 184.1505",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins322",
@@ -556,8 +1650,19 @@
     "name": "Lecithin (Soy / Sunflower)",
     "category": "Emulsifier / Viscosity Modifier",
     "aliases": [
-      "INS 322", "INS322", "INS 322i", "E 322", "E-322", "E322", "322",
-      "Lecithin", "Soy Lecithin", "Soya Lecithin", "Sunflower Lecithin", "Emulsifier (322)", "Emulsifier 322"
+      "INS 322",
+      "INS322",
+      "INS 322i",
+      "E 322",
+      "E-322",
+      "E322",
+      "322",
+      "Lecithin",
+      "Soy Lecithin",
+      "Soya Lecithin",
+      "Sunflower Lecithin",
+      "Emulsifier (322)",
+      "Emulsifier 322"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -572,7 +1677,47 @@
     "fdaDetails": "GRAS under 21 CFR 184.1400.",
     "fdaCitation": "21 CFR § 184.1400",
     "explanation": "Industrial emulsifier used to keep fats evenly distributed in commercial confectionery.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Emulsifier / Viscosity Modifier",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Permitted under GMP in chocolate, bakery, and dairy analogs.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Emulsifier / Viscosity Modifier",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized natural phospholipid emulsifier.",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Emulsifier / Viscosity Modifier",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "GRAS under 21 CFR 184.1400.",
+        "regulationName": "21 CFR § 184.1400",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins476",
@@ -580,8 +1725,16 @@
     "name": "Polyglycerol Polyricinoleate (PGPR)",
     "category": "Industrial Emulsifier (Viscosity Reducer)",
     "aliases": [
-      "INS 476", "INS476", "E 476", "E-476", "E476", "476",
-      "Polyglycerol Polyricinoleate", "PGPR", "Emulsifier (476)", "Emulsifier 476"
+      "INS 476",
+      "INS476",
+      "E 476",
+      "E-476",
+      "E476",
+      "476",
+      "Polyglycerol Polyricinoleate",
+      "PGPR",
+      "Emulsifier (476)",
+      "Emulsifier 476"
     ],
     "classification": "NOVA_4_MARKER",
     "riskLevel": "LOW",
@@ -596,7 +1749,47 @@
     "fdaDetails": "GRAS for chocolate and coatings.",
     "fdaCitation": "21 CFR § 172.828",
     "explanation": "Derived from castor beans. Used industrially to reduce the expensive cocoa butter content in chocolate without losing flowability.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Industrial Emulsifier (Viscosity Reducer)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "0.5%",
+        "conditions": "Permitted in chocolate confectionery up to 0.5%.",
+        "regulationName": "FSS Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Industrial Emulsifier (Viscosity Reducer)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "Authorized in chocolate products with maximum permitted limits (5 g/kg).",
+        "regulationName": "Regulation (EC) 1333/2008",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Industrial Emulsifier (Viscosity Reducer)",
+        "status": "PERMITTED",
+        "maxPermittedLevel": null,
+        "conditions": "GRAS for chocolate and coatings.",
+        "regulationName": "21 CFR § 172.828",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   },
   {
     "id": "ins319",
@@ -604,9 +1797,17 @@
     "name": "TBHQ (Tert-Butylhydroquinone)",
     "category": "Synthetic Antioxidant / Preservative",
     "aliases": [
-      "INS 319", "INS319", "E 319", "E-319", "E319", "319",
-      "TBHQ", "Tert-Butylhydroquinone", "Tertiary Butylhydroquinone",
-      "Antioxidant (319)", "Antioxidant 319"
+      "INS 319",
+      "INS319",
+      "E 319",
+      "E-319",
+      "E319",
+      "319",
+      "TBHQ",
+      "Tert-Butylhydroquinone",
+      "Tertiary Butylhydroquinone",
+      "Antioxidant (319)",
+      "Antioxidant 319"
     ],
     "classification": "EU_RESTRICTED",
     "riskLevel": "MODERATE",
@@ -621,6 +1822,46 @@
     "fdaDetails": "Permitted in fats and food up to 0.02% (200 ppm) of fat content under 21 CFR 172.185.",
     "fdaCitation": "21 CFR § 172.185",
     "explanation": "Synthetic chemical antioxidant added to frying oils (especially palmolein) to prevent rancidity; strictly dosage-capped in Europe due to potential immunological and cytotoxic concerns at elevated intakes.",
-    "isNova4": true
+    "isNova4": true,
+    "verificationStatus": "requires_manual_verification",
+    "lastVerifiedDate": null,
+    "jurisdictions": [
+      {
+        "jurisdiction": "India - FSSAI",
+        "foodCategory": "Synthetic Antioxidant / Preservative",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "200 mg/kg",
+        "conditions": "Permitted in frying oils and fats up to 200 mg/kg. Standard antioxidant in Indian packaged snacks.",
+        "regulationName": "FSS (Food Products Standards and Food Additives) Regulations 2011",
+        "officialUrl": "https://www.fssai.gov.in/",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "European Union",
+        "foodCategory": "Synthetic Antioxidant / Preservative",
+        "status": "RESTRICTED",
+        "maxPermittedLevel": "200 mg/kg",
+        "conditions": "Restricted (Category & Dosage Capped) under Regulation (EC) 1333/2008 Annex II. Authorized only in specific fats and oils for heat treatment and select snack categories up to strict maximum limits (max 200 mg/kg in fats; max 25 mg/kg in snacks). Flagged as a synthetic antioxidant and UPF marker.",
+        "regulationName": "Regulation (EC) No 1333/2008 Annex II",
+        "officialUrl": "https://food.ec.europa.eu/safety/food-improvement-agents/additives_en",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      },
+      {
+        "jurisdiction": "United States - FDA",
+        "foodCategory": "Synthetic Antioxidant / Preservative",
+        "status": "PERMITTED",
+        "maxPermittedLevel": "0.02%",
+        "conditions": "Permitted in fats and food up to 0.02% (200 ppm) of fat content under 21 CFR 172.185.",
+        "regulationName": "21 CFR § 172.185",
+        "officialUrl": "https://www.ecfr.gov/current/title-21",
+        "effectiveDate": null,
+        "lastVerifiedDate": null,
+        "verificationStatus": "requires_manual_verification"
+      }
+    ]
   }
 ]

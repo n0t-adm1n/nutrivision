@@ -102,3 +102,28 @@ export async function compareMultipleProductsApi(products) {
   });
   return response.data;
 }
+
+/**
+ * Phase 5: Requests a downloadable PDF audit report built strictly from real product/analysis data.
+ */
+export async function downloadAuditReportPdf({ product, analysis }) {
+  const response = await axios.post(
+    `${API_BASE}/reports/pdf`,
+    { product, analysis },
+    { responseType: "blob" }
+  );
+  const safeName =
+    String(product?.productName || "product")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "product";
+  const url = URL.createObjectURL(response.data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `nutrivision-${safeName}-report.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}

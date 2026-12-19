@@ -177,9 +177,24 @@ export default function DualQualityTab({ onInspectInScanner }) {
         <div className="surface-card comparison-display-card">
           <div className="comparison-card-header">
             <div>
-              <span className="category-meta">{selectedProduct.category}</span>
+              <div className="verify-kicker-row">
+                <span className="category-meta">{selectedProduct.category}</span>
+                <span
+                  className={`extract-status-pill ${
+                    selectedProduct.comparabilityStatus === "not_directly_comparable_equivalent"
+                      ? "status-uncertain"
+                      : "status-extracted"
+                  }`}
+                >
+                  {selectedProduct.comparabilityStatus === "not_directly_comparable_equivalent"
+                    ? "Not Directly Comparable (Equivalent SKU)"
+                    : "Regional Same-Brand Variant"}
+                </span>
+              </div>
               <h3 className="product-headline">{selectedProduct.productName}</h3>
-              <span className="brand-meta">Corporation: {selectedProduct.brand}</span>
+              <span className="brand-meta">
+                Corporation: {selectedProduct.brand} · India Pack vs. EU/UK Pack
+              </span>
             </div>
 
             {onInspectInScanner && selectedProduct.india.keyIngredients && (
@@ -387,6 +402,17 @@ export default function DualQualityTab({ onInspectInScanner }) {
                 <div className="deep-dive-item">
                   <span className="deep-dive-label">Europe Declared Ingredients</span>
                   <p className="ingredient-code-text">{selectedProduct.eu.keyIngredients}</p>
+                </div>
+                <div className="deep-dive-item">
+                  <span className="deep-dive-label">Variant Comparability &amp; Source Provenance</span>
+                  <p>{selectedProduct.variantNote}</p>
+                  <p className="ingredient-code-text">
+                    India Source: {selectedProduct.india.source || "Not recorded"} · Source URL: {selectedProduct.india.sourceUrl || "Not recorded"}
+                    <br />
+                    EU/UK Source: {selectedProduct.eu.source || "Not recorded"} · Source URL: {selectedProduct.eu.sourceUrl || "Not recorded"}
+                    <br />
+                    Collection Date: {selectedProduct.collectionDate || "Not recorded — manual verification pending"}
+                  </p>
                 </div>
               </div>
             )}

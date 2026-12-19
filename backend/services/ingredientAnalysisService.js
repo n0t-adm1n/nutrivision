@@ -81,6 +81,9 @@ function detectAdditives(text) {
     fdaCitation: rule.fdaCitation,
     explanation: rule.explanation,
     isNova4: Boolean(rule.isNova4),
+    verificationStatus: rule.verificationStatus || "requires_manual_verification",
+    lastVerifiedDate: rule.lastVerifiedDate || null,
+    jurisdictions: Array.isArray(rule.jurisdictions) ? rule.jurisdictions : [],
   }));
 }
 
