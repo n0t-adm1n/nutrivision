@@ -30,12 +30,29 @@ function round2(value) {
 function normalizeUnit(unit) {
   if (!unit || typeof unit !== "string") return null;
   const cleaned = unit.trim().toLowerCase();
-  if (cleaned === "g" || cleaned === "gm" || cleaned === "gms" || cleaned === "grams") {
+
+  if (
+    cleaned === "g" ||
+    cleaned === "gm" ||
+    cleaned === "gms" ||
+    cleaned === "gram" ||
+    cleaned === "grams" ||
+    /^(?:per\s*)?100\s*(?:g|gm|gms|grams?)$/.test(cleaned)
+  ) {
     return "g";
   }
-  if (cleaned === "ml" || cleaned === "millilitres" || cleaned === "milliliters") {
+
+  if (
+    cleaned === "ml" ||
+    cleaned === "millilitre" ||
+    cleaned === "millilitres" ||
+    cleaned === "milliliter" ||
+    cleaned === "milliliters" ||
+    /^(?:per\s*)?100\s*(?:ml|millilit(?:re|er)s?)$/.test(cleaned)
+  ) {
     return "ml";
   }
+
   return null;
 }
 
@@ -53,7 +70,7 @@ function parseServingSize(servingSize) {
 
   if (typeof servingSize === "string") {
     const match = servingSize.match(
-      /(\d+(?:[.,]\d+)?)\s*(g|gm|gms|grams|ml|millilitres|milliliters)\b/i
+      /(\d+(?:[.,]\d+)?)\s*(g|gm|gms|grams?|ml|millilit(?:re|er)s?)\b/i
     );
     if (!match) return { value: null, unit: null };
     const num = Number(match[1].replace(",", "."));
@@ -66,42 +83,95 @@ function parseServingSize(servingSize) {
   return { value: null, unit: null };
 }
 
-// Preserves explicit 0 as 0 and missing/unreadable values as null.
+// Preserves explicit 0 as 0 and keeps missing/uncertain values strictly null.
 function extractNumericValue(raw) {
   if (raw === null || raw === undefined || raw === "") return null;
-  const candidate = typeof raw === "object" ? raw.value : raw;
-  if (candidate === null || candidate === undefined || candidate === "") return null;
-  const num = Number(candidate);
+
+  if (typeof raw === "object") {
+    if (raw.status === "missing" || raw.status === "uncertain") {
+      return null;
+    }
+    const candidate = raw.value;
+    if (candidate === null || candidate === undefined || candidate === "") {
+      return null;
+    }
+    const num = Number(candidate);
+    if (!Number.isFinite(num) || num < 0) return null;
+    return num;
+  }
+
+  const num = Number(raw);
   if (!Number.isFinite(num) || num < 0) return null;
   return num;
 }
 
-function extractPer100Nutrients(product, nutritionAnalysis) {
-  const source =
-    product?.nutrition?.per100 ||
-    nutritionAnalysis?.per100 ||
-    product?.nutrition ||
-    {};
+function readNutrientsFromSource(source) {
+  if (!source || typeof source !== "object") return null;
 
-  const per100 = {};
+  const extracted = {};
+  let foundCount = 0;
+
   for (const key of NUTRIENT_KEYS) {
-    per100[key] = extractNumericValue(source[key]);
+    const raw =
+      source[key] !== undefined
+        ? source[key]
+        : key === "energy" && source.energyKcal !== undefined
+        ? source.energyKcal
+        : null;
+    const val = extractNumericValue(raw);
+    extracted[key] = val;
+    if (val !== null) {
+      foundCount += 1;
+    }
   }
-  return per100;
+
+  return foundCount > 0 ? extracted : null;
+}
+
+function createEmptyNutrients() {
+  const empty = {};
+  for (const key of NUTRIENT_KEYS) {
+    empty[key] = null;
+  }
+  return empty;
+}
+
+function extractPer100Nutrients(product, nutritionAnalysis) {
+  // Prefer nutrition.fields first so edits made on LabelVerificationPanel stay authoritative.
+  const candidates = [
+    product?.nutrition?.fields,
+    product?.nutrition?.valuesPer100g,
+    product?.nutrition?.per100,
+    nutritionAnalysis?.per100,
+    product?.nutrition,
+  ];
+
+  for (const source of candidates) {
+    const parsed = readNutrientsFromSource(source);
+    if (parsed) {
+      return parsed;
+    }
+  }
+
+  return createEmptyNutrients();
 }
 
 function resolveBasisUnit(product, nutritionAnalysis) {
   const candidates = [
+    product?.nutrition?.basis,
     product?.nutrition?.basisUnit,
     product?.nutrition?.per100?.basisUnit,
     product?.nutrition?.unit,
+    nutritionAnalysis?.basis,
     nutritionAnalysis?.basisUnit,
     nutritionAnalysis?.basis?.unit,
   ];
+
   for (const candidate of candidates) {
     const normalized = normalizeUnit(candidate);
     if (normalized) return normalized;
   }
+
   return null;
 }
 
@@ -111,12 +181,14 @@ function resolveServingSize(product, nutritionAnalysis) {
     product?.nutrition?.servingSize,
     nutritionAnalysis?.servingSize,
   ];
+
   for (const candidate of candidates) {
     const parsed = parseServingSize(candidate);
     if (parsed.value && parsed.unit) {
       return parsed;
     }
   }
+
   return { value: null, unit: null };
 }
 
@@ -132,9 +204,12 @@ function resolveNovaInfo(analysis, ingredientIntelligence) {
     processing?.group ??
     analysis?.novaGroup ??
     null;
-  const groupNum = rawGroup !== null && rawGroup !== undefined ? Number(rawGroup) : null;
+  const groupNum =
+    rawGroup !== null && rawGroup !== undefined ? Number(rawGroup) : null;
   const novaGroup =
-    Number.isInteger(groupNum) && groupNum >= 1 && groupNum <= 4 ? groupNum : null;
+    Number.isInteger(groupNum) && groupNum >= 1 && groupNum <= 4
+      ? groupNum
+      : null;
 
   const provisionalFlag =
     processing?.isProvisional ??
@@ -168,9 +243,14 @@ export default function LogIntakeControl({
   onOpenDailyLog,
   onLogged,
 }) {
-  const per100 = extractPer100Nutrients(product, nutritionAnalysis);
-  const basisUnit = resolveBasisUnit(product, nutritionAnalysis);
-  const serving = resolveServingSize(product, nutritionAnalysis);
+  const resolvedNutritionAnalysis =
+    nutritionAnalysis || analysis?.nutritionAnalysis || null;
+  const resolvedIngredientIntel =
+    ingredientIntelligence || analysis?.ingredientIntelligence || null;
+
+  const per100 = extractPer100Nutrients(product, resolvedNutritionAnalysis);
+  const basisUnit = resolveBasisUnit(product, resolvedNutritionAnalysis);
+  const serving = resolveServingSize(product, resolvedNutritionAnalysis);
 
   const hasUnitMismatchForServing = Boolean(
     serving.value && serving.unit && basisUnit && serving.unit !== basisUnit
@@ -245,16 +325,18 @@ export default function LogIntakeControl({
 
     const { novaGroup, novaProvisional } = resolveNovaInfo(
       analysis,
-      ingredientIntelligence
+      resolvedIngredientIntel
     );
 
     const additives =
       analysis?.detectedAdditives ||
-      ingredientIntelligence?.additives ||
+      resolvedIngredientIntel?.additives ||
+      product?.ingredients?.additivesFound ||
       [];
     const hiddenSugars =
       analysis?.hiddenSugars ||
-      ingredientIntelligence?.sugarSources?.detected ||
+      resolvedIngredientIntel?.sugarSources?.detected ||
+      product?.ingredients?.sugarSourcesFound ||
       [];
     const regulatoryStatusLabel =
       analysis?.statusLabel ||
@@ -287,10 +369,14 @@ export default function LogIntakeControl({
         novaGroup,
         novaProvisional,
         additives: Array.isArray(additives)
-          ? additives.map((item) => item?.code || item?.name || String(item)).slice(0, 40)
+          ? additives
+              .map((item) => item?.code || item?.name || String(item))
+              .slice(0, 40)
           : [],
         hiddenSugars: Array.isArray(hiddenSugars)
-          ? hiddenSugars.map((item) => item?.canonicalName || item?.name || String(item)).slice(0, 25)
+          ? hiddenSugars
+              .map((item) => item?.canonicalName || item?.name || String(item))
+              .slice(0, 25)
           : [],
         declaredAllergens: product?.ingredients?.declaredAllergens || [],
         capturedAt: new Date().toISOString(),
@@ -409,7 +495,11 @@ export default function LogIntakeControl({
           )}
 
           <div className="nv-log-controls-row">
-            <div className="nv-log-mode-group" role="group" aria-label="Portion unit mode">
+            <div
+              className="nv-log-mode-group"
+              role="group"
+              aria-label="Portion unit mode"
+            >
               {allowedModes.includes("servings") && (
                 <button
                   type="button"
@@ -488,13 +578,21 @@ export default function LogIntakeControl({
                 }}
                 disabled={submitting}
               >
-                {preset} {effectiveMode === "servings" ? (preset === 1 ? "serving" : "servings") : unitSuffix}
+                {preset}{" "}
+                {effectiveMode === "servings"
+                  ? preset === 1
+                    ? "serving"
+                    : "servings"
+                  : unitSuffix}
               </button>
             ))}
           </div>
 
           {scaleFactor !== null && (
-            <div className="nv-log-preview" aria-label="Estimated nutrients for this portion">
+            <div
+              className="nv-log-preview"
+              aria-label="Estimated nutrients for this portion"
+            >
               {PREVIEW_FIELDS.map(({ key, label, unit }) => {
                 const baseVal = per100[key];
                 const scaledVal = baseVal === null ? null : baseVal * scaleFactor;
