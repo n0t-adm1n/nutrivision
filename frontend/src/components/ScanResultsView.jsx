@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "./Icons";
+import LogIntakeControl from "./LogIntakeControl";
 
 const ESSENTIAL_NUTRIENT_KEYS = [
   "energy",
@@ -218,8 +219,11 @@ function buildImportantFindings(analysis) {
 export default function ScanResultsView({
   product,
   analysis,
-  imageUrl,
-  verified,
+  imageUrl = null,
+  verified = false,
+  user = null,
+  onOpenAuth,
+  onOpenDailyLog,
   onEditLabel,
   onNewScan,
   onSendToCompare,
@@ -360,6 +364,17 @@ export default function ScanResultsView({
           </span>
         </div>
       </section>
+
+      {/* B2. Optional Daily Intake Logging */}
+      <LogIntakeControl
+        product={product}
+        analysis={analysis}
+        nutritionAnalysis={nutrition}
+        ingredientIntelligence={intel}
+        user={user}
+        onOpenAuth={onOpenAuth}
+        onOpenDailyLog={onOpenDailyLog}
+      />
 
       {/* C. Nutrition Overview */}
       <section className="sr-section" aria-label="Nutrition Overview">
@@ -804,7 +819,7 @@ export default function ScanResultsView({
             )}
             {proc.reliabilityNotes?.map((note, i) => (
               <p key={i} className="sr-footnote">
-                • {note}
+                - {note}
               </p>
             ))}
           </div>
